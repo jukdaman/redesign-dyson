@@ -1,0 +1,41 @@
+/* font */
+.contents_title_xxlarge {font-size: 48px; font-weight: 700;}
+.contents_title_xlarge  {font-size: 36px; font-weight: 700; letter-spacing: -1.5px;}
+.contents_title_large   {font-size: 24px; font-weight: 700; letter-spacing: -1px;}
+.contents_title_medium  {font-size: 18px; font-weight: 600; letter-spacing: -0.5px;}
+.contents_title_small   {font-size: 16px; font-weight: 600; letter-spacing: -0.5px;}
+.contents_title_xsmall  {font-size: 14px; font-weight: 600; letter-spacing: -0.5px;}
+
+.contents_article_large  {font-size: 20px; font-weight: 400; letter-spacing: -0.5px; line-height: 140%;}
+.contents_article_medium {font-size: 16px; font-weight: 400; letter-spacing: -0.5px; line-height: 140%;}
+.contents_article_small  {font-size: 14px; font-weight: 100; letter-spacing: -0.4px; line-height: 140%;}
+
+
+/* box */
+.gnb {
+    display: flex; flex-wrap: wrap; flex-direction: column;
+    width: 100%;
+    background-color: #000; color: #fff;
+}
+.gnb_lower {
+    
+}
+.gnb_logo {}
+
+
+.contents_title_wrap {
+    display: flex; flex-wrap: wrap; flex-direction: column; gap: 10px;
+    margin-bottom: 64px; text-align: center;
+}
+.contents_title_wrap .contents_article_large {font-weight: 300; color: #555;}
+
+
+/* btn */
+.btn {
+    display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    padding: 14px 34px; box-sizing: border-box; border: 2px solid #000; border-radius: 200px;
+    background-color: #000; color: #fff;
+    font-size: 20px; font-weight: 700; letter-spacing: -0.7px;
+    transition: .3s;
+}
+.btn:hover {background-color: #fff; color: #000;}
