@@ -1,0 +1,5 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon-cart">
+<path id="Vector" d="M18 8C18 4.7 15.3 2 12 2C8.7 2 6 4.7 6 8H2L5.55 21H18.4L22 8H18ZM12 3.95C14.25 3.95 16.05 5.8 16.05 8H7.95C7.95 5.75 9.75 3.95 12 3.95ZM16.9 19H7.1L4.6 10H19.35L16.9 19Z" fill="var(--fill-0, white)"/>
+</g>
+</svg>

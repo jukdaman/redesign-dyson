@@ -1,0 +1,196 @@
+/* ===== Tokens ===== */
+:root {
+  --color-black: #111;
+  --color-text: #231f20;
+  --color-text-sub: #555;
+  --color-text-mute: #aaa;
+  --color-line: #cdcdcd;
+  --color-line-dark: #231f20;
+  --color-bg-soft: #f5f4f7;
+  --color-pink: #ffeded;
+  --color-peach: #f1dfdd;
+  --color-cream: #f9f1e6;
+  --color-footer: #060606;
+  --color-footer-line: #444;
+
+  --font-base: 'SUIT Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+
+  --container-pad: 260px;
+  --container-pad-narrow: 141px;
+}
+
+/* ===== Base ===== */
+body {
+  font-family: var(--font-base);
+  color: var(--color-text);
+  background: #fff;
+  letter-spacing: -0.5px;
+  font-weight: 400;
+  min-width: 1400px; /* desktop-first; instructor focuses on structure */
+}
+
+/* ===== Section title (reusable) ===== */
+.section_title_wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.section_title_wrap .section_title {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: var(--color-text);
+}
+.section_title_wrap .section_desc {
+  font-size: 20px;
+  color: var(--color-text-sub);
+  letter-spacing: -0.5px;
+}
+
+/* ===== Common button ===== */
+.event_btn_more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 34px;
+  background: #000;
+  color: #fff;
+  border-radius: 31px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+/* ===== GNB ===== */
+.gnb {
+  position: relative;
+  z-index: 100;
+  background: var(--color-black);
+  color: #fff;
+}
+.gnb_upper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 77px;
+  border-bottom: 1px solid var(--color-line-dark);
+}
+.gnb_logo { width: 115px; }
+.gnb_logo img { width: 100%; height: auto; }
+
+.gnb_lower {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 557px;
+  height: 48px;
+  border-bottom: 1px solid var(--color-line-dark);
+}
+.gnb_lower_center {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.gnb_lower_center li { white-space: nowrap; }
+.gnb_lower_right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.gnb_lower_right li img { width: 24px; height: 24px; }
+
+/* ===== Footer ===== */
+.footer {
+  background: var(--color-footer);
+  color: #ddd;
+}
+.footer_inner {
+  padding: 40px var(--container-pad);
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+.footer_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer_terms {
+  display: flex;
+  align-items: center;
+  gap: 47px;
+  color: var(--color-text-mute);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.footer_country {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.footer_country .flag {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.footer_country .arrow { width: 4px; height: 8px; }
+
+.footer_links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.footer_links li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.footer_links li img { width: 20px; height: 20px; }
+
+.footer_bottom {
+  border-top: 1px solid var(--color-footer-line);
+  padding: 40px var(--container-pad) 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.footer_certs {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.footer_certs .cert_img { width: 60px; height: 60px; }
+.footer_certs .cert_desc {
+  color: #929292;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.5px;
+}
+.footer_company {
+  color: #929292;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.5px;
+}
+.footer_company a { text-decoration: underline; }
+
+/* ===== Triangle (corner mark) ===== */
+.triangle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
