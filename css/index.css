@@ -1,0 +1,31 @@
+body {margin-top: 127px;}
+
+
+/* main_img */
+.main_img {
+    position: relative;
+    width: 100%; height: 1080px;
+    background: url(../videos/video_haircare_01.mp4) 50% 50% / cover;
+}
+
+.sticky {
+    position: absolute; bottom: 0;
+    width: 100%; height: 120px;
+    background-color: red;
+}
+
+.sticky_wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    position: relative;
+    width: 100%; max-width: 1400px;
+}
+.sticky_title_wrap {
+    flex: 1;
+    background-color: lime;
+}
+
+.sticky_img{
+    position: absolute; bottom: 0; left: 140px;
+    width: 70px; height: 138px;
+    background: url(../images/sticky_img.png);
+}
