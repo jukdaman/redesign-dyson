@@ -32,15 +32,15 @@
 
 .gnb_upper {
     display: flex; justify-content: center; align-items: center;
-    width: 100%; max-width: 1400px; height: 77px;
-    padding: 0 14px;
+    width: 100%; max-width: 1440px; height: 77px;
+    padding: 0 20px;
 }
 .gnb_logo img {width: 115px; height: 50px;}
 
 
 .gnb_lower {
     display: flex; justify-content: space-between; align-items: center;
-    width: 100%; max-width: 1400px; padding: 12px 14px;
+    width: 100%; max-width: 1440px; padding: 12px 20px;
 }
 .gnb_lower ul {display: flex; flex-wrap: wrap;}
 
