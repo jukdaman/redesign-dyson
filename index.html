@@ -4,9 +4,6 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <!-- WEBFONT -->
-        <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
-
         <!-- OWLCAROUSEL -->
         <link rel="stylesheet" href="css/owl.carousel.min.css">
         <link rel="stylesheet" href="css/owl.theme.default.min.css">
@@ -22,7 +19,7 @@
         <link rel="stylesheet" href="css/responsive_index.css">
 
         <!-- JS -->
-        <script src="js/responsive.js"></script>
+        <script src="js/responsive.js" defer></script>
 
         <title>다이슨 공식몰 | 다이슨 코리아</title>
     </head>
@@ -30,17 +27,15 @@
 
     <body>
         <!-- GNB -->
-        <header class="header gnb">
-            <div class="gnb_upper">
-                <h1 class="gnb_logo">
-                    <a href="index.html"><img src="images/logo_dyson_white.svg" alt="dyson" /></a>
-                </h1>
-            </div><!-- gnb_upper -->
+        <header class="gnb">
+            <h1 class="logo">
+                <a href="index.html"><img src="images/logo_dyson_white.svg" alt="dyson" /></a>
+            </h1>
 
             <hr>
 
-            <nav class="gnb_lower">
-                <ul class="gnb_lower_left">
+            <nav class="gnb_nav">
+                <ul class="gnb_menu">
                     <li><a href="#">스페셜 딜</a></li>
                     <li><a href="#">청소기</a></li>
                     <li><a href="#">헤어케어</a></li>
@@ -49,18 +44,18 @@
                     <li><a href="#">조명</a></li>
                     <li><a href="#">Dyson Live</a></li>
                     <li><a href="#">고객지원</a></li>
-                </ul><!-- gnb_lower_left -->
+                </ul><!-- gnb_menu -->
 
-                <ul class="gnb_lower_right">
+                <ul class="gnb_util">
                     <li><a href="#"><img src="images/icon_search_white.svg" alt="검색" /></a></li>
                     <li><a href="#"><img src="images/icon_wishlist_white.svg" alt="매장" /></a></li>
                     <li><a href="#"><img src="images/icon_mypage_white.svg" alt="마이페이지" /></a></li>
                     <li><a href="#"><img src="images/icon_cart_white.svg" alt="장바구니" /></a></li>
-                </ul><!-- gnb_lower_right -->
-            </nav><!-- gnb_lower -->
+                </ul><!-- gnb_util -->
+            </nav><!-- gnb_nav -->
 
             <hr>
-        </header><!-- header gnb -->
+        </header><!-- GNB -->
 
 
 
@@ -72,8 +67,9 @@
 
             <div class="sticky">
                 <div class="sticky_wrap">
+                    <div class="sticky_img"></div>
+
                     <div class="sticky_title_wrap">
-                        <div class="sticky_img"></div>
                         <p class="contents_title_large">
                             <a href="#">
                                 다이슨 블라썸 위크! 에어랩 i.d. 59만원대 + 정품 파우치까지
@@ -90,12 +86,44 @@
                 </div><!-- sticky_wrap -->
                 
             </div><!-- sticky -->
-        </section><!-- main_img -->
+        </section><!-- MAIN_IMG -->
 
-        fff<br>fff<br>fff<br>fff<br>fff<br>fff<br>fff<br>fff
 
 
         <!-- CATEGORY -->
-        <section class="category"></section><!-- category -->
+        <section class="category">
+            <div class="category_segment">
+                <span class="category_segment_indicator"></span>
+                
+                <button class="category_segment_btn">청소기</button>
+                <button class="category_segment_btn is-active">헤어케어</button>
+                <button class="category_segment_btn">공기청정기</button>
+                <button class="category_segment_btn">헤드폰</button>
+                <button class="category_segment_btn">조명</button>
+            </div>
+
+            <div class="category_box_wrap">
+                <div class="category_box_main">
+                    <div class="category_box_main_title_wrap">
+                        <p class="category_box_main_title">헤어케어</p>
+                    </div>
+                </div>
+                
+                <div class="category_box">
+                    <div class="category_box_img"></div>
+
+                    
+                </div>
+            </div>
+
+            <ul class="category_sub">
+                <li class="category_sub_box">
+                    <div class="category_sub_box_img"></div>
+
+                    <p class="contents_title_medium">@</p>
+                </li>
+            </ul>
+
+        </section><!-- CATEGORY -->
     </body>
 </html>

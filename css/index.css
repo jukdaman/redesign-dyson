@@ -1,14 +1,12 @@
-body {margin-top: 127px;}
-
-
-/* main_img */
+/* MAIN_IMG */
 .main_img {
     position: relative;
-    background: lime;
+    padding-top: 127px;
+    background: #111;
     overflow: hidden;
 }
 .main_img video{
-    width: 100%; max-height: calc(100vh - 127px); object-fit: cover;
+    width: 100%; max-height: calc(100vh - 127px - 80px); object-fit: cover;
 }
 
 .sticky {
@@ -22,25 +20,59 @@ body {margin-top: 127px;}
     position: relative;
     width: 100%; max-width: 1440px; height: 120px; margin: 0 auto; padding: 0 20px;
 }
-.sticky_title_wrap {flex: 1; position: relative;}
 
 .sticky_img{
-    position: absolute; top: 50%; bottom: auto;
-    left: clamp(-49px, calc(-12.083vw + 183px), -20px); /*#region 클램프
-
-    (-49 + 20) / (1920 - 1680) = -29 / 240 ≈ -0.12083
-    -0.12083 * 100 = -12.083vw
-    -0.12083 * 1680 = -203
-    -20 + 203 = 183px
-
-    다른 공식: calc(-20px - (100vw - 1680px) * 29 / 240)
-    -20px	1680px일 때의 목표값 (간격 20px)
-    100vw - 1680px	현재 뷰포트가 1680px보다 얼마나 넓은지
-    * 29 / 240	뷰포트가 240px 넓어질 때(1680→1920) left를 29px 더 줄이는 비율
-    
-    */    
-    width: 70px; height: 138px;
+    width: 70px; height: 138px; margin-right: 20px;
     background: url(../images/sticky_img.png) no-repeat 50% 50% / cover;
-    transform: translate(-100%, -50%);
-    transition: opacity .1s;
+}
+
+.sticky_title_wrap {flex: 1; position: relative;}
+.sticky_title_wrap .contents_title_large {color: #663728;}
+.sticky_title_wrap .contents_article_small {color: #555;}
+
+
+
+/* CATEGORY */
+
+.category {
+    background-color: lime;
+}
+
+.category {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    width: 100%; max-width: 1400px; margin: 0 auto;
+}
+.category_segment {
+    position: relative;
+    margin: 0 auto; padding: 5px; box-sizing: border-box;
+    border: 1px solid #cdcdcd; border-radius: 30px;
+    background: #fff;
+}
+
+.category_segment_indicator {
+    position: absolute;
+    top: 5px; left: 5px;
+    height: calc(100% - 10px);
+    background: #111;
+    border-radius: 24px;
+    transition: left 0.3s ease, width 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.category_segment_btn {
+    position: relative; z-index: 1;
+    display: inline-flex; justify-content: center; align-items: center;
+    width: 120px; padding: 6px 0;
+    border-radius: 24px;
+    color: #616161;
+    font-size: 18px; font-weight: 600; letter-spacing: -0.5px;
+    transition: .1s;
+}
+.category_segment_btn:not(.is-active):hover {
+    background: #f0f0f0;
+}
+.category_segment_btn.is-active {
+    color: #fff;
 }
