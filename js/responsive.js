@@ -7,9 +7,9 @@ window.addEventListener('scroll', () => {
 
 // Category segment sliding indicator
 (function () {
-    const indicator = document.querySelector('.category_segment_indicator');
-    const segment = document.querySelector('.category_segment');
-    const btns = document.querySelectorAll('.category_segment_btn');
+    const indicator = document.querySelector('.cate_segment_indicator');
+    const segment = document.querySelector('.cate_segment');
+    const btns = document.querySelectorAll('.cate_segment_btn');
 
     function moveIndicator(btn) {
         const segmentRect = segment.getBoundingClientRect();
@@ -26,6 +26,6 @@ window.addEventListener('scroll', () => {
         });
     });
 
-    const activeBtn = document.querySelector('.category_segment_btn.is-active');
+    const activeBtn = document.querySelector('.cate_segment_btn.is-active');
     if (activeBtn) moveIndicator(activeBtn);
 })();
