@@ -2,7 +2,7 @@
 .main_img {
     position: relative;
     margin-bottom: 150px; padding-top: 140px;
-    background: #111;
+    background: #231F20;
     overflow: hidden;
 }
 
@@ -57,7 +57,7 @@
     position: absolute;
     top: 5px; left: 5px;
     height: calc(100% - 10px);
-    background: #111;
+    background: #231F20;
     border-radius: 24px;
     transition: left 0.3s ease, width 0.3s ease;
     pointer-events: none;
@@ -86,7 +86,17 @@
     display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px;
     width: 100%;
     margin-bottom: 74px;
+    opacity: 1;
+    transition: opacity 0.2s ease-out;
 }
+
+.cate_box_wrap.is-fading,
+.cate_sub.is-fading { opacity: 0; }
+
+.cate_box_wrap.is-fading-in,
+.cate_sub.is-fading-in { transition: opacity 0.35s ease-in; }
+
+.cate_sub { transition: opacity 0.2s ease-out; }
 
 /* cate_box_main */
 .cate_box_main {
@@ -94,11 +104,9 @@
     position: relative;
     width: 329px; height: 500px; padding: 24px 26px 38px;
     border-radius: 16px;
-    background: url(../images/category_main_img_haircare.jpg) no-repeat 50% 50%;
-    background-size: 100%;
-    color: #fff;
+    background: url(../images/category_main_img_haircare.jpg) no-repeat 50% 50%; background-size: 100%; color: #fff;
     overflow: hidden;
-    transition: .5s ease;
+    transition: background-size .5s ease, color .5s ease;
 }
 .cate_box_main::before {
     content: '';
@@ -107,15 +115,39 @@
         linear-gradient(to top, rgba(253, 175, 166, 0.8), transparent),
         linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent 40%);
     pointer-events: none;
+    transition: opacity .5s ease;
 }
-.cate_box_main > * { position: relative; z-index: 1; }
+.cate_box_main::after {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(to top, rgba(255, 208, 203, 0.8), rgba(255, 255, 255, 0.3));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .5s ease;
+}
 .cate_box_main:hover {
-    background-size: 105%;
+    background-size: 105%; color: #231F20;
 }
+.cate_box_main:hover::before { opacity: 0; }
+.cate_box_main:hover::after  { opacity: 1; }
+
+.cate_box_main p {z-index: 2;}
+
 .cate_box_main_title {
-    display: flex; gap: 12px;
+    display: flex; align-items: center; gap: 12px;
     font-size: 28px; font-weight: 700; letter-spacing: -1px;
 }
+.cate_box_main_title .chevron {
+    display: inline-block;
+    width: 12px; height: 12px; margin-left: -4px;
+    border-right: 3px solid currentColor;
+    border-top: 3px solid currentColor;
+    border-radius: 2px;
+    transform: rotate(45deg);
+    transition: border-color .5s ease;
+}
+
+.cate_box_main .contents_article_medium { height: 68px; }
 
 /* cate_box */
 .cate_box {
@@ -126,14 +158,14 @@
     background: #fff;
     overflow: hidden;
 }
-.cate_box_img { transition: .3s; }
+.cate_box_img { height: 320px; transition: .3s; }
 .cate_box:hover .cate_box_img { transform: translateY(-3px); }
 
 
 .cate_box_product {
     display: flex; justify-content: center; align-items: center;
     position: relative;
-    width: 100%; height: 320px; padding: 10px;
+    width: 100%; padding: 10px;
     border-radius: 8px;
     background: #F5F4F7;
 }
@@ -158,9 +190,12 @@
     width: 0; height: 0;
     border-style: solid;
     border-width: 0 0 24px 24px;
-    border-color: transparent transparent #111 transparent;
+    border-color: transparent transparent #231F20 transparent;
     opacity: .05;
     transition: .2s;
+}
+.cate_box:hover .cate_box_corner {
+    opacity: 1;
 }
 
 
@@ -171,5 +206,25 @@
 .cate_sub_box_img {
     width: 91px; height: 91px;
     border-radius: 50%;
-    background: aqua no-repeat 50% 50% / cover;
+    background: #F5F4F7 no-repeat 50% 50% / 100%;
+    transition: .2s;
+}
+.cate_sub_box:hover .cate_sub_box_img {
+    background-size: 110%;
+}
+
+
+
+
+/* ========== EVENT ========== */
+.event {
+    position: relative;
+    width: 100%; max-height: 1050px; margin-bottom: 150px;
+    background: #231F20;
+    overflow: hidden;
+}
+
+/* video */
+.event video{
+    width: 100%; object-fit: cover;
 }
