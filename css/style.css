@@ -19,18 +19,34 @@
 
 
 /* BOX */
+/* container */
 .container { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
 
+/* overlay_click */
 .overlay_click {
     position: absolute; inset: 0; z-index: 1;
     width: 100%; height: 100%;
 }
 
+/* contents_title_wrap */
 .contents_title_wrap {
     display: flex; flex-wrap: wrap; flex-direction: column; gap: 10px;
     margin-bottom: 64px; text-align: center;
 }
 .contents_title_wrap .contents_article_large {font-weight: 300; color: #555;}
+
+/* banner_contents */
+.banner_contents {
+    display: flex; flex-direction: column;
+}
+.banner_contents .product_logo { margin-bottom: 12px; height: 30px; }
+.banner_contents .contents_title_xlarge { margin-bottom: 12px; color: #231F20; }
+.banner_contents .contents_article_medium { margin-bottom: 32px; color: #555; }
+.banner_contents .contents_article_small { margin-bottom: 12px; color: #231F20; }
+
+.banner_btn_wrap {
+    display: flex; align-items: center; gap: 20px;
+}
 
 
 
@@ -43,6 +59,12 @@
     transition: .3s;
 }
 .btn:hover {background-color: #fff; color: #000;}
+
+.btn_text {
+    font-size: 20px; font-weight: 700; letter-spacing: -0.7px;
+    transition: .15s;
+}
+.btn_text:hover { text-shadow: 0 0 3px #fff; }
 
 
 

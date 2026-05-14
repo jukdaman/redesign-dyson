@@ -231,7 +231,7 @@ window.addEventListener('scroll', () => {
                 </div>
 
 
-                <div class="cate_box_content">
+                <div class="cate_box_contents">
                     <a href="#"><img src="${product.logo}" alt="${product.logoAlt}" class="cate_box_logo"></a>
 
                     <p class="contents_article_medium">
