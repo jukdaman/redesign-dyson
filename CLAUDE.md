@@ -74,7 +74,17 @@ redesign-dyson/
 
 ### 들여쓰기 & 포매팅
 - **스페이스 2칸** (HTML과 다르다)
-- 한 줄에 여러 속성을 묶는 기존 패턴(예: `margin-bottom: 150px; padding-top: 140px;`)은 그대로 유지 가능. 단, 새 코드 작성 시 가독성을 우선해 한 속성 한 줄을 기본으로 한다.
+- **짧은 속성은 한 줄로 묶어 쓴다.** 의미적으로 묶이는 속성들(예: `display: flex; flex-direction: column; gap: 12px;`, `width: 30px; height: 30px;`)이나 단일 속성만 있는 규칙(예: `.cate_box_img { transition: .3s; }`)은 한 줄로 작성한다.
+- 속성이 길어지거나 시각적으로 한 줄이 무거워지면 한 속성 한 줄로 분리한다.
+- 예시:
+  ```css
+  .benefit_box_title_wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .benefit_box_title_wrap img { width: 30px; height: 30px; }
+
+  .banner_title_wrap {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  ```
 
 ### 클래스 네이밍
 - **블록/요소**: `snake_case`

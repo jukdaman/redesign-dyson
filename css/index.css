@@ -95,16 +95,22 @@
 
 .cate_sub { transition: opacity 0.2s ease-out; }
 
+
 /* cate_box_main */
 .cate_box_main {
     display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
     position: relative;
     width: 329px; height: 500px; padding: 24px 26px 38px;
     border-radius: 16px;
-    background: url(../images/category_main_img_haircare.jpg) no-repeat 50% 50%; background-size: 100%; color: #fff;
+    background: no-repeat 50% 50%; background-size: 100%; color: #fff;
     overflow: hidden;
     transition: background-size .5s ease, color .5s ease;
 }
+.cate_box_main--vacuum      { background-image: url(../images/category_main_img_vacuum.jpg); }
+.cate_box_main--haircare    { background-image: url(../images/category_main_img_haircare.jpg); }
+.cate_box_main--airpurifier { background-image: url(../images/category_main_img_airpurifier.jpg); }
+.cate_box_main--headphone   { background-image: url(../images/category_main_img_headphone.jpg); }
+.cate_box_main--lighting    { background-image: url(../images/category_main_img_lighting.jpg); }
 .cate_box_main::before {
     content: '';
     position: absolute; inset: 0; z-index: 0;
@@ -128,20 +134,17 @@
 .cate_box_main:hover::before { opacity: 0; }
 .cate_box_main:hover::after  { opacity: 1; }
 
-.cate_box_main p { z-index: 2; }
+.cate_box_main p,
+.cate_box_main .cate_box_main_title { position: relative; z-index: 2; }
 
 .cate_box_main_title {
     display: flex; align-items: center; gap: 12px;
     font-size: 28px; font-weight: 700; letter-spacing: -1px;
 }
-.cate_box_main_title .chevron {
-    display: inline-block;
-    width: 12px; height: 12px; margin-left: -4px;
-    border-right: 3px solid currentColor; border-top: 3px solid currentColor; border-radius: 2px;
-    transition: border-color .5s ease; transform: rotate(45deg);
-}
+.cate_box_main_title .chevron { width: 8px; height: 14px; }
 
 .cate_box_main .contents_article_medium { height: 68px; }
+
 
 /* cate_box */
 .cate_box {
@@ -174,6 +177,7 @@
 
 .cate_box_contents { display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
 .cate_box_contents .cate_box_logo{ height: 25px; }
+.cate_box .contents_article_small { color: #aaa; }
 
 
 .cate_box_corner {
@@ -280,7 +284,7 @@
 }
 
 .event_01_segment_btn.is-active .event_01_segment_thumb {
-    opacity: 0.1;
+    opacity: 0.8;
 }
 
 /* play/pause icon (활성 버튼 중앙) */
@@ -302,6 +306,12 @@
 }
 .event_01_segment_btn.is-active::before,
 .event_01_segment_btn.is-active::after { opacity: 1; }
+.event_01_segment_btn.is-active::before {
+    transition: opacity 0.3s ease, background 0.2s ease;
+}
+.event_01_segment_btn.is-active:hover::before {
+    background: rgba(0, 0, 0, 0.8);
+}
 .event_01_segment_btn.is-active.is-paused::after {
     background-image: url('../images/icon_play_white.svg');
 }
@@ -323,17 +333,14 @@
 }
 .event_01_segment.is-animating .event_01_segment_btn.is-active .event_01_segment_thumb,
 .event_01_segment.is-animating .event_01_segment_btn.is-active:hover .event_01_segment_thumb {
-    opacity: 0.1;
+    opacity: 0.8;
 }
 
 
 
 
 /* ========== BENEFIT ========== */
-.benefit {
-    display: flex; flex-direction: column; align-items: center;
-    margin-bottom: 150px;
-}
+.benefit { margin-bottom: 150px; }
 
 .benefit_box_wrap {
     display: flex; flex-wrap: wrap; gap: 28px;
@@ -344,12 +351,21 @@
     width: calc(25% - 28px * 3 / 4); min-height: 250px; padding: 26px;
     border: 1px solid #b7b7b7; border-radius: 16px;
 }
+.benefit_box p { color: #231F20; }
 
 .benefit_box_title_wrap { display: flex; flex-wrap: wrap; gap: 8px; }
 .benefit_box_title_wrap img { width: 30px; height: 30px; }
 
 
-.benefit_box_article_wrap { display: flex; flex-direction: column; gap: 16px; }
+.benefit_box_article_wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+
+.benefit_box_article_wrap .contents_article_medium { font-weight: 300; line-height: 150%; }
+.benefit_box_article_wrap .contents_article_small { color: #aaa; }
+
+.benefit_box_article_wrap .contents_title_xsmall {
+    display: inline-flex; align-items: center; gap: 6px;
+}
+.benefit_box_article_wrap .contents_title_xsmall .chevron { width: 6px; height: 10px; }
 
 
 

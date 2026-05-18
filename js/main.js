@@ -16,7 +16,6 @@ window.addEventListener('scroll', () => {
     const categoryData = {
         vacuum: {
             title: '청소기',
-            mainImage: 'images/category_main_img_vacuum.jpg',
             description: '강력한 흡입력과 지능형 먼지 감지 기술로 집 안 곳곳을 더 위생적으로 청소하세요.',
             products: [
                 {
@@ -55,7 +54,6 @@ window.addEventListener('scroll', () => {
         },
         haircare: {
             title: '헤어케어',
-            mainImage: 'images/category_main_img_haircare.jpg',
             description: '헤어 드라이어, 스타일러, 스트레이트너, 헤어 에센셜 케어 제품과 액세서리로 구성된 전체 제품군을 구매하세요.',
             products: [
                 {
@@ -95,7 +93,6 @@ window.addEventListener('scroll', () => {
         },
         airpurifier: {
             title: '공기청정기',
-            mainImage: 'images/category_main_img_airpurifier.jpg',
             description: '실내 공기질을 자동으로 감지하고 정화해 사계절 내내 쾌적한 환경을 유지하세요.',
             products: [
                 {
@@ -133,7 +130,6 @@ window.addEventListener('scroll', () => {
         },
         headphone: {
             title: '헤드폰',
-            mainImage: 'images/category_main_img_headphone.jpg',
             description: '몰입감 있는 사운드와 액티브 노이즈 캔슬링으로 음악을 더 깊게 경험하세요.',
             products: [
                 {
@@ -171,7 +167,6 @@ window.addEventListener('scroll', () => {
         },
         lighting: {
             title: '조명',
-            mainImage: 'images/category_main_img_lighting.jpg',
             description: '작업, 휴식, 집중에 맞춰 자연광에 가까운 빛을 제공하는 다이슨 조명을 만나보세요.',
             products: [
                 {
@@ -215,59 +210,38 @@ window.addEventListener('scroll', () => {
         indicator.style.width = btnRect.width + 'px';
     }
 
-    function createProductBox(product) {
-        const bluetoothIcon = product.bluetooth
-            ? '<img src="images/icon_bluetooth_blue.svg" alt="블루투스" class="cate_box_bluetooth">'
-            : '';
-
-        return `
-            <div class="cate_box">
-                <div class="cate_box_product">
-                    <a href="#" class="overlay_click"></a>
-
-                    ${bluetoothIcon}
-
-                    <img src="${product.image}" alt="${product.logoAlt}" class="cate_box_img">
-                </div>
-
-
-                <div class="cate_box_contents">
-                    <a href="#"><img src="${product.logo}" alt="${product.logoAlt}" class="cate_box_logo"></a>
-
-                    <p class="contents_article_medium">
-                        ${product.description}
-                    </p>
-
-                    <p class="contents_article_small category_box_tag">
-                        ${product.tag}
-                    </p>
-                </div>
-
-                <span class="cate_box_corner"></span>
-            </div>
-        `;
-    }
+    const CATE_MAIN_MODIFIERS = ['vacuum', 'haircare', 'airpurifier', 'headphone', 'lighting'];
 
     function renderCategory(categoryKey) {
         const category = categoryData[categoryKey];
-
         if (!category || !cateBoxWrap) return;
 
-        cateBoxWrap.innerHTML = `
-            <div class="cate_box_main" style="background-image: url(${category.mainImage});">
-                <a href="#" class="overlay_click"></a>
+        const mainBox = cateBoxWrap.querySelector('.cate_box_main');
+        if (mainBox) {
+            CATE_MAIN_MODIFIERS.forEach(key => {
+                mainBox.classList.toggle(`cate_box_main--${key}`, key === categoryKey);
+            });
+            mainBox.querySelector('[data-cate-title]').textContent = category.title;
+            mainBox.querySelector('[data-cate-desc]').textContent  = category.description;
+        }
 
-                <p class="cate_box_main_title">
-                    ${category.title}<span class="chevron"></span>
-                </p>
+        const cards = cateBoxWrap.querySelectorAll('.cate_box');
+        cards.forEach((card, idx) => {
+            const product = category.products[idx];
+            if (!product) return;
 
-                <p class="contents_article_medium">
-                    ${category.description}
-                </p>
-            </div>
+            const imgEl  = card.querySelector('[data-product-img]');
+            const logoEl = card.querySelector('[data-product-logo]');
+            const descEl = card.querySelector('[data-product-desc]');
+            const tagEl  = card.querySelector('[data-product-tag]');
+            const btEl   = card.querySelector('[data-product-bluetooth]');
 
-            ${category.products.map(createProductBox).join('')}
-        `;
+            if (imgEl)  { imgEl.src  = product.image; imgEl.alt  = product.logoAlt; }
+            if (logoEl) { logoEl.src = product.logo;  logoEl.alt = product.logoAlt; }
+            if (descEl) descEl.innerHTML = product.description;
+            if (tagEl)  tagEl.innerHTML  = product.tag;
+            if (btEl)   btEl.style.display = product.bluetooth ? '' : 'none';
+        });
 
         renderSubCategories(category.subCategories);
     }
@@ -365,9 +339,9 @@ window.addEventListener('scroll', () => {
     if (!control) return;
 
     var videoEls = document.querySelectorAll('.event_01_video');
-    var titleEl = document.querySelector('.event_title');
-    var descEl  = document.querySelector('.event_desc');
-    var dateEl  = document.querySelector('.event_date');
+    var titleEl = document.querySelector('.banner_title');
+    var descEl  = document.querySelector('.banner_desc');
+    var dateEl  = document.querySelector('.banner_date');
     var activeVideoIdx = 0;
 
     // 5개 슬롯: [0]=활성, [1][2]=비활성(보임), [3][4]=유령(숨김)
