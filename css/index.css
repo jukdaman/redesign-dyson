@@ -348,7 +348,7 @@
         
 .benefit_box {
     display: flex; flex-direction: column; gap: 64px;
-    width: calc(25% - 28px * 3 / 4); min-height: 250px; padding: 26px;
+    width: calc((100% - (28px * 3)) / 4); min-height: 250px; padding: 26px;
     border: 1px solid #b7b7b7; border-radius: 16px;
 }
 .benefit_box p { color: #231F20; }
