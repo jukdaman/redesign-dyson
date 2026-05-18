@@ -249,24 +249,27 @@
 
 
 
-        <!-- ========== EVENT ========== -->
-        <section class="event">
-            <video autoplay muted playsinline loop>
-                <source src="videos/video_haircare_02.mp4" type="video/mp4">
-            </video><!-- video -->
+        <!-- ========== EVENT_01 ========== -->
+        <section class="banner_vid event_01">
+            <video class="event_01_video is-active" src="videos/video_haircare_02.mp4"
+                autoplay muted playsinline loop tabindex="-1" preload="auto" aria-hidden="true"></video>
+            <video class="event_01_video" src="videos/video_haircare_01.mp4"
+                muted playsinline loop tabindex="-1" preload="none" aria-hidden="true"></video>
+            <video class="event_01_video" src="videos/video_haircare_03.mp4"
+                muted playsinline loop tabindex="-1" preload="none" aria-hidden="true"></video>
 
             <div class="banner_contents">
                 <a href="#"><img src="images/logo_dyson_live.svg" alt="" class="product_logo"></img></a>
 
-                <p class="contents_title_xlarge">
+                <p class="contents_title_xlarge event_title">
                     다이슨 블라썸 위크: 에어랩 i.d.
                 </p>
 
-                <p class="contents_article_medium">
+                <p class="contents_article_medium event_desc">
                     다이슨 스타일리스트와 함께하는 블라썸 위크 마지막 라이브.<br>
                     59만원대 에어랩 i.d. 사은품 2종과 스타일링 꿀팁까지!
                 </p>
-                
+
                 <p class="contents_article_small event_date">
                     5일 후 • 2026년 4월 13일 오후 8:00
                 </p>
@@ -275,9 +278,102 @@
                     <a href="#"><div class="btn">더 알아보기</div></a>
                     <a href="#"><p class="btn_text">달력에 추가</p></a>
                 </div>
-            </div>
+            </div><!-- banner_contents -->
+
+            
+            <div class="event_01_segment" id="eventControl"></div>
         </section>
 
 
+
+
+        <!-- ========== BENEFIT ========== -->
+        <section class="benefit">
+            <div class="section_title_wrap">
+                <p class="contents_title_xlarge">다이슨 공식몰 구매 혜택</p>
+                <p class="contents_article_large">오직 다이슨에서만.</p>
+            </div>
+
+
+            <ul class="container benefit_box_wrap">
+                <li class="benefit_box">
+                    <div class="benefit_box_title_wrap">
+                        <img src="images/icon_benefit_delivery.svg" alt="">
+                        <p class="contents_title_large">무료배송과 무료반품</p>
+                    </div>
+
+                    <div class="benefit_box_article_wrap">
+                        <p class="contents_article_medium">
+                            다이슨 제품과 부품은 무료 배송이며, <br>
+                            공식몰 구매 시 7일 내 <br>
+                            무료 반품·환불 가능합니다.
+                        </p>
+
+                        <p class="contents_article_small">
+                            (단, 제품의 현저한 훼손 시 반품 및 환불 불가)
+                        </p>
+                    </div>
+                </li><!-- benefit_box_01 -->
+
+                <li class="benefit_box">
+                    <div class="benefit_box_title_wrap">
+                        <img src="images/icon_benefit_repair.svg" alt="">
+                        <p class="contents_title_large">보증기간 내 무상 A/S</p>
+                    </div>
+
+                    <div class="benefit_box_article_wrap">
+                        <p class="contents_article_medium">
+                            다이슨 조명·유선 청소기 5년, <br>
+                            무선 청소기·공기청정기·헤어 기기 2년, <br>
+                            액세서리·헤어 에센셜 1년.
+                        </p>
+
+                        <p class="contents_article_small">
+                            (제품에 포함된 품질보증서를 참고하시기 바랍니다.)
+                        </p>
+                    </div>
+                </li><!-- benefit_box_02 -->
+
+                <li class="benefit_box">
+                    <div class="benefit_box_title_wrap">
+                        <img src="images/icon_benefit_exclusive.svg" alt="">
+                        <p class="contents_title_large">다이슨 오너 베네핏</p>
+                    </div>
+
+                    <div class="benefit_box_article_wrap">
+                        <p class="contents_article_medium">
+                            제품 등록 후 마케팅 동의 시, <br>
+                            다이슨 오너 혜택을 가장 먼저 <br>
+                            받아보실 수 있습니다.
+                        </p>
+
+                        <a href="#" class="contents_title_xsmall">더 알아보기</a>
+                    </div>
+                </li><!-- benefit_box_03 -->
+
+                <li class="benefit_box">
+                    <div class="benefit_box_title_wrap">
+                        <img src="images/icon_benefit_payment.svg" alt="">
+                        <p class="contents_title_large">카드사 혜택</p>
+                    </div>
+
+                    <div class="benefit_box_article_wrap">
+                        <p class="contents_article_medium">
+                            즉시 할인, 캐시백, <br>
+                            무이자 할부(최대 24개월) 등 <br>
+                            카드사 혜택을 확인하세요.
+                        </p>
+
+                        <a href="#" class="contents_title_xsmall">혜택 자세히 보기</a>
+                    </div>
+                </li><!-- benefit_box_04 -->
+            </ul><!-- benefit_box_wrap -->
+        </section>
+
+
+
+
+        <!-- ========== EVENT_02 ========== -->
+        <section class="event_02"></section>
     </body>
 </html>

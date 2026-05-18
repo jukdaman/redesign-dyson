@@ -37,7 +37,7 @@
 /* ========== CATEGORY ========== */
 .cate {
     position: relative;
-    display: flex; flex-direction: column; align-items: center;
+    display: flex; flex-direction: column; align-items: center; gap: 80px;
     margin-bottom: 100px;
 }
 
@@ -46,7 +46,7 @@
 .cate_segment {
     position: relative;
     display: flex; gap: 8px;
-    margin: 0 auto 80px; padding: 5px; box-sizing: border-box;
+    margin: 0 auto; padding: 5px; box-sizing: border-box;
     border: 1px solid #cdcdcd; border-radius: 30px;
     background: #fff;
 }
@@ -83,7 +83,6 @@
 .cate_box_wrap {
     display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px;
     width: 100%;
-    margin-bottom: 74px;
     opacity: 1;
     transition: opacity 0.2s ease-out;
 }
@@ -138,11 +137,8 @@
 .cate_box_main_title .chevron {
     display: inline-block;
     width: 12px; height: 12px; margin-left: -4px;
-    border-right: 3px solid currentColor;
-    border-top: 3px solid currentColor;
-    border-radius: 2px;
-    transform: rotate(45deg);
-    transition: border-color .5s ease;
+    border-right: 3px solid currentColor; border-top: 3px solid currentColor; border-radius: 2px;
+    transition: border-color .5s ease; transform: rotate(45deg);
 }
 
 .cate_box_main .contents_article_medium { height: 68px; }
@@ -183,9 +179,7 @@
 .cate_box_corner {
     position: absolute; bottom: 0; right: 0;
     width: 0; height: 0;
-    border-style: solid;
-    border-width: 0 0 24px 24px;
-    border-color: transparent transparent #231F20 transparent;
+    border-style: solid; border-width: 0 0 24px 24px; border-color: transparent transparent #231F20 transparent;
     opacity: .05;
     transition: .2s;
 }
@@ -208,19 +202,156 @@
 
 
 /* ========== EVENT ========== */
-.event {
+.banner_vid.event_01 {
     position: relative;
-    width: 100%; max-height: 1050px; margin-bottom: 150px;
+    width: 100%; height: 100vh; max-height: 1050px; margin-bottom: 150px;
     background: #231F20;
     overflow: hidden;
 }
 
 /* video */
-.event video{ width: 100%; object-fit: cover; }
+.event_01_video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease; transform: translateZ(0);
+    pointer-events: none;
+}
+.event_01_video.is-active { opacity: 1; }
+
+.banner_vid.event_01::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background: rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
 
 
 /* contents */
-.event .banner_contents {
-    position: absolute; top: 50%; left: 141px;
+.banner_vid.event_01 .banner_contents {
+    position: absolute; top: 50%; left: 141px; z-index: 2;
     transform: translateY(-130px);
 }
+
+
+/* event_segment */
+.event_01_segment {
+    position: absolute; bottom: 24px; right: 141px; z-index: 2;
+    width: calc(210px + 91px * 2 + 8px * 2); height: 140px;
+    overflow: visible;
+}
+
+.event_01_segment_track {
+    display: flex; align-items: flex-end; gap: 8px;
+    height: 140px;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.event_01_segment_btn {
+    flex-shrink: 0;
+    position: relative;
+    width: 91px; height: 140px; padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 6px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    overflow: hidden;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.event_01_segment_btn.is-active {
+    width: 210px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0);
+}
+
+.event_01_segment_thumb {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.event_01_segment_btn:hover .event_01_segment_thumb {
+    opacity: 0.8;
+}
+
+.event_01_segment_btn.is-active .event_01_segment_thumb {
+    opacity: 0.1;
+}
+
+/* play/pause icon (활성 버튼 중앙) */
+.event_01_segment_btn::before,
+.event_01_segment_btn::after {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    width: 40px; height: 40px;
+    opacity: 0;
+    transition: opacity 0.3s ease; transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+.event_01_segment_btn::before {
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4);
+}
+.event_01_segment_btn::after {
+    background: url('../images/icon_pause_white.svg') no-repeat center / 20px 20px;
+}
+.event_01_segment_btn.is-active::before,
+.event_01_segment_btn.is-active::after { opacity: 1; }
+.event_01_segment_btn.is-active.is-paused::after {
+    background-image: url('../images/icon_play_white.svg');
+}
+
+/*
+    reset 단계에서 아이콘/썸네일 깜빡임 방지.
+    main.js slide()의 setTimeout 안에서 transition을 끊고 상태를 순간 리셋한 뒤
+    double rAF(requestAnimationFrame 2중 중첩)로 복구한다.
+    no-icon-trans / is-animating 클래스는 그 사이를 잇는 연결고리이므로 건드리지 말 것.
+    is-animating hover 차단의 opacity는 기본 thumb opacity(현재 0.3)와 반드시 같아야 한다 —
+    다르면 reset 종료 시 중간값이 끼어 두 번 깜빡인다.
+*/
+.event_01_segment_btn.no-icon-trans::before,
+.event_01_segment_btn.no-icon-trans::after { transition: none !important; }
+.event_01_segment_btn.no-icon-trans .event_01_segment_thumb { transition: none !important; }
+
+.event_01_segment.is-animating .event_01_segment_btn:hover .event_01_segment_thumb {
+    opacity: 0.3; /* 기본 thumb opacity와 동일하게 유지 */
+}
+.event_01_segment.is-animating .event_01_segment_btn.is-active .event_01_segment_thumb,
+.event_01_segment.is-animating .event_01_segment_btn.is-active:hover .event_01_segment_thumb {
+    opacity: 0.1;
+}
+
+
+
+
+/* ========== BENEFIT ========== */
+.benefit {
+    display: flex; flex-direction: column; align-items: center;
+    margin-bottom: 150px;
+}
+
+.benefit_box_wrap {
+    display: flex; flex-wrap: wrap; gap: 28px;
+}
+        
+.benefit_box {
+    display: flex; flex-direction: column; gap: 64px;
+    width: calc(25% - 28px * 3 / 4); min-height: 250px; padding: 26px;
+    border: 1px solid #b7b7b7; border-radius: 16px;
+}
+
+.benefit_box_title_wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.benefit_box_title_wrap img { width: 30px; height: 30px; }
+
+
+.benefit_box_article_wrap { display: flex; flex-direction: column; gap: 16px; }
+
+
+
+
+/* ========== EVENT_02 ========== */

@@ -28,12 +28,12 @@
     width: 100%; height: 100%;
 }
 
-/* contents_title_wrap */
-.contents_title_wrap {
+/* section_title_wrap */
+.section_title_wrap {
     display: flex; flex-wrap: wrap; flex-direction: column; gap: 10px;
     margin-bottom: 64px; text-align: center;
 }
-.contents_title_wrap .contents_article_large {font-weight: 300; color: #555;}
+.section_title_wrap .contents_article_large {font-weight: 300; color: #555;}
 
 /* banner_contents */
 .banner_contents {

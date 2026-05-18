@@ -334,3 +334,208 @@ window.addEventListener('scroll', () => {
         renderCategory(activeBtn.dataset.category);
     }
 })();
+
+
+// Event segment control (video + banner slider)
+(function () {
+    var ITEMS = [
+        {
+            title: '다이슨 블라썸 위크: 에어랩 i.d.',
+            desc: '다이슨 스타일리스트와 함께하는 블라썸 위크 마지막 라이브.<br>59만원대 에어랩 i.d. 사은품 2종과 스타일링 꿀팁까지!',
+            date: '5일 후 • 2026년 4월 13일 오후 8:00'
+        },
+        {
+            title: '에어랩 코안다 2.0 라이브 시연',
+            desc: '코안다 2.0 신기능을 다이슨 엔지니어가 직접 시연합니다.<br>실시간 Q&A 진행.',
+            date: '12일 후 • 2026년 4월 20일 오후 7:00'
+        },
+        {
+            title: '다이슨 V15 청소기 신제품 발표',
+            desc: '레이저 디텍트 기술의 새로운 진화.<br>국내 최초 공개 데모.',
+            date: '19일 후 • 2026년 4월 27일 오후 6:00'
+        }
+    ];
+
+    var GAP = 8;
+    var W_ACTIVE = 210;
+    var W_INACTIVE = 91;
+    var TRANSITION_MS = 500;
+
+    var control = document.getElementById('eventControl');
+    if (!control) return;
+
+    var videoEls = document.querySelectorAll('.event_01_video');
+    var titleEl = document.querySelector('.event_title');
+    var descEl  = document.querySelector('.event_desc');
+    var dateEl  = document.querySelector('.event_date');
+    var activeVideoIdx = 0;
+
+    // 5개 슬롯: [0]=활성, [1][2]=비활성(보임), [3][4]=유령(숨김)
+    var order = [0, 1, 2, 0, 1];
+    var isAnimating = false;
+    var track, btns;
+
+    function fillTail() {
+        order[3] = order[0];
+        order[4] = order[1];
+    }
+
+    // src 교체 없이 opacity로만 전환 — 비활성 영상은 처음으로 되돌림
+    function switchVideo(itemIdx) {
+        videoEls[activeVideoIdx].classList.remove('is-active');
+        videoEls[activeVideoIdx].pause();
+        videoEls[activeVideoIdx].currentTime = 0;
+        videoEls[activeVideoIdx].preload = 'none';
+        videoEls[itemIdx].preload = 'auto';
+        videoEls[itemIdx].classList.add('is-active');
+        videoEls[itemIdx].play().catch(function () {});
+        activeVideoIdx = itemIdx;
+    }
+
+    function updateBanner(itemIdx) {
+        var item = ITEMS[itemIdx];
+        titleEl.textContent = item.title;
+        descEl.innerHTML = item.desc;
+        dateEl.textContent = item.date;
+    }
+
+    function togglePlayPause() {
+        var v = videoEls[activeVideoIdx];
+        if (v.paused) {
+            v.play().catch(function () {});
+            btns[0].classList.remove('is-paused');
+        } else {
+            v.pause();
+            btns[0].classList.add('is-paused');
+        }
+    }
+
+    var THUMBS = [
+        'images/event_01_thumb_01.jpg',
+        'images/event_01_thumb_02.jpg',
+        'images/event_01_thumb_03.jpg'
+    ];
+
+    // 썸네일 사전 디코딩 — src 교체 시 빈 프레임 방지
+    THUMBS.forEach(function (src) {
+        var pre = new Image();
+        pre.src = src;
+    });
+
+    function makeBtn() {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'event_01_segment_btn';
+        var img = document.createElement('img');
+        img.className = 'event_01_segment_thumb';
+        img.alt = '';
+        btn.appendChild(img);
+        return btn;
+    }
+
+    function updateThumbs() {
+        for (var i = 0; i < 5; i++) {
+            var img = btns[i].querySelector('.event_01_segment_thumb');
+            img.src = THUMBS[order[i]];
+        }
+    }
+
+    function init() {
+        fillTail();
+        control.innerHTML = '';
+        track = document.createElement('div');
+        track.className = 'event_01_segment_track';
+
+        for (var i = 0; i < 5; i++) {
+            var btn = makeBtn();
+            // 유령 슬롯은 처음부터 보이지 않도록, 초기 트랜지션도 차단
+            if (i >= 3) {
+                btn.style.transition = 'none';
+                btn.style.opacity = '0';
+            }
+            track.appendChild(btn);
+        }
+
+        control.appendChild(track);
+        btns = track.querySelectorAll('.event_01_segment_btn');
+
+        // 첫 로드 시 width 트랜지션 방지
+        btns[0].style.transition = 'none';
+        btns[0].classList.add('is-active');
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+                btns[0].style.transition = '';
+                btns[3].style.transition = '';
+                btns[4].style.transition = '';
+            });
+        });
+
+        btns[0].onclick = function () { if (!isAnimating) togglePlayPause(); };
+        btns[1].onclick = function () { if (!isAnimating) slide(1); };
+        btns[2].onclick = function () { if (!isAnimating) slide(2); };
+
+        updateThumbs();
+        updateBanner(order[0]);
+    }
+
+    function slide(clickedPos) {
+        isAnimating = true;
+        control.classList.add('is-animating');
+
+        for (var i = 0; i < clickedPos; i++) {
+            btns[i].style.opacity = '0';
+        }
+        btns[0].classList.remove('is-active');
+        btns[clickedPos].classList.add('is-active');
+
+        var shift = clickedPos * (W_INACTIVE + GAP);
+        track.style.transform = 'translateX(-' + shift + 'px)';
+
+        switchVideo(order[clickedPos]);
+        updateBanner(order[clickedPos]);
+
+        // 이동 후 슬롯 1~2 위치로 진입하는 유령버튼만 fade in
+        for (var j = 3; j < 5; j++) {
+            var destSlot = j - clickedPos;
+            if (destSlot === 1 || destSlot === 2) {
+                btns[j].style.opacity = '1';
+            }
+        }
+
+        setTimeout(function () {
+            var removed = order.splice(0, clickedPos);
+            order = order.concat(removed);
+            fillTail();
+
+            track.style.transition = 'none';
+            track.style.transform = 'translateX(0)';
+
+            for (var i = 0; i < 5; i++) {
+                btns[i].style.transition = 'none';
+                btns[i].classList.add('no-icon-trans');
+                btns[i].classList.remove('is-active');
+                btns[i].classList.remove('is-paused');
+                btns[i].style.opacity = '1';
+            }
+            updateThumbs();
+            btns[0].classList.add('is-active');
+            btns[3].style.opacity = '0';
+            btns[4].style.opacity = '0';
+
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    track.style.transition = '';
+                    for (var i = 0; i < 5; i++) {
+                        btns[i].style.transition = '';
+                        btns[i].classList.remove('no-icon-trans');
+                    }
+                    control.classList.remove('is-animating');
+                    isAnimating = false;
+                });
+            });
+        }, TRANSITION_MS + 50);
+    }
+
+    init();
+})();
+
