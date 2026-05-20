@@ -53,22 +53,69 @@
 .banner_contents .contents_article_small { color: #231F20; }
 .banner_btn_wrap { display: flex; align-items: center; gap: 20px; }
 
+.banner_contents .contents_title_xlarge,
+.banner_contents .contents_article_medium,
+.banner_contents .contents_article_small,
+.banner_contents .btn_text { transition: color 0.5s ease, text-shadow 0.5s ease; }
+.banner_contents .logo_product { transition: filter 0.5s ease; }
+
+/* banner_vid — 영상/배경 위 그래디언트 오버레이 */
+.banner_vid::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  pointer-events: none;
+  transition: background 0.5s ease;
+}
+
+/* color — 배너 텍스트 색상 오버라이드 */
+.banner_contents--light .contents_title_xlarge,
+.banner_contents--light .contents_article_medium,
+.banner_contents--light .contents_article_small { color: #fff; }
+.banner_contents--light .btn_text { color: #eee; font-weight: 500; }
+
+.banner_contents--dark .contents_title_xlarge,
+.banner_contents--dark .contents_article_medium,
+.banner_contents--dark .contents_article_small { color: #231F20; }
+
+.banner_contents--supersonic-travel .contents_title_xlarge { color: #FFCBC5; }
+.banner_contents--supersonic-travel .contents_article_medium,
+.banner_contents--supersonic-travel .contents_article_small { color: #FFF2F5; }
+.banner_contents--supersonic-travel .btn_text { color: #FFF2F5; font-weight: 500; }
+
+/* text-shadow — 배너 텍스트 그림자 오버라이드 */
+.banner_contents--shadow-dark .contents_title_xlarge,
+.banner_contents--shadow-dark .contents_article_medium,
+.banner_contents--shadow-dark .contents_article_small,
+.banner_contents--shadow-dark .btn_text { text-shadow: 0 0 20px rgba(0, 0, 0, 0.2); }
+.banner_contents--shadow-dark .logo_product,
+.banner_contents--shadow-dark .btn { filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.2)); }
+
+.banner_contents--shadow-light .contents_title_xlarge,
+.banner_contents--shadow-light .contents_article_medium,
+.banner_contents--shadow-light .contents_article_small,
+.banner_contents--shadow-light .btn_text { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+.banner_contents--shadow-light .logo_product,
+.banner_contents--shadow-light .btn { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)); }
+
+/* scrim — 영상/배경 위 그래디언트 오버라이드 */
+.banner_vid--scrim-dark::after { background: linear-gradient(to right, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0) 70%); }
+.banner_vid--scrim-light::after { background: linear-gradient(to right, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.15) 40%, rgba(255, 255, 255, 0) 70%); }
+
 
 /* btn */
 .btn {
     display: inline-flex; justify-content: center; align-items: center;
-    padding: 14px 34px; border: 2px solid #000; border-radius: 200px;
+    padding: 14px 34px; border: 2px solid #111; border-radius: 200px;
     background-color: #111; color: #fff;
     font-size: 20px; font-weight: 700; letter-spacing: -0.7px;
     transition: .3s;
 }
-.btn:hover {background-color: #fff; color: #000;}
+.btn:hover {background-color: #fff; color: #111;}
 
 .btn_text {
-    font-size: 20px; font-weight: 700; letter-spacing: -0.7px;
-    transition: .15s;
+    font-size: 20px; font-weight: 600; letter-spacing: -0.7px;
+    transition: color 0.5s ease, text-shadow 0.5s ease;
 }
-.btn_text:hover { text-shadow: 0 0 3px #fff; }
 
 
 /* chevron */
@@ -78,7 +125,7 @@
     background-color: currentColor;
     -webkit-mask: url('../images/icon_chevron_more_black.svg') no-repeat center / contain;
             mask: url('../images/icon_chevron_more_black.svg') no-repeat center / contain;
-    transition: background-color .5s ease;
+    transition: background-color .5s ease, transform .2s ease;
 }
 
 
