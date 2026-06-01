@@ -206,8 +206,8 @@
 
 
 
-/* ========== EVENT ========== */
-.banner_vid.event_01 {
+/* ========== BANNER_01 ========== */
+.banner_vid.banner_01 {
     position: relative;
     width: 100%; height: 100vh; max-height: 1050px; margin-bottom: 150px;
     background: #231F20;
@@ -215,36 +215,36 @@
 }
 
 /* video */
-.event_01_video {
+.banner_01_video {
     position: absolute; inset: 0;
     width: 100%; height: 100%; object-fit: cover;
     opacity: 0;
     transition: opacity 0.5s ease; transform: translateZ(0);
     pointer-events: none;
 }
-.event_01_video.is-active { opacity: 1; }
+.banner_01_video.is-active { opacity: 1; }
 
 /* contents */
-.banner_vid.event_01 .banner_contents {
+.banner_vid.banner_01 .banner_contents {
     position: absolute; top: 50%; left: 141px; z-index: 2;
     transform: translateY(-130px);
 }
 
 
-/* event_segment */
-.event_01_segment {
+/* banner_01_segment */
+.banner_01_segment {
     position: absolute; bottom: 24px; right: 141px; z-index: 2;
     width: calc(210px + 91px * 2 + 8px * 2); height: 140px;
     overflow: visible;
 }
 
-.event_01_segment_track {
+.banner_01_segment_track {
     display: flex; align-items: flex-end; gap: 8px;
     height: 140px;
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.event_01_segment_btn {
+.banner_01_segment_btn {
     flex-shrink: 0;
     position: relative;
     width: 91px; height: 140px; padding: 0;
@@ -257,13 +257,13 @@
     transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.event_01_segment_btn.is-active {
+.banner_01_segment_btn.is-active {
     width: 210px;
     background: rgba(255, 255, 255, 0.1);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0);
 }
 
-.event_01_segment_thumb {
+.banner_01_segment_thumb {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
     object-fit: cover;
@@ -272,17 +272,17 @@
     pointer-events: none;
 }
 
-.event_01_segment_btn:hover .event_01_segment_thumb {
+.banner_01_segment_btn:hover .banner_01_segment_thumb {
     opacity: 0.8;
 }
 
-.event_01_segment_btn.is-active .event_01_segment_thumb {
+.banner_01_segment_btn.is-active .banner_01_segment_thumb {
     opacity: 0.8;
 }
 
 /* play/pause icon (활성 버튼 중앙) */
-.event_01_segment_btn::before,
-.event_01_segment_btn::after {
+.banner_01_segment_btn::before,
+.banner_01_segment_btn::after {
     content: '';
     position: absolute; top: 50%; left: 50%;
     width: 40px; height: 40px;
@@ -290,22 +290,22 @@
     transition: opacity 0.3s ease; transform: translate(-50%, -50%);
     pointer-events: none;
 }
-.event_01_segment_btn::before {
+.banner_01_segment_btn::before {
     border-radius: 50%;
     background: rgba(0, 0, 0, 0.4);
 }
-.event_01_segment_btn::after {
+.banner_01_segment_btn::after {
     background: url('../images/icon_pause_white.svg') no-repeat center / 20px 20px;
 }
-.event_01_segment_btn.is-active::before,
-.event_01_segment_btn.is-active::after { opacity: 1; }
-.event_01_segment_btn.is-active::before {
+.banner_01_segment_btn.is-active::before,
+.banner_01_segment_btn.is-active::after { opacity: 1; }
+.banner_01_segment_btn.is-active::before {
     transition: opacity 0.3s ease, background 0.2s ease;
 }
-.event_01_segment_btn.is-active:hover::before {
+.banner_01_segment_btn.is-active:hover::before {
     background: rgba(0, 0, 0, 0.8);
 }
-.event_01_segment_btn.is-active.is-paused::after {
+.banner_01_segment_btn.is-active.is-paused::after {
     background-image: url('../images/icon_play_white.svg');
 }
 
@@ -317,15 +317,15 @@
     is-animating hover 차단의 opacity는 기본 thumb opacity(현재 0.3)와 반드시 같아야 한다 —
     다르면 reset 종료 시 중간값이 끼어 두 번 깜빡인다.
 */
-.event_01_segment_btn.no-icon-trans::before,
-.event_01_segment_btn.no-icon-trans::after { transition: none !important; }
-.event_01_segment_btn.no-icon-trans .event_01_segment_thumb { transition: none !important; }
+.banner_01_segment_btn.no-icon-trans::before,
+.banner_01_segment_btn.no-icon-trans::after { transition: none !important; }
+.banner_01_segment_btn.no-icon-trans .banner_01_segment_thumb { transition: none !important; }
 
-.event_01_segment.is-animating .event_01_segment_btn:hover .event_01_segment_thumb {
+.banner_01_segment.is-animating .banner_01_segment_btn:hover .banner_01_segment_thumb {
     opacity: 0.3; /* 기본 thumb opacity와 동일하게 유지 */
 }
-.event_01_segment.is-animating .event_01_segment_btn.is-active .event_01_segment_thumb,
-.event_01_segment.is-animating .event_01_segment_btn.is-active:hover .event_01_segment_thumb {
+.banner_01_segment.is-animating .banner_01_segment_btn.is-active .banner_01_segment_thumb,
+.banner_01_segment.is-animating .banner_01_segment_btn.is-active:hover .banner_01_segment_thumb {
     opacity: 0.8;
 }
 
@@ -364,4 +364,103 @@
 
 
 
-/* ========== EVENT_02 ========== */
+/* ========== BANNER_02 ========== */
+.banner_02 {
+    position: relative;
+    width: 100%; margin-bottom: 150px;
+    overflow: hidden;
+}
+
+/* owl carousel override */
+.banner_02 .owl-stage-outer { overflow: visible; }
+.banner_02 .owl-stage { display: flex; }
+
+/* slide */
+.banner_02_slide {
+    display: flex; align-items: center; gap: 28px;
+    position: relative;
+    width: 100%; height: 532px;
+    overflow: hidden;
+}
+
+/* bg */
+.banner_02_bg {
+    position: absolute; inset: 0;
+}
+.banner_02_bg img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+}
+.banner_02_bg_fade {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(255,255,255,0) 40%, #fff 80%);
+}
+
+/* subject */
+.banner_02_subject {
+    position: relative; z-index: 1;
+    width: 50%; height: 100%;
+}
+.banner_02_subject img {
+    position: absolute;
+    top: 3.57%; left: 18.59%;
+    width: 77.18%; height: 96.43%;
+    object-fit: contain; object-position: bottom left;
+}
+
+/* contents */
+.banner_02 .banner_contents {
+    position: relative; z-index: 1;
+}
+
+/* owl-nav */
+.banner_02 .owl-nav {
+    position: absolute; top: calc(50% - 24px); left: 24px; right: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    pointer-events: none;
+}
+.banner_02 .owl-nav button.owl-prev,
+.banner_02 .owl-nav button.owl-next {
+    display: flex; justify-content: center; align-items: center;
+    width: 48px; height: 48px;
+    background: #231F20; border-radius: 50%;
+    color: #fff;
+    pointer-events: all;
+    transition: background .2s;
+}
+.banner_02 .owl-nav button.owl-prev:hover,
+.banner_02 .owl-nav button.owl-next:hover { background: #000; }
+.banner_02 .owl-nav button.owl-prev.disabled,
+.banner_02 .owl-nav button.owl-next.disabled { opacity: 0; pointer-events: none; }
+.banner_02 .owl-nav .chevron { width: 10px; height: 10px; }
+
+/* owl-dots */
+.banner_02 .owl-dots {
+    position: absolute; bottom: 20px; left: 0; right: 0;
+    display: flex; justify-content: center; gap: 6px; align-items: center;
+}
+.banner_02 .owl-dot span {
+    display: block;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(0,0,0,0.25);
+    transition: background .2s, width .2s;
+}
+.banner_02 .owl-dot.active span { background: #111; width: 20px; border-radius: 4px; }
+
+/* slide variants */
+.banner_02_bg--white { background: #fff; }
+.banner_02_bg_fade--right {
+    background: linear-gradient(to left, rgba(255,255,255,0) 40%, #fff 80%);
+}
+
+/* logo text (amino / omega) */
+.banner_02_logo_text {
+    font-size: 20px; font-weight: 700; letter-spacing: -0.5px;
+    color: #231F20;
+}
+
+/* btn light variant (chitosan 어두운 배경용) */
+.btn--light {
+    background-color: #fff; color: #111; border-color: #fff;
+}
+.btn--light:hover { background-color: #111; color: #fff; }

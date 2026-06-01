@@ -192,7 +192,7 @@ window.addEventListener('scroll', () => {
    --------------------------------------------------------------------------
    화면 구성:
      ┌──────────────┬───┬───┐ ┌───┬───┐
-     │     [0]      │[1]│[2]│ │[3]│[4]│  ← .event_01_segment_track 내부 5개 버튼
+     │     [0]      │[1]│[2]│ │[3]│[4]│  ← .banner_01_segment_track 내부 5개 버튼
      │ 활성(큰 썸네일) │   │   │ │유령│유령│
      └──────────────┴───┴───┘ └───┴───┘
                 보이는 영역          화면 밖(opacity: 0)
@@ -217,8 +217,8 @@ window.addEventListener('scroll', () => {
 
    HTML 의존성:
      - #eventControl                    : 5개 버튼이 동적으로 주입될 컨테이너
-     - .event_01_video × ITEMS.length   : DOM 순서 = EVENT_ITEMS 인덱스
-     - .banner_vid.event_01             : 배너 섹션 (scrim modifier 적용)
+     - .banner_01_video × ITEMS.length   : DOM 순서 = EVENT_ITEMS 인덱스
+     - .banner_vid.banner_01             : 배너 섹션 (scrim modifier 적용)
      - .banner_contents                 : 배너 텍스트 박스 (color / shadow modifier 적용)
      - .logo_product / .banner_title / .banner_desc / .banner_date : 텍스트 슬롯
    ========================================================================== */
@@ -238,10 +238,10 @@ window.addEventListener('scroll', () => {
     var control = document.getElementById('eventControl');
     if (!control) return; // 이 섹션이 없는 페이지에서는 즉시 종료
 
-    var videoEls   = document.querySelectorAll('.event_01_video');
-    var sectionEl  = document.querySelector('.banner_vid.event_01');
-    var contentsEl = document.querySelector('.banner_vid.event_01 .banner_contents');
-    var logoEl     = document.querySelector('.banner_vid.event_01 .logo_product');
+    var videoEls   = document.querySelectorAll('.banner_01_video');
+    var sectionEl  = document.querySelector('.banner_vid.banner_01');
+    var contentsEl = document.querySelector('.banner_vid.banner_01 .banner_contents');
+    var logoEl     = document.querySelector('.banner_vid.banner_01 .logo_product');
     var titleEl    = document.querySelector('.banner_title');
     var descEl     = document.querySelector('.banner_desc');
     var dateEl     = document.querySelector('.banner_date');
@@ -327,9 +327,9 @@ window.addEventListener('scroll', () => {
     function makeBtn() {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'event_01_segment_btn';
+        btn.className = 'banner_01_segment_btn';
         var img = document.createElement('img');
-        img.className = 'event_01_segment_thumb';
+        img.className = 'banner_01_segment_thumb';
         img.alt = '';
         btn.appendChild(img);
         return btn;
@@ -338,7 +338,7 @@ window.addEventListener('scroll', () => {
     // 5개 슬롯의 썸네일 src 를 현재 order 에 맞춰 한꺼번에 갱신.
     function updateThumbs() {
         for (var i = 0; i < 5; i++) {
-            var img = btns[i].querySelector('.event_01_segment_thumb');
+            var img = btns[i].querySelector('.banner_01_segment_thumb');
             img.src = THUMBS[order[i]];
         }
     }
@@ -351,7 +351,7 @@ window.addEventListener('scroll', () => {
 
         // 트랙: translateX 로 슬라이드되는 컨테이너 (버튼 5개를 가로로 담음)
         track = document.createElement('div');
-        track.className = 'event_01_segment_track';
+        track.className = 'banner_01_segment_track';
 
         for (var i = 0; i < 5; i++) {
             var btn = makeBtn();
@@ -365,7 +365,7 @@ window.addEventListener('scroll', () => {
         }
 
         control.appendChild(track);
-        btns = track.querySelectorAll('.event_01_segment_btn');
+        btns = track.querySelectorAll('.banner_01_segment_btn');
 
         // 첫 로드 시 슬롯 0 이 비활성 → 활성으로 커지는 width 트랜지션이 보이지 않도록
         // 트랜지션을 한 번 차단한 뒤 두 프레임 후에 복구.
@@ -463,3 +463,22 @@ window.addEventListener('scroll', () => {
 
     init();
 })();
+
+
+/* ==========================================================================
+   BANNER_02 — Owl Carousel 슬라이드 배너
+   ========================================================================== */
+$(function () {
+    $('.banner_02_carousel').owlCarousel({
+        items: 1,
+        loop: false,
+        nav: true,
+        dots: true,
+        navText: [
+            '<span class="chevron chevron--left"></span>',
+            '<span class="chevron"></span>'
+        ],
+        autoplay: false,
+        smartSpeed: 400
+    });
+});

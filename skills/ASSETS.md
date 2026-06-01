@@ -18,7 +18,7 @@
 | 카테고리 서브     | `cate_sub_{category}_{type}.jpg`      | `cate_sub_haircare_dryer.jpg` |
 | 제품 이미지       | `product_{name}_{variant}_{nn}.png`   | `product_airwrap_coanda2x_01.png` |
 | 제품 로고         | `logo_{name}[_{variant}].svg`         | `logo_airwrap_coanda2x.svg`, `logo_dyson_white.svg` |
-| 아이콘            | `icon_{name}[_{color}].svg`           | `icon_search_white.svg`, `icon_chevron_more_black.svg` |
+| 아이콘            | `icon_{name}[_{color}].svg`           | `icon_search_white.svg`, `icon_chevron_right.svg` |
 | 기타              | `{name}_img.{ext}`                    | `sticky_img.png` |
 
 ---
@@ -26,5 +26,5 @@
 ## 공통 규칙
 
 - 모든 파일명 `snake_case`
-- 색상 변형 접미: `_white`, `_black`, `_blue` 등
+- 색상 변형 접미: `_white`, `_black`, `_blue` 등. 단 CSS에서 mask + `currentColor`로 색을 입히는 아이콘은 색상 접미사 없이 단일 파일 (`icon_chevron_right.svg` 등)
 - 다중 이미지 넘버링은 **두 자리** (`_01`, `_02`, …)

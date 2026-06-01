@@ -121,12 +121,15 @@
 /* chevron */
 .chevron {
     display: inline-block;
-    width: 8px; height: 13px;
+    width: 13px; height: 13px;
     background-color: currentColor;
-    -webkit-mask: url('../images/icon_chevron_more_black.svg') no-repeat center / contain;
-            mask: url('../images/icon_chevron_more_black.svg') no-repeat center / contain;
+    -webkit-mask: url('../images/icon_chevron_right.svg') no-repeat center / contain;
+            mask: url('../images/icon_chevron_right.svg') no-repeat center / contain;
     transition: background-color .5s ease, transform .2s ease;
 }
+.chevron--up    { -webkit-mask-image: url('../images/icon_chevron_up.svg');    mask-image: url('../images/icon_chevron_up.svg'); }
+.chevron--down  { -webkit-mask-image: url('../images/icon_chevron_down.svg');  mask-image: url('../images/icon_chevron_down.svg'); }
+.chevron--left  { -webkit-mask-image: url('../images/icon_chevron_left.svg');  mask-image: url('../images/icon_chevron_left.svg'); }
 
 
 /* GNB */

@@ -242,7 +242,7 @@ const CATEGORY_DATA = {
    EVENT_ITEMS — 이벤트 영상 배너(상단 큰 비디오 배너) 슬라이드 데이터
 
    배열 길이는 반드시 3 (썸네일 슬롯이 3개로 고정되어 있음).
-   배열 순서 = 화면 표시 순서 = 영상(<video class="event_01_video">)의 DOM 순서.
+   배열 순서 = 화면 표시 순서 = 영상(<video class="banner_01_video">)의 DOM 순서.
    즉, EVENT_ITEMS[0] 은 첫 번째 <video> 와 짝지어집니다.
 
    각 항목 필드:
@@ -302,7 +302,7 @@ const EVENT_ITEMS = [
    배열 길이는 3으로 고정.
    ========================================================================== */
 const EVENT_THUMBS = [
-    'images/event_01_thumb_01.jpg',
-    'images/event_01_thumb_02.jpg',
-    'images/event_01_thumb_03.jpg'
+    'images/banner_01_thumb_01.jpg',
+    'images/banner_01_thumb_02.jpg',
+    'images/banner_01_thumb_03.jpg'
 ];
