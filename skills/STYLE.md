@@ -14,7 +14,7 @@ HTML 또는 CSS 코드를 쓸 때마다 적용. 폰트/타이포 유틸은 [TYPO
 
 - 속성 순서: `href`/`src` → `class` → `alt`/`type`/`role`/`aria-*` → `data-*` → `style`
 - 시맨틱 태그 적극: `<header>`, `<nav>`, `<section>`, `<article>`, `<footer>`
-- 외부 스크립트: `defer` (단, jQuery·owl-carousel은 의존 순서상 `<head>` 동기 로드 유지)
+- 외부 스크립트: `defer` (Swiper 등 라이브러리 포함 — 의존 라이브러리는 사용처 스크립트보다 먼저 `<script>` 배치)
 - 섹션 주석 (전부 대문자, 등호로 감쌈):
   ```html
   <!-- ========== GNB ========== -->
@@ -118,7 +118,7 @@ HTML 또는 CSS 코드를 쓸 때마다 적용. 폰트/타이포 유틸은 [TYPO
 
 - `display: flex` **만** 사용 (grid 금지)
 - `gap`, `justify-content`, `align-items`, `flex-direction`, `flex-wrap` 자유
-- `flex: 1`, `flex-basis`, `flex-grow`, `flex-shrink` OK
+- `flex: 1`, `flex-grow`, `flex-shrink`, `flex-basis` 자제 (CLAUDE.md 「자제」 우선) — 크기가 부모/형제에 암묵적으로 의존. 신규 작업은 `%`·자연 크기를 우선 검토하고, 이미 쓰인 곳은 그대로 유지 가능
 - 컨테이너 표준: `.container { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }`
 
 ---

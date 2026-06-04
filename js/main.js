@@ -14,16 +14,28 @@
 /* ==========================================================================
    GNB — 스크롤 위치에 따라 헤더 압축
    --------------------------------------------------------------------------
-   메인 비디오 영역(.main_img video)을 지나치면 .gnb 에 gnb--compact 를 토글합니다.
+   다음 중 하나라도 해당하면 .gnb 에 gnb--compact 를 토글합니다.
+     - 메인 비디오 영역(.main_img video)을 스크롤로 지나쳤을 때
+     - 뷰포트 높이가 768px 미만이라 헤더에 쓸 세로 공간이 부족할 때
    compact 상태일 때의 스타일은 css/style.css 에 정의되어 있습니다.
    ========================================================================== */
-const gnb = document.querySelector('.gnb');
-const mainImg = document.querySelector('.main_img video');
+(function () {
+    const gnb = document.querySelector('.gnb');
+    const mainImg = document.querySelector('.main_img video');
+    if (!gnb || !mainImg) return; // 이 섹션이 없는 페이지에서는 즉시 종료
 
-window.addEventListener('scroll', () => {
-    // 메인 영상 높이를 넘어가면 compact 모드로
-    gnb.classList.toggle('gnb--compact', window.scrollY > mainImg.offsetHeight);
-});
+    const COMPACT_VIEWPORT_HEIGHT = 768;
+
+    function updateGnbCompact() {
+        const scrolledPast = window.scrollY > mainImg.offsetHeight;
+        const shortViewport = window.innerHeight < COMPACT_VIEWPORT_HEIGHT;
+        gnb.classList.toggle('gnb--compact', scrolledPast || shortViewport);
+    }
+
+    window.addEventListener('scroll', updateGnbCompact);
+    window.addEventListener('resize', updateGnbCompact);
+    updateGnbCompact();
+})();
 
 
 /* ==========================================================================
@@ -128,7 +140,7 @@ window.addEventListener('scroll', () => {
     /* ---------- 페이드 전환 ---------- */
     // FADE_DURATION 만큼 페이드 아웃 → 그 시점에 DOM 갱신 → 다음 프레임에 페이드 인
     // 핵심: 사용자가 빈 화면을 보지 않도록 "이전 콘텐츠가 사라진 직후"에 새 데이터를 그립니다.
-    const FADE_DURATION = 100; // ms (CSS의 transition 시간과 맞춰야 함)
+    const FADE_DURATION = 200; // ms (CSS의 transition 시간과 맞춰야 함)
     let fadeTimer = null;
 
     function switchCategory(categoryKey) {
@@ -225,32 +237,31 @@ window.addEventListener('scroll', () => {
 (function () {
 
     // 이벤트 배너 컨텐츠 데이터는 js/data.js 의 EVENT_ITEMS / EVENT_THUMBS 참고
-    var ITEMS  = EVENT_ITEMS;
-    var THUMBS = EVENT_THUMBS;
+    const ITEMS  = EVENT_ITEMS;
+    const THUMBS = EVENT_THUMBS;
 
     /* ---------- 레이아웃 상수 ---------- */
-    var GAP           = 8;    // 썸네일 사이 간격 (px) — css/index.css 와 동기화
-    var W_ACTIVE      = 210;  // 활성 썸네일 너비 (px) — 현재 코드는 참고용
-    var W_INACTIVE    = 91;   // 비활성 썸네일 너비 (px) — 슬라이드 거리 계산에 사용
-    var TRANSITION_MS = 500;  // 슬라이드 트랜지션 시간 (ms) — CSS와 일치
+    const GAP           = 8;    // 썸네일 사이 간격 (px) — css/index.css 와 동기화
+    const W_INACTIVE    = 91;   // 비활성 썸네일 너비 (px) — 슬라이드 거리 계산에 사용
+    const TRANSITION_MS = 500;  // 슬라이드 트랜지션 시간 (ms) — CSS와 일치
 
     /* ---------- DOM 캐싱 ---------- */
-    var control = document.getElementById('eventControl');
+    const control = document.getElementById('eventControl');
     if (!control) return; // 이 섹션이 없는 페이지에서는 즉시 종료
 
-    var videoEls   = document.querySelectorAll('.banner_01_video');
-    var sectionEl  = document.querySelector('.banner_vid.banner_01');
-    var contentsEl = document.querySelector('.banner_vid.banner_01 .banner_contents');
-    var logoEl     = document.querySelector('.banner_vid.banner_01 .logo_product');
-    var titleEl    = document.querySelector('.banner_title');
-    var descEl     = document.querySelector('.banner_desc');
-    var dateEl     = document.querySelector('.banner_date');
+    const videoEls   = document.querySelectorAll('.banner_01_video');
+    const sectionEl  = document.querySelector('.banner_vid.banner_01');
+    const contentsEl = document.querySelector('.banner_vid.banner_01 .banner_contents');
+    const logoEl     = document.querySelector('.banner_vid.banner_01 .logo_product');
+    const titleEl    = document.querySelector('.banner_title');
+    const descEl     = document.querySelector('.banner_desc');
+    const dateEl     = document.querySelector('.banner_date');
 
     /* ---------- 상태 ---------- */
-    var activeVideoIdx = 0;        // 지금 재생 중인 <video> 의 인덱스
-    var order = [0, 1, 2, 0, 1];   // 각 슬롯에 놓여 있는 ITEMS 인덱스 (위 다이어그램 참고)
-    var isAnimating = false;       // 슬라이드 진행 중 추가 클릭 차단용
-    var track, btns;               // init() 에서 생성/할당
+    let activeVideoIdx = 0;        // 지금 재생 중인 <video> 의 인덱스
+    let order = [0, 1, 2, 0, 1];   // 각 슬롯에 놓여 있는 ITEMS 인덱스 (위 다이어그램 참고)
+    let isAnimating = false;       // 슬라이드 진행 중 추가 클릭 차단용
+    let track, btns;               // init() 에서 생성/할당
 
     // 유령 슬롯(3,4)을 항상 슬롯 0,1 과 동일하게 맞춤 — 슬라이드 직후 빈자리가 안 보이게.
     function fillTail() {
@@ -278,7 +289,7 @@ window.addEventListener('scroll', () => {
     /* ---------- 배너 텍스트/스타일 갱신 ---------- */
     // color / shadow / scrim 은 ITEMS 항목별로 다를 수 있어 클래스로 교체.
     function updateBanner(itemIdx) {
-        var item = ITEMS[itemIdx];
+        const item = ITEMS[itemIdx];
         titleEl.textContent = item.title;
         descEl.innerHTML    = item.desc;   // <br> 포함 가능
         dateEl.textContent  = item.date;
@@ -303,7 +314,7 @@ window.addEventListener('scroll', () => {
 
     /* ---------- 재생/일시정지 (활성 슬롯 클릭) ---------- */
     function togglePlayPause() {
-        var v = videoEls[activeVideoIdx];
+        const v = videoEls[activeVideoIdx];
         if (v.paused) {
             v.play().catch(function () {});
             btns[0].classList.remove('is-paused');
@@ -318,17 +329,17 @@ window.addEventListener('scroll', () => {
        <img src> 를 슬라이드 중에 교체할 때 빈 프레임이 한 번 깜빡이는 현상이 있어,
        페이지 로드 시 모든 썸네일을 미리 캐시에 올려둡니다. */
     THUMBS.forEach(function (src) {
-        var pre = new Image();
+        const pre = new Image();
         pre.src = src;
     });
 
 
     /* ---------- 버튼 DOM 생성 ---------- */
     function makeBtn() {
-        var btn = document.createElement('button');
+        const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'banner_01_segment_btn';
-        var img = document.createElement('img');
+        const img = document.createElement('img');
         img.className = 'banner_01_segment_thumb';
         img.alt = '';
         btn.appendChild(img);
@@ -337,8 +348,8 @@ window.addEventListener('scroll', () => {
 
     // 5개 슬롯의 썸네일 src 를 현재 order 에 맞춰 한꺼번에 갱신.
     function updateThumbs() {
-        for (var i = 0; i < 5; i++) {
-            var img = btns[i].querySelector('.banner_01_segment_thumb');
+        for (let i = 0; i < 5; i++) {
+            const img = btns[i].querySelector('.banner_01_segment_thumb');
             img.src = THUMBS[order[i]];
         }
     }
@@ -353,8 +364,8 @@ window.addEventListener('scroll', () => {
         track = document.createElement('div');
         track.className = 'banner_01_segment_track';
 
-        for (var i = 0; i < 5; i++) {
-            var btn = makeBtn();
+        for (let i = 0; i < 5; i++) {
+            const btn = makeBtn();
             // 유령 슬롯(3,4)은 처음부터 안 보여야 하며, 초기 트랜지션도 차단.
             // (트랜지션이 살아 있으면 첫 페인트에서 opacity 0→1 깜빡임이 생길 수 있음)
             if (i >= 3) {
@@ -398,14 +409,14 @@ window.addEventListener('scroll', () => {
         control.classList.add('is-animating');
 
         // 1) 떠나는 슬롯들(0 ~ clickedPos-1)을 페이드 아웃 — 작아지면서 자연스럽게 사라지도록.
-        for (var i = 0; i < clickedPos; i++) {
+        for (let i = 0; i < clickedPos; i++) {
             btns[i].style.opacity = '0';
         }
         btns[0].classList.remove('is-active');
         btns[clickedPos].classList.add('is-active');
 
         // 2) 트랙 전체를 왼쪽으로 밀기 (이 한 줄이 실제 슬라이드 애니메이션)
-        var shift = clickedPos * (W_INACTIVE + GAP);
+        const shift = clickedPos * (W_INACTIVE + GAP);
         track.style.transform = 'translateX(-' + shift + 'px)';
 
         // 3) 영상/배너 텍스트는 즉시 교체 (시각적으로는 슬라이드와 동시에 바뀌어 보임)
@@ -414,8 +425,8 @@ window.addEventListener('scroll', () => {
 
         // 4) 화면으로 들어오는 유령 슬롯만 골라서 fade in.
         //    슬라이드 후 destSlot 이 1 또는 2가 되는 유령만 보이게 됨.
-        for (var j = 3; j < 5; j++) {
-            var destSlot = j - clickedPos;
+        for (let j = 3; j < 5; j++) {
+            const destSlot = j - clickedPos;
             if (destSlot === 1 || destSlot === 2) {
                 btns[j].style.opacity = '1';
             }
@@ -426,7 +437,7 @@ window.addEventListener('scroll', () => {
         //    order 를 회전시키고 썸네일을 다시 그리면, 사용자 눈에는 변화가 없습니다.
         setTimeout(function () {
             // order 회전: 앞에서 clickedPos 개를 잘라내 뒤에 붙임
-            var removed = order.splice(0, clickedPos);
+            const removed = order.splice(0, clickedPos);
             order = order.concat(removed);
             fillTail();
 
@@ -434,7 +445,7 @@ window.addEventListener('scroll', () => {
             track.style.transition = 'none';
             track.style.transform = 'translateX(0)';
 
-            for (var i = 0; i < 5; i++) {
+            for (let i = 0; i < 5; i++) {
                 btns[i].style.transition = 'none';
                 btns[i].classList.add('no-icon-trans'); // 아이콘(재생/일시정지) 트랜지션도 일시 차단
                 btns[i].classList.remove('is-active');
@@ -450,7 +461,7 @@ window.addEventListener('scroll', () => {
             requestAnimationFrame(function () {
                 requestAnimationFrame(function () {
                     track.style.transition = '';
-                    for (var i = 0; i < 5; i++) {
+                    for (let i = 0; i < 5; i++) {
                         btns[i].style.transition = '';
                         btns[i].classList.remove('no-icon-trans');
                     }
@@ -466,19 +477,18 @@ window.addEventListener('scroll', () => {
 
 
 /* ==========================================================================
-   BANNER_02 — Owl Carousel 슬라이드 배너
+   BANNER_02 — Swiper 슬라이드 배너
    ========================================================================== */
-$(function () {
-    $('.banner_02_carousel').owlCarousel({
-        items: 1,
-        loop: false,
-        nav: true,
-        dots: true,
-        navText: [
-            '<span class="chevron chevron--left"></span>',
-            '<span class="chevron"></span>'
-        ],
-        autoplay: false,
-        smartSpeed: 400
-    });
+new Swiper('.banner_02_carousel', {
+    slidesPerView: 1,
+    loop: true,
+    speed: 400,
+    navigation: {
+        prevEl: '.banner_02 .swiper-button-prev',
+        nextEl: '.banner_02 .swiper-button-next'
+    },
+    pagination: {
+        el: '.banner_02 .swiper-pagination',
+        clickable: true
+    }
 });

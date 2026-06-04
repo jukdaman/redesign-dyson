@@ -42,14 +42,14 @@
 
 /* banner_contents */
 .banner_contents {
-    display: flex; flex-direction: column; gap: 32px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 32px;
 }
-.banner_title_wrap { display: flex; flex-direction: column; gap: 12px; }
+.banner_title_wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .banner_contents .logo_product { height: 30px; }
 .banner_contents .contents_title_xlarge { color: #231F20; }
 .banner_contents .contents_article_medium { color: #555; }
 
-.banner_lower_wrap { display: flex; flex-direction: column; gap: 12px; }
+.banner_lower_wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .banner_contents .contents_article_small { color: #231F20; }
 .banner_btn_wrap { display: flex; align-items: center; gap: 20px; }
 

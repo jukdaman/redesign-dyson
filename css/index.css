@@ -9,27 +9,27 @@
 /* video */
 .main_img video{ width: 100%; max-height: calc(100vh - 140px - 80px); object-fit: cover; }
 
-/* sticky */
-.sticky {
+/* main_promo */
+.main_promo {
     position: relative;
     background: linear-gradient(90deg, rgba(253, 209, 181, 1) 0%, rgba(201, 254, 245, 1) 100%);
     box-shadow: 0px 0px 40px 0px rgba(0, 0, 0, 0.2);
 }
 
-.sticky_wrap {
+.main_promo_wrap {
     display: flex; justify-content: space-between; align-items: center;
     position: relative;
     height: 120px;
 }
 
-.sticky_img {
+.main_promo_img {
     width: 70px; height: 138px; margin-right: 20px;
     background: url(../images/sticky_img.png) no-repeat 50% 50% / cover;
 }
 
-.sticky_title_wrap { flex: 1; position: relative; }
-.sticky_title_wrap .contents_title_large { color: #663728; }
-.sticky_title_wrap .contents_article_small { color: #555; }
+.main_promo_title_wrap { flex: 1; position: relative; }
+.main_promo_title_wrap .contents_title_large { color: #663728; }
+.main_promo_title_wrap .contents_article_small { color: #555; }
 
 
 
@@ -141,7 +141,7 @@
     display: flex; align-items: center; gap: 12px;
     font-size: 28px; font-weight: 700; letter-spacing: -1px;
 }
-.cate_box_main_title .chevron { width: 8px; height: 14px; }
+.cate_box_main_title .chevron { width: 18px; height: 18px; }
 .cate_box_main:hover .cate_box_main_title .chevron { transform: translateX(4px); }
 
 .cate_box_main .contents_article_medium { height: 68px; }
@@ -371,87 +371,62 @@
     overflow: hidden;
 }
 
-/* owl carousel override */
-.banner_02 .owl-stage-outer { overflow: visible; }
-.banner_02 .owl-stage { display: flex; }
-
-/* slide */
+/* slide — bg/fade/배경색은 슬라이드별 inline style */
 .banner_02_slide {
-    display: flex; align-items: center; gap: 28px;
+    display: flex; align-items: center;
     position: relative;
     width: 100%; height: 532px;
+    background-repeat: no-repeat;
     overflow: hidden;
 }
 
-/* bg */
-.banner_02_bg {
-    position: absolute; inset: 0;
-}
-.banner_02_bg img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%; object-fit: cover;
-}
-.banner_02_bg_fade {
-    position: absolute; inset: 0;
-    background: linear-gradient(to right, rgba(255,255,255,0) 40%, #fff 80%);
-}
-
-/* subject */
+/* subject — 좌 절반, png 를 중앙 seam 쪽에 고정 (이미지/위치는 inline) */
 .banner_02_subject {
     position: relative; z-index: 1;
     width: 50%; height: 100%;
-}
-.banner_02_subject img {
-    position: absolute;
-    top: 3.57%; left: 18.59%;
-    width: 77.18%; height: 96.43%;
-    object-fit: contain; object-position: bottom left;
+    background-repeat: no-repeat;
 }
 
-/* contents */
+/* contents — 우 절반, 텍스트를 seam 오른쪽에 anchor */
 .banner_02 .banner_contents {
     position: relative; z-index: 1;
+    width: 50%; box-sizing: border-box;
+    padding-left: 40px;
 }
 
-/* owl-nav */
-.banner_02 .owl-nav {
-    position: absolute; top: calc(50% - 24px); left: 24px; right: 24px;
-    display: flex; justify-content: space-between; align-items: center;
-    pointer-events: none;
-}
-.banner_02 .owl-nav button.owl-prev,
-.banner_02 .owl-nav button.owl-next {
+/* nav */
+.banner_02 .swiper-button-prev,
+.banner_02 .swiper-button-next {
     display: flex; justify-content: center; align-items: center;
+    position: absolute; top: calc(50% - 24px);
     width: 48px; height: 48px;
+    margin: 0;
     background: #231F20; border-radius: 50%;
     color: #fff;
-    pointer-events: all;
     transition: background .2s;
 }
-.banner_02 .owl-nav button.owl-prev:hover,
-.banner_02 .owl-nav button.owl-next:hover { background: #000; }
-.banner_02 .owl-nav button.owl-prev.disabled,
-.banner_02 .owl-nav button.owl-next.disabled { opacity: 0; pointer-events: none; }
-.banner_02 .owl-nav .chevron { width: 10px; height: 10px; }
+.banner_02 .swiper-button-prev { left: 24px; right: auto; }
+.banner_02 .swiper-button-next { right: 24px; left: auto; }
+.banner_02 .swiper-button-prev:hover,
+.banner_02 .swiper-button-next:hover { background: #000; }
+.banner_02 .swiper-button-prev::after,
+.banner_02 .swiper-button-next::after { content: none; }
+.banner_02 .swiper-button-disabled { opacity: 0; pointer-events: none; }
+.banner_02 .swiper-button-prev .chevron,
+.banner_02 .swiper-button-next .chevron { width: 11px; height: 11px; }
 
-/* owl-dots */
-.banner_02 .owl-dots {
+/* pagination */
+.banner_02 .swiper-pagination {
+    display: flex; justify-content: center; align-items: center; gap: 10px;
     position: absolute; bottom: 20px; left: 0; right: 0;
-    display: flex; justify-content: center; gap: 6px; align-items: center;
 }
-.banner_02 .owl-dot span {
-    display: block;
-    width: 8px; height: 8px; border-radius: 50%;
-    background: rgba(0,0,0,0.25);
-    transition: background .2s, width .2s;
+.banner_02 .swiper-pagination-bullet {
+    width: 9px; height: 9px; margin: 0; border-radius: 50%; box-sizing: border-box;
+    border: 1px solid #111;
+    background: transparent; opacity: 1;
+    transition: background .2s;
 }
-.banner_02 .owl-dot.active span { background: #111; width: 20px; border-radius: 4px; }
-
-/* slide variants */
-.banner_02_bg--white { background: #fff; }
-.banner_02_bg_fade--right {
-    background: linear-gradient(to left, rgba(255,255,255,0) 40%, #fff 80%);
-}
+.banner_02 .swiper-pagination-bullet-active { background: #111; }
 
 /* logo text (amino / omega) */
 .banner_02_logo_text {

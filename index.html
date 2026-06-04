@@ -4,12 +4,8 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <!-- OWLCAROUSEL -->
-        <link rel="stylesheet" href="css/owl.carousel.min.css">
-        <link rel="stylesheet" href="css/owl.theme.default.min.css">
-        <script src="js/jquery.min.js"></script>
-        <script src="js/owl.carousel.js"></script>
-        <script src="js/carousel.js"></script>
+        <!-- SWIPER -->
+        <link rel="stylesheet" href="css/swiper-bundle.min.css">
 
         <!-- CSS -->
         <link rel="stylesheet" href="css/reset.css">
@@ -19,6 +15,7 @@
         <link rel="stylesheet" href="css/responsive_index.css">
 
         <!-- JS -->
+        <script src="js/swiper-bundle.min.js" defer></script>
         <script src="js/data.js" defer></script>
         <script src="js/main.js" defer></script>
         <script src="js/responsive.js" defer></script>
@@ -73,11 +70,11 @@
             </video><!-- video -->
 
 
-            <div class="sticky">
-                <div class="container sticky_wrap">
-                    <div class="sticky_img"></div>
+            <div class="main_promo">
+                <div class="container main_promo_wrap">
+                    <div class="main_promo_img"></div>
 
-                    <div class="sticky_title_wrap">
+                    <div class="main_promo_title_wrap">
                         <p class="contents_title_large">
                             <a href="#">
                                 다이슨 블라썸 위크! 에어랩 i.d. 59만원대 + 정품 파우치까지
@@ -91,7 +88,7 @@
                     
                     <a href="#"><div class="btn">더 알아보기</div></a>
                 </div>
-            </div><!-- sticky -->
+            </div><!-- main_promo -->
         </section>
 
 
@@ -144,7 +141,7 @@
                             과도한 열 손상 없이.
                         </p>
 
-                        <p class="contents_article_small category_box_tag" data-product-tag>
+                        <p class="contents_article_small" data-product-tag>
                             *스페셜 각인 서비스<br>
                             *카드사 최대 12개월 무이자 할부 혜택
                         </p>
@@ -171,7 +168,7 @@
                             나만의 모발 프로필에 맞춰 자동으로 완성하는 맞춤 스타일링.
                         </p>
 
-                        <p class="contents_article_small category_box_tag" data-product-tag>
+                        <p class="contents_article_small" data-product-tag>
                             *MyDyson 앱 연동<br>
                             *카드사 최대 12개월 무이자 할부 혜택
                         </p>
@@ -198,7 +195,7 @@
                             코안다 효과로 다양한 스타일을 완성하는 오리지널 멀티 스타일러.
                         </p>
 
-                        <p class="contents_article_small category_box_tag" data-product-tag>
+                        <p class="contents_article_small" data-product-tag>
                             *스페셜 각인 서비스<br>
                             *무료 배송 및 반품 혜택
                         </p>
@@ -227,7 +224,7 @@
 
             <div class="banner_contents banner_contents--dark banner_contents--shadow-light">
                 <div class="banner_title_wrap">
-                    <a href="#"><img src="images/logo_dyson_live.svg" alt="" class="logo_product"></img></a>
+                    <a href="#"><img src="images/logo_dyson_live.svg" alt="" class="logo_product"></a>
 
                     <p class="contents_title_xlarge banner_title">
                         다이슨 블라썸 위크: 에어랩 i.d.
@@ -346,17 +343,11 @@
 
         <!-- ========== BANNER_02 ========== -->
         <section class="banner_02">
-            <div class="owl-carousel banner_02_carousel">
+            <div class="swiper banner_02_carousel">
+                <div class="swiper-wrapper">
 
-                <div class="banner_02_slide">
-                    <div class="banner_02_bg">
-                        <img src="images/banner_landscape_supersonic_bg.jpg" alt="" aria-hidden="true">
-                        <div class="banner_02_bg_fade"></div>
-                    </div>
-
-                    <div class="banner_02_subject">
-                        <img src="images/banner_landscape_supersonic_subject.png" alt="">
-                    </div>
+                <div class="swiper-slide banner_02_slide" style="background-color: #231F20; background-image: linear-gradient(to right, rgba(255,255,255,0) 40%, #fff 80%), url(images/banner_landscape_supersonic_bg.jpg); background-position: center, center; background-size: cover, cover;">
+                    <div class="banner_02_subject" style="background-image: url(images/banner_landscape_supersonic_subject.png); background-position: right 40px bottom; background-size: auto 532px;"></div>
 
                     <div class="banner_contents banner_contents--dark">
                         <div class="banner_title_wrap">
@@ -386,14 +377,8 @@
                 </div><!-- banner_02_slide -->
 
 
-                <div class="banner_02_slide">
-                    <div class="banner_02_bg banner_02_bg--white">
-                        <div class="banner_02_bg_fade banner_02_bg_fade--right"></div>
-                    </div>
-
-                    <div class="banner_02_subject">
-                        <img src="images/banner_landscape_subject_amino.png" alt="">
-                    </div>
+                <div class="swiper-slide banner_02_slide" style="background-color: #fff;">
+                    <div class="banner_02_subject" style="background-image: url(images/banner_landscape_subject_amino.png); background-position: right 120px center; background-size: auto 380px;"></div>
 
                     <div class="banner_contents banner_contents--dark">
                         <div class="banner_title_wrap">
@@ -419,15 +404,8 @@
                 </div><!-- banner_02_slide -->
 
 
-                <div class="banner_02_slide">
-                    <div class="banner_02_bg">
-                        <img src="images/banner_landscape_bg_chitosan.png" alt="" aria-hidden="true">
-                        <div class="banner_02_bg_fade"></div>
-                    </div>
-
-                    <div class="banner_02_subject">
-                        <img src="images/banner_landscape_subject_chitosan.png" alt="">
-                    </div>
+                <div class="swiper-slide banner_02_slide" style="background-color: #231F20; background-image: url(images/banner_landscape_bg_chitosan.png); background-position: right center; background-size: auto 532px;">
+                    <div class="banner_02_subject" style="background-image: url(images/banner_landscape_subject_chitosan.png); background-position: right 80px bottom; background-size: auto 460px;"></div>
 
                     <div class="banner_contents banner_contents--light">
                         <div class="banner_title_wrap">
@@ -453,15 +431,8 @@
                 </div><!-- banner_02_slide -->
 
 
-                <div class="banner_02_slide">
-                    <div class="banner_02_bg">
-                        <img src="images/banner_landscape_bg_omega.png" alt="" aria-hidden="true">
-                        <div class="banner_02_bg_fade"></div>
-                    </div>
-
-                    <div class="banner_02_subject">
-                        <img src="images/banner_landscape_subject_omega.png" alt="">
-                    </div>
+                <div class="swiper-slide banner_02_slide" style="background-color: #fff; background-image: url(images/banner_landscape_bg_omega.png), url(images/banner_landscape_bg_omega.png); background-position: left top, right bottom; background-size: 480px auto, 480px auto;">
+                    <div class="banner_02_subject" style="background-image: url(images/banner_landscape_subject_omega.png); background-position: right 150px bottom; background-size: auto 400px;"></div>
 
                     <div class="banner_contents banner_contents--dark">
                         <div class="banner_title_wrap">
@@ -486,6 +457,12 @@
                     </div><!-- banner_contents -->
                 </div><!-- banner_02_slide -->
 
+                </div><!-- swiper-wrapper -->
+
+                <div class="swiper-button-prev"><span class="chevron chevron--left"></span></div>
+                <div class="swiper-button-next"><span class="chevron"></span></div>
+
+                <div class="swiper-pagination"></div>
             </div><!-- banner_02_carousel -->
         </section><!-- banner_02 -->
     </body>
