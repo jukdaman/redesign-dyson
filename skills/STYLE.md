@@ -1,10 +1,11 @@
 # STYLE — HTML + CSS 컨벤션
 
-HTML 또는 CSS 코드를 쓸 때마다 적용. 폰트/타이포 유틸은 [TYPOGRAPHY.md](TYPOGRAPHY.md), 파일 분기는 [STRUCTURE.md](STRUCTURE.md), 에셋 네이밍은 [ASSETS.md](ASSETS.md) 참고.
+HTML 또는 CSS 코드를 쓸 때마다 적용. 공용 컴포넌트는 [COMPONENTS.md](COMPONENTS.md), 폰트/타이포 유틸은 [TYPOGRAPHY.md](TYPOGRAPHY.md), 파일 분기는 [STRUCTURE.md](STRUCTURE.md), 에셋 네이밍은 [ASSETS.md](ASSETS.md) 참고.
 
 ---
 
 ## 공통
+
 - 들여쓰기 **스페이스 4칸** (HTML/CSS 모두)
 - 문서의 현재 상태에서 지침에 없거나 기존 지침과 충돌하는 규칙이 보일 경우, 해당 구조를 지침에 반영할지 여부를 사용자에게 확인.
 
@@ -13,7 +14,8 @@ HTML 또는 CSS 코드를 쓸 때마다 적용. 폰트/타이포 유틸은 [TYPO
 ## HTML
 
 - 속성 순서: `href`/`src` → `class` → `alt`/`type`/`role`/`aria-*` → `data-*` → `style`
-- 시맨틱 태그 적극: `<header>`, `<nav>`, `<section>`, `<article>`, `<footer>`
+- 시맨틱 태그 적극: `<header>`, `<nav>`, `<section>`, `<article>`, `<footer>`. 네이티브 요소로 의미가 표현되면 div+JS보다 우선 (`<details>`, `<dialog>`, `<button>` 등)
+- 클릭 영역 전체가 링크면 `<a>`가 블록을 감싼다 — `<a href="#"><div class="btn">` 같은 a>div 중첩은 만들지 않는다 (`.btn`을 `<a>`에 직접)
 - 외부 스크립트: `defer` (Swiper 등 라이브러리 포함 — 의존 라이브러리는 사용처 스크립트보다 먼저 `<script>` 배치)
 - 섹션 주석 (전부 대문자, 등호로 감쌈):
   ```html
@@ -31,6 +33,26 @@ HTML 또는 CSS 코드를 쓸 때마다 적용. 폰트/타이포 유틸은 [TYPO
   - 섹션 내 큰 블록 간 (upper/lower, 주요 div 등): 빈 줄 2개
   - 블록 내 형제 요소 간: 빈 줄 1개
   - 의미적으로 강하게 묶인 짝 (nav 버튼들, title+category 등): 빈 줄 없음
+
+### 헤딩
+
+- **h1은 페이지당 정확히 1개.** 시각 디자인에 큰 제목이 없으면 `sr-only` 패턴으로 화면에서 숨기고 스크린리더·SEO에만 노출:
+  ```css
+  .sr-only {
+      position: absolute;
+      width: 1px; height: 1px; margin: -1px; padding: 0;
+      border: 0;
+      clip-path: inset(50%);
+      overflow: hidden; white-space: nowrap;
+  }
+  ```
+- h2 이하는 계층을 건너뛰지 않는다 (h2 다음 h4 금지). 섹션 제목은 보통 h2.
+
+### 이미지·미디어
+
+- 의미 있는 이미지는 `<img>` + 구체적 `alt`. 장식 이미지는 CSS background 또는 `alt=""`+`aria-hidden="true"`
+- 폴드 아래 `<img>`는 `loading="lazy"` `decoding="async"` 기본
+- 자동재생 비디오: `muted` `playsinline` 필수, `preload`는 뷰포트 진입 시점 기준으로 판단
 
 ---
 
@@ -63,6 +85,12 @@ HTML 또는 CSS 코드를 쓸 때마다 적용. 폰트/타이포 유틸은 [TYPO
 }
 ```
 
+### nesting · :is()
+
+- **CSS nesting은 신규 코드부터 사용 가능.** 기존 코드는 해당 구역을 손볼 때 점진 전환 (일괄 재포맷 금지 — diff 폭발).
+- 중첩 깊이는 **2단까지** — 더 깊으면 셀렉터를 끊거나 클래스를 부여한다.
+- 같은 스타일을 받는 셀렉터 나열이 3개 이상이면 `:is()`로 압축을 검토한다.
+
 ---
 
 ## CSS 네이밍
@@ -92,42 +120,42 @@ HTML 또는 CSS 코드를 쓸 때마다 적용. 폰트/타이포 유틸은 [TYPO
 
 ---
 
-## 색상
+## 색상·토큰
 
-- HEX 우선, 투명도/그래디언트는 `rgba()`
-- CSS Variables 도입 금지
-- 현재 팔레트:
-  - 검정/딥: `#111`, `#231F20`, `#333`
-  - 그레이: `#555`, `#616161`, `#aaa`, `#b7b7b7`, `#cdcdcd`, `#f0f0f0`
-  - 배경: `#F5F4F7`, `#fff`
-  - 강조(예): `#FFCBC5`, `#FFF2F5`, `#663728`
-  - rgba 오버레이/그라디언트는 사용처에 인라인 — `rgba(0,0,0,0.5)`, `rgba(255,255,255,0.4)` 등
+- **반복되는 값은 CSS 변수 토큰 우선** — 색, 공통 간격, radius, GNB 높이 등. 1회성 값만 직접 표기.
+- 토큰은 `style.css` 상단 `:root`에 모은다. 네이밍은 `--{역할}` (예: `--ink`, `--gap-card`, `--gnb-height`).
+- 투명도가 필요한 1회성 오버레이/그라디언트는 `rgba()` 인라인 허용.
+- 토큰 표는 R1(토큰화) 완료 시 여기에 등재한다. ([REFACTOR.md](REFACTOR.md))
 
 ---
 
 ## 단위
 
-- 기본 `px` (`14px`, `120px`, letter-spacing `-0.5px` / `-1px`)
-- 뷰포트 의존만 `vw` / `vh`
-- 동적 계산 `calc()` OK — 예: `calc(100vh - 140px - 80px)`, `calc((100% - (28px * 3)) / 4)`
-- `rem`, `em` 금지
+- **font-size는 `rem` 기본** (16px = 1rem) — 사용자 브라우저 폰트 배율 존중
+- `em`은 font-size 연동 목적(letter-spacing, line-height 등)에 한정
+- 레이아웃 치수(width, padding, border 등)는 `px` 기본
+- 뷰포트 의존은 `vw`/`vh` (모바일 대응 시 `dvh` 검토 — 제안 게이트)
+- 동적 계산 `calc()`, 범위 제한 `clamp()`/`min()`/`max()` 자유
 
 ---
 
 ## 레이아웃
 
-- `display: flex` **만** 사용 (grid 금지)
-- `gap`, `justify-content`, `align-items`, `flex-direction`, `flex-wrap` 자유
-- `flex: 1`, `flex-grow`, `flex-shrink`, `flex-basis` 자제 (CLAUDE.md 「자제」 우선) — 크기가 부모/형제에 암묵적으로 의존. 신규 작업은 `%`·자연 크기를 우선 검토하고, 이미 쓰인 곳은 그대로 유지 가능
+- **grid와 flex를 용도로 구분한다**:
+  - **grid** — 2차원 배치, 균등 N열 분할, 칸 크기를 부모가 결정하는 구조 (`repeat()`, `minmax()`, `gap`)
+  - **flex** — 1차원 정렬, 콘텐츠 크기 기반 배치, 가로/세로 축 정렬
+- 균등 분할에 `calc((100% - gap*n) / m)` 같은 계산식을 쓰지 않는다 — grid `repeat()`가 대체
+- `flex: 1` 등 flex 계산 속성 자유. 단 크기 의도가 읽히도록 (남는 공간 채우기 = `flex: 1`)
 - 컨테이너 표준: `.container { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }`
+- 박스 비율 고정은 `aspect-ratio` 우선 (height 매직넘버 지양)
 
 ---
 
 ## 속성 선언 순서
 
-1. display / flex 계열 (`flex-direction`, `justify-content`, `align-items`, `gap`)
+1. display / grid·flex 계열 (`grid-template-*`, `flex-direction`, `justify-content`, `align-items`, `gap`)
 2. position / inset / top·right·bottom·left / z-index
-3. width / height / min-* / margin / padding
+3. width / height / aspect-ratio / min-* / margin / padding
 4. border / border-radius / box-sizing
 5. background / color
 6. font-* / line-height / letter-spacing / text-align / text-decoration / white-space
@@ -152,50 +180,14 @@ HTML 또는 CSS 코드를 쓸 때마다 적용. 폰트/타이포 유틸은 [TYPO
 
 | 파일                | 역할 |
 |---------------------|------|
-| `reset.css`         | 손대지 않음 |
-| `style.css`         | 공통 (`@font-face`, 타이포 유틸, 버튼·`btn`, GNB, `.container`, `.chevron`, 공용 컴포넌트) |
+| `reset.css`         | 최소 리셋 — 수정은 승인된 변경만 (포커스 정책 등) |
+| `style.css`         | 공통 (`:root` 토큰, `@font-face`, 타이포 유틸, 공용 컴포넌트, GNB, `.container`) |
 | `{page}.css`        | 페이지 전용 섹션 스타일 |
 | `responsive*.css`   | 모든 반응형. 베이스 CSS에 미디어쿼리 섞지 말 것 |
 
 ---
 
-## chevron
+## 모션·접근성
 
-방향 화살표 공용 컴포넌트. `style.css`에 base + modifier 정의, SVG는 `images/icon_chevron_{up|down|left|right}.svg` 4개.
-
-### 동작 방식
-
-- `<span class="chevron"></span>` 단독 사용 (자식 없음)
-- 색상은 mask + `background-color: currentColor` → 부모 텍스트 색상을 자동 상속. SVG 파일 색상 분기 불필요 (`_black`/`_white` 안 만듦)
-- 크기는 사용처에서 `width`/`height`로 지정. SVG viewBox가 13×13 정사각형이라 사용처도 **정사각형 박스**가 시각 비율상 자연스러움
-
-### 방향 modifier
-
-| 클래스             | 의미        |
-|--------------------|-------------|
-| `.chevron`         | base, right |
-| `.chevron--up`     | up          |
-| `.chevron--down`   | down        |
-| `.chevron--left`   | left        |
-
-회전(`transform: rotate`)이나 반전(`transform: scaleX(-1)`)으로 방향 만들지 않는다 — transform은 사용처의 hover 등에서 자유롭게 쓸 수 있어야 한다.
-
-### SVG 작성 규칙
-
-chevron뿐 아니라 mask로 색을 입히는 모든 아이콘 SVG에 적용:
-
-- viewBox는 **정사각형** (회전·반전 modifier 추가 가능성 + 사용처 자유도)
-- 선 모양은 `<path>` + `stroke` + `stroke-linecap="round"` + `stroke-linejoin="round"` — fill 다각형으로 외곽을 그리지 않는다 (좌표 폭증)
-- `fill="none"`, `stroke="black"` 고정. 실제 색은 CSS `currentColor`가 입힘
-- 회전된 방향 만들 때 `<g transform="rotate(...)">` 래퍼보다 path 좌표를 직접 회전한 값으로 쓰는 게 깔끔 (꼭짓점 3개뿐)
-
-### 사용처 패턴
-
-```html
-<a href="#" class="contents_title_xsmall">더 알아보기<span class="chevron"></span></a>
-```
-
-```css
-.benefit_box_article_wrap .contents_title_xsmall .chevron { width: 10px; height: 10px; }
-.benefit_box_article_wrap .contents_title_xsmall:hover .chevron { transform: translateX(4px); }
-```
+- transition/animation을 쓰는 페이지는 `prefers-reduced-motion: reduce` 미디어쿼리로 무력화 경로를 둔다 (공통은 `responsive.css`가 아닌 `style.css` 하단 — 반응형이 아니라 접근성 설정이므로)
+- 포커스 가능한 요소의 포커스 표시(outline)를 제거하지 않는다. 디자인과 충돌하면 `:focus-visible`로 커스텀 스타일 제공
