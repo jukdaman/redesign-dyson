@@ -28,3 +28,23 @@
 - 모든 파일명 `snake_case`
 - 색상 변형 접미: `_white`, `_black`, `_blue` 등. 단 CSS에서 mask + `currentColor`로 색을 입히는 아이콘은 색상 접미사 없이 단일 파일 (`icon_chevron_right.svg` 등)
 - 다중 이미지 넘버링은 **두 자리** (`_01`, `_02`, …)
+
+---
+
+## 이미지 처리 방식
+
+| 이미지 성격 | 처리 |
+|------------|------|
+| 의미 있는 콘텐츠 (제품 사진, 로고 등) | `<img>` + 구체적 `alt` |
+| 장식 (배경, 텍스처, hover 연출) | CSS `background` 또는 `<img alt="" aria-hidden="true">` |
+| 슬라이드별로 바뀌는 배경 | 커스텀 프로퍼티 인라인 (`style="--slide-bg: url(...)"`) — R6에서 전환 예정 ([REFACTOR.md](REFACTOR.md)) |
+
+- 같은 이미지 URL을 여러 곳에 중복 기재하지 않는다 — 파생 장식(블러 배경 등)은 JS가 콘텐츠 `<img>`의 src를 읽어 복사.
+
+---
+
+## 로딩 성능
+
+- 폴드 아래 `<img>`: `loading="lazy"` `decoding="async"` 기본. JS로 주입하는 이미지(`data.js` 제품 카드)도 동일하게 속성 부여
+- 첫 화면 핵심 이미지(LCP 후보)는 lazy 금지
+- 자동재생 `<video>`: `muted` `playsinline` 필수. 폴드 아래 비디오는 `preload="none"` 또는 `metadata` 검토

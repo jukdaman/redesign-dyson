@@ -41,6 +41,14 @@
 
 ---
 
+## 단위
+
+- font-size는 **`rem` 기본** (16px = 1rem, STYLE.md 단위 절). R2(rem 전환, [REFACTOR.md](REFACTOR.md)) 완료 시 아래 목록을 rem 값으로 갱신한다.
+- letter-spacing·line-height는 font-size 연동이 자연스러우면 `em`/`%` 허용.
+- 유동 타이포(`clamp()`)는 반응형 단계에서 제안 게이트 경유 도입 검토.
+
+---
+
 ## 현재 유틸 클래스 목록
 
 ```css
