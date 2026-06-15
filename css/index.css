@@ -139,7 +139,7 @@
 
 .cate_box_main_title {
     display: flex; align-items: center; gap: 12px;
-    font-size: var(--gap-card); font-weight: 700; letter-spacing: -1px;
+    font-size: 1.75rem; font-weight: 700; letter-spacing: -1px;
 }
 .cate_box_main_title .chevron { width: 18px; height: 18px; }
 .cate_box_main:hover .cate_box_main_title .chevron { transform: translateX(4px); }
