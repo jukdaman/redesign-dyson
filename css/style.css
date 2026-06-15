@@ -68,10 +68,7 @@
 .banner_contents .contents_article_small { color: var(--ink); }
 .banner_btn_wrap { display: flex; align-items: center; gap: 20px; }
 
-.banner_contents .contents_title_xlarge,
-.banner_contents .contents_article_medium,
-.banner_contents .contents_article_small,
-.banner_contents .btn_text { transition: color 0.5s ease, text-shadow 0.5s ease; }
+.banner_contents :is(.contents_title_xlarge, .contents_article_medium, .contents_article_small, .btn_text) { transition: color 0.5s ease, text-shadow 0.5s ease; }
 .banner_contents .logo_product { transition: filter 0.5s ease; }
 
 /* banner_vid — 영상/배경 위 그래디언트 오버레이 */
@@ -83,34 +80,21 @@
 }
 
 /* color — 배너 텍스트 색상 오버라이드 */
-.banner_contents--light .contents_title_xlarge,
-.banner_contents--light .contents_article_medium,
-.banner_contents--light .contents_article_small { color: #fff; }
+.banner_contents--light :is(.contents_title_xlarge, .contents_article_medium, .contents_article_small) { color: #fff; }
 .banner_contents--light .btn_text { color: #eee; font-weight: 500; }
 
-.banner_contents--dark .contents_title_xlarge,
-.banner_contents--dark .contents_article_medium,
-.banner_contents--dark .contents_article_small { color: var(--ink); }
+.banner_contents--dark :is(.contents_title_xlarge, .contents_article_medium, .contents_article_small) { color: var(--ink); }
 
 .banner_contents--supersonic-travel .contents_title_xlarge { color: #FFCBC5; }
-.banner_contents--supersonic-travel .contents_article_medium,
-.banner_contents--supersonic-travel .contents_article_small { color: #FFF2F5; }
+.banner_contents--supersonic-travel :is(.contents_article_medium, .contents_article_small) { color: #FFF2F5; }
 .banner_contents--supersonic-travel .btn_text { color: #FFF2F5; font-weight: 500; }
 
 /* text-shadow — 배너 텍스트 그림자 오버라이드 */
-.banner_contents--shadow-dark .contents_title_xlarge,
-.banner_contents--shadow-dark .contents_article_medium,
-.banner_contents--shadow-dark .contents_article_small,
-.banner_contents--shadow-dark .btn_text { text-shadow: 0 0 20px rgba(0, 0, 0, 0.2); }
-.banner_contents--shadow-dark .logo_product,
-.banner_contents--shadow-dark .btn { filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.2)); }
+.banner_contents--shadow-dark :is(.contents_title_xlarge, .contents_article_medium, .contents_article_small, .btn_text) { text-shadow: 0 0 20px rgba(0, 0, 0, 0.2); }
+.banner_contents--shadow-dark :is(.logo_product, .btn) { filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.2)); }
 
-.banner_contents--shadow-light .contents_title_xlarge,
-.banner_contents--shadow-light .contents_article_medium,
-.banner_contents--shadow-light .contents_article_small,
-.banner_contents--shadow-light .btn_text { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
-.banner_contents--shadow-light .logo_product,
-.banner_contents--shadow-light .btn { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)); }
+.banner_contents--shadow-light :is(.contents_title_xlarge, .contents_article_medium, .contents_article_small, .btn_text) { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+.banner_contents--shadow-light :is(.logo_product, .btn) { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)); }
 
 /* scrim — 영상/배경 위 그래디언트 오버라이드 */
 .banner_vid--scrim-dark::after { background: linear-gradient(to right, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0) 70%); }
@@ -141,10 +125,11 @@
     -webkit-mask: url('../images/icon_chevron_right.svg') no-repeat center / contain;
             mask: url('../images/icon_chevron_right.svg') no-repeat center / contain;
     transition: background-color .5s ease, transform .2s ease;
+
+    &--up    { -webkit-mask-image: url('../images/icon_chevron_up.svg');    mask-image: url('../images/icon_chevron_up.svg'); }
+    &--down  { -webkit-mask-image: url('../images/icon_chevron_down.svg');  mask-image: url('../images/icon_chevron_down.svg'); }
+    &--left  { -webkit-mask-image: url('../images/icon_chevron_left.svg');  mask-image: url('../images/icon_chevron_left.svg'); }
 }
-.chevron--up    { -webkit-mask-image: url('../images/icon_chevron_up.svg');    mask-image: url('../images/icon_chevron_up.svg'); }
-.chevron--down  { -webkit-mask-image: url('../images/icon_chevron_down.svg');  mask-image: url('../images/icon_chevron_down.svg'); }
-.chevron--left  { -webkit-mask-image: url('../images/icon_chevron_left.svg');  mask-image: url('../images/icon_chevron_left.svg'); }
 
 
 /* GNB */

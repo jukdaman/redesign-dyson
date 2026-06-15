@@ -38,9 +38,10 @@
 - [x] flex가 자연스러운 곳(GNB, banner_contents 세로 스택)은 유지
 - 검증: geometry 6자리 동일, banner_02 텍스트에 서브픽셀 AA diff만(육안 동일) → 보완된 기준으로 통과
 
-### R4. 셀렉터 현대화 — [ ]
-- [ ] `style.css` banner_contents--* 오버라이드 군(56~98행)을 `:is()`로 압축
-- [ ] nesting: 이번에 손보는 구역만 점진 전환 (일괄 재포맷 금지)
+### R4. 셀렉터 현대화 — [x]
+- [x] `style.css` banner_contents--* 오버라이드(transition·color·shadow)를 `:is()`로 압축 — 단일 클래스라 특이도 보존
+- [x] nesting: chevron 변형(`&--up/--down/--left`)을 base 안으로 — 순서·특이도 보존
+- 검증: R4 vs R3 20px(8px 높이 banner 텍스트 AA만), geometry 불변 → 통과
 
 ### R5. 시맨틱·접근성·성능 — [ ] ★유일한 의도적 변경 단계
 - [ ] h1 도입 (sr-only 패턴, 페이지당 1개) + 헤딩 계층 점검
