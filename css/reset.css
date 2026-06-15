@@ -4,7 +4,6 @@ a { text-decoration: none; }
 p { word-break: keep-all; }
 img, video { display: block; max-width: 100%; }
 input, select, textarea { appearance: none; font: inherit; }
-input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
 button { border: none; background: none; cursor: pointer; }
 body {
     font-family: 'SUIT Variable', sans-serif;

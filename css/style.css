@@ -13,6 +13,16 @@
 }
 
 
+/* UTIL */
+.sr-only {
+    position: absolute;
+    width: 1px; height: 1px; margin: -1px; padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    overflow: hidden; white-space: nowrap;
+}
+
+
 /* FONT */
 @font-face {
     font-family: 'SUIT Variable';
@@ -166,3 +176,14 @@
 
 .gnb_util li a {padding: 0 7px;}
 .gnb_util img {width: 24px; height: 24px;}
+
+
+/* ACCESSIBILITY — 모션 줄이기 설정(prefers-reduced-motion) 존중 */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

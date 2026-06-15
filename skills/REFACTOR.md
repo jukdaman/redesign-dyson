@@ -43,13 +43,14 @@
 - [x] nesting: chevron 변형(`&--up/--down/--left`)을 base 안으로 — 순서·특이도 보존
 - 검증: R4 vs R3 20px(8px 높이 banner 텍스트 AA만), geometry 불변 → 통과
 
-### R5. 시맨틱·접근성·성능 — [ ] ★유일한 의도적 변경 단계
-- [ ] h1 도입 (sr-only 패턴, 페이지당 1개) + 헤딩 계층 점검
-- [ ] `reset.css` 폼 요소 `outline: none` 제거 — 포커스 표시 복원 (사용자 확정 2026-06-11)
-- [ ] `prefers-reduced-motion: reduce` 무력화 경로 (style.css 하단)
-- [ ] 폴드 아래 `<img>`에 `loading="lazy"` `decoding="async"` (data.js 주입분 포함)
-- [ ] `alt` 전수 점검
-- [ ] `<a href="#"><div class="btn">` 류 a>div 구조 정리 (`.btn`을 `<a>`에 직접)
+### R5. 시맨틱·접근성·성능 — [x] ★유일한 의도적 변경 단계
+- [x] h1: GNB 로고 h1 해제→일반 링크, `<h1 class="sr-only">다이슨 공식 스토어</h1>` 추가, benefit 제목 p→h2 (`.sr-only` 유틸 신설)
+- [x] `reset.css` 폼 요소 `outline: none` 제거 — 포커스 표시 복원
+- [x] `prefers-reduced-motion: reduce` 무력화 경로 (style.css 하단)
+- [x] 폴드 아래 정적 `<img>`(benefit 아이콘 4·제품 카드 사진 3)에 `loading="lazy"` `decoding="async"` — Swiper/배너 이미지는 레이아웃 위험으로 제외
+- [x] `alt` 점검: 모든 img alt 보유, 로고 alt `dyson`→`다이슨`. 링크 내 빈 alt(제품·배너 로고)는 데이터 레이어 필요 → 백로그
+- [x] a>div.btn / a>p.btn_text 11곳 → 클래스를 `<a>`에 직접
+- 검증: R5 vs R4(동일 캡처) 13px(로고 외곽선 AA만, geometry 동일), 의도 변경은 전부 화면 불변. 콘솔 실질 에러 0
 
 ### R6. 인라인 스타일 정리 — [ ]
 - [ ] banner_02 슬라이드 인라인 background 5종 → 커스텀 프로퍼티 (`style="--slide-bg: url(...)"` + CSS에서 `background-image: var(--slide-bg)`) 또는 modifier 클래스
