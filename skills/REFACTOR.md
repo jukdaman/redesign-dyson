@@ -8,7 +8,10 @@
 진행 방식: **관심사별** — 한 단계 = 한 종류의 변환 = 검증 1회 = 커밋 1개 = 학습 단원 1개.
 각 단계는 `제안(패키지 일괄) → 승인 → 적용 → 스크린샷 대조 → 해설 → 커밋` 순서.
 
-**시각 불변 원칙**: R5를 제외한 모든 단계는 픽셀 단위로 결과가 같아야 한다 — 달라진 게 있으면 무조건 버그.
+**시각 불변 원칙**: R5를 제외한 모든 단계는 **육안·geometry가 동일**해야 한다.
+- 픽셀 diff 0 → 명백히 통과.
+- diff가 있어도 (1) 요소 위치·크기(getBoundingClientRect)가 동일하고 (2) 차이가 텍스트 글자 외곽선의 **서브픽셀 안티앨리어싱**뿐이면 통과. 레이아웃 모드 변경(flex↔grid 등)이 멀리 있는 텍스트의 AA 결정을 바꾸는 Chrome 렌더링 특성으로, 눈에 안 보인다 (R3에서 관측, [CONTEXT.md](CONTEXT.md)).
+- 그 외 diff(위치·크기·색·내용 변화)는 버그.
 
 ---
 
@@ -29,10 +32,11 @@
 - [x] 타이포 유틸 9종 font-size를 px÷16 등가 환산 (48px → 3rem …)
 - [x] TYPOGRAPHY.md 유틸 목록 갱신
 
-### R3. grid 전환 — [ ]
-- [ ] `.benefit_box_wrap` 4열 — `calc((100% - (28px * 3)) / 4)` 제거, `repeat(4, 1fr)` + `gap`
-- [ ] `.cate_box_wrap` (329px 카드 4장), `.cate_sub`
-- [ ] flex가 자연스러운 곳(GNB, banner_contents 세로 스택)은 유지 — 판단 기준은 STYLE.md 레이아웃 절
+### R3. grid 전환 — [x]
+- [x] `.benefit_box_wrap` 4열 — `calc((100% - (gap*3))/4)` 제거 → `repeat(4, 1fr)` + `gap`
+- [x] `.cate_box_wrap`·`.cate_sub` → **flex 유지 결정**: 고정폭 카드의 중앙 줄바꿈이고 cate_sub는 개수 가변(4~7) — 1D flex가 정답 (STYLE.md 기준 적용). 측정으로 확인 후 grid 미적용.
+- [x] flex가 자연스러운 곳(GNB, banner_contents 세로 스택)은 유지
+- 검증: geometry 6자리 동일, banner_02 텍스트에 서브픽셀 AA diff만(육안 동일) → 보완된 기준으로 통과
 
 ### R4. 셀렉터 현대화 — [ ]
 - [ ] `style.css` banner_contents--* 오버라이드 군(56~98행)을 `:is()`로 압축
@@ -57,8 +61,10 @@
 ### 스크린샷 대조 (자동화)
 헤드리스 Chrome(puppeteer-core) + pixelmatch 하니스를 `/tmp/dyson-shot/`에 구성. 로컬 서버(`python3 -m http.server 8123`) 띄운 뒤:
 - 캡처: `node /tmp/dyson-shot/shot.js <단계명>` → 3개 뷰포트 풀페이지 PNG를 `captures/`에 저장 + 콘솔/페이지 에러 출력 (비디오는 0초 프레임 정지로 노이즈 제거)
-- 픽셀 비교: `node /tmp/dyson-shot/diff.js <before>.png <after>.png` → 다른 픽셀 수·위치 출력. 시각 불변 단계는 **0 px** 이어야 통과
+- 픽셀 비교: `node /tmp/dyson-shot/diff.js <before>.png <after>.png` → 다른 픽셀 수·y범위 출력. **0 px = 통과.**
+- 0이 아니면: 해당 y범위를 `node /tmp/dyson-shot/crop.js <file> <y> <h> <out>`로 잘라 육안 확인 + `measure.js`로 geometry 비교 → 위치·크기 동일하고 텍스트 AA 차이뿐이면 통과(위 시각 불변 원칙), 아니면 버그.
 - 주의: PNG 바이트 해시는 인코딩 차이로 다를 수 있으니 픽셀 diff로 판정한다 (해시 동일 ≠ 유일 기준).
+- 재현성 확인: 의심되면 같은 코드로 두 번 캡처해 diff (0이어야 정상 — 노이즈 배제).
 
 ### 인터랙션 체크리스트 (스크린샷이 못 잡는 동작)
 

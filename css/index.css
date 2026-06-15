@@ -336,12 +336,12 @@
 .benefit { margin-bottom: var(--section-gap); }
 
 .benefit_box_wrap {
-    display: flex; flex-wrap: wrap; gap: var(--gap-card);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-card);
 }
-        
+
 .benefit_box {
     display: flex; flex-direction: column; gap: 64px;
-    width: calc((100% - (var(--gap-card) * 3)) / 4); min-height: 250px; padding: 26px;
+    min-height: 250px; padding: 26px;
     border: 1px solid #b7b7b7; border-radius: 16px;
 }
 .benefit_box p { color: var(--ink); }
