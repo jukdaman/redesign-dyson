@@ -68,7 +68,7 @@
     width: 120px; padding: 6px 0;
     border-radius: 24px;
     color: #616161;
-    font-size: 18px; font-weight: 600; letter-spacing: -0.5px;
+    font-size: 1.125rem; font-weight: 600; letter-spacing: -0.5px;
     transition: .1s;
 }
 .cate_segment_btn:not(.is-active):hover {
@@ -430,7 +430,7 @@
 
 /* logo text (amino / omega) */
 .banner_02_logo_text {
-    font-size: 20px; font-weight: 700; letter-spacing: -0.5px;
+    font-size: 1.25rem; font-weight: 700; letter-spacing: -0.5px;
     color: var(--ink);
 }
 

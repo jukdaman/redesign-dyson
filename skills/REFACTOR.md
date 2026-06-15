@@ -25,9 +25,9 @@
 - [x] `main.js`의 `COMPACT_VIEWPORT_HEIGHT = 768`과 CSS 토큰의 짝 관계를 주석으로 상호 연결
 - [x] STYLE.md 색상·토큰 절에 토큰 표 등재
 
-### R2. rem 전환 — [ ]
-- [ ] 타이포 유틸 9종 font-size를 px÷16 등가 환산 (48px → 3rem …)
-- [ ] TYPOGRAPHY.md 유틸 목록 갱신
+### R2. rem 전환 — [x]
+- [x] 타이포 유틸 9종 font-size를 px÷16 등가 환산 (48px → 3rem …)
+- [x] TYPOGRAPHY.md 유틸 목록 갱신
 
 ### R3. grid 전환 — [ ]
 - [ ] `.benefit_box_wrap` 4열 — `calc((100% - (28px * 3)) / 4)` 제거, `repeat(4, 1fr)` + `gap`

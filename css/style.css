@@ -20,17 +20,17 @@
     font-weight: 100 900;
 }
 
-.contents_title_xxlarge {font-size: 48px; font-weight: 700;}
-.contents_title_xlarge  {font-size: 36px; font-weight: 700; letter-spacing: -1.5px;}
-.contents_title_large   {font-size: 24px; font-weight: 700; letter-spacing: -1px;}
-.contents_title_medium  {font-size: 18px; font-weight: 600; letter-spacing: -0.5px;}
-.contents_title_small   {font-size: 16px; font-weight: 600; letter-spacing: -0.5px;}
-.contents_title_xsmall  {font-size: 14px; font-weight: 600; letter-spacing: -0.5px;}
+.contents_title_xxlarge {font-size: 3rem; font-weight: 700;}
+.contents_title_xlarge  {font-size: 2.25rem; font-weight: 700; letter-spacing: -1.5px;}
+.contents_title_large   {font-size: 1.5rem; font-weight: 700; letter-spacing: -1px;}
+.contents_title_medium  {font-size: 1.125rem; font-weight: 600; letter-spacing: -0.5px;}
+.contents_title_small   {font-size: 1rem; font-weight: 600; letter-spacing: -0.5px;}
+.contents_title_xsmall  {font-size: 0.875rem; font-weight: 600; letter-spacing: -0.5px;}
 
 
-.contents_article_large  {font-size: 20px; font-weight: 400; letter-spacing: -0.5px; line-height: 140%;}
-.contents_article_medium {font-size: 16px; font-weight: 400; letter-spacing: -0.5px; line-height: 140%;}
-.contents_article_small  {font-size: 14px; font-weight: 200; letter-spacing: -0.4px; line-height: 140%;}
+.contents_article_large  {font-size: 1.25rem; font-weight: 400; letter-spacing: -0.5px; line-height: 140%;}
+.contents_article_medium {font-size: 1rem; font-weight: 400; letter-spacing: -0.5px; line-height: 140%;}
+.contents_article_small  {font-size: 0.875rem; font-weight: 200; letter-spacing: -0.4px; line-height: 140%;}
 
 
 
@@ -122,13 +122,13 @@
     display: inline-flex; justify-content: center; align-items: center;
     padding: 14px 34px; border: 2px solid var(--black); border-radius: 200px;
     background-color: var(--black); color: #fff;
-    font-size: 20px; font-weight: 700; letter-spacing: -0.7px;
+    font-size: 1.25rem; font-weight: 700; letter-spacing: -0.7px;
     transition: .3s;
 }
 .btn:hover {background-color: #fff; color: var(--black);}
 
 .btn_text {
-    font-size: 20px; font-weight: 600; letter-spacing: -0.7px;
+    font-size: 1.25rem; font-weight: 600; letter-spacing: -0.7px;
     transition: color 0.5s ease, text-shadow 0.5s ease;
 }
 
@@ -176,7 +176,7 @@
 
 .gnb_menu li a {
     padding: 0 15px;
-    font-size: 16px; font-weight: 600; letter-spacing: -0.5px;
+    font-size: 1rem; font-weight: 600; letter-spacing: -0.5px;
 }
 
 .gnb_util li a {padding: 0 7px;}
