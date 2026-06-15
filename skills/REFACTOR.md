@@ -52,9 +52,11 @@
 - [x] a>div.btn / a>p.btn_text 11곳 → 클래스를 `<a>`에 직접
 - 검증: R5 vs R4(동일 캡처) 13px(로고 외곽선 AA만, geometry 동일), 의도 변경은 전부 화면 불변. 콘솔 실질 에러 0
 
-### R6. 인라인 스타일 정리 — [ ]
-- [ ] banner_02 슬라이드 인라인 background 5종 → 커스텀 프로퍼티 (`style="--slide-bg: url(...)"` + CSS에서 `background-image: var(--slide-bg)`) 또는 modifier 클래스
-- [ ] ASSETS.md 이미지 처리 방식 표와 일치 확인
+### R6. 인라인 스타일 정리 — [x]
+- [x] banner_02 슬라이드 4종 인라인 background → 제품별 modifier 클래스(`.banner_02_slide--supersonic/amino/chitosan/omega`)로 CSS 이동. 배경 구조가 슬라이드마다 달라(그래디언트/다중 레이어) 커스텀 프로퍼티보다 클래스 채택
+- [x] 경로 보정 `url(images/)` → `url(../images/)` (CSS 기준)
+- [x] ASSETS.md 이미지 처리 방식 표 갱신
+- 검증: banner_02 영역 3뷰포트 0px(배경 픽셀 완벽), 로고 13px AA만(geometry 불변)
 
 ---
 
