@@ -29,8 +29,10 @@ redesign-dyson/
 │   └── swiper-bundle.min.css
 ├── js/
 │   ├── swiper-bundle.min.js
-│   ├── data.js                  # 정적 데이터 (카테고리·제품)
-│   ├── main.js                  # 페이지 로직 (IIFE)
+│   ├── data.js                  # 카테고리·showcase 콘텐츠 데이터
+│   ├── carousel.data.js         # carousel 컴포넌트 슬라이드 정의
+│   ├── carousel.js              # carousel 컴포넌트 렌더 (data-slides → Swiper)
+│   ├── main.js                  # 페이지 로직 (GNB·카테고리·showcase, IIFE)
 │   └── responsive.js            # 반응형 동작 (미구현)
 ├── fonts/
 │   └── SUIT-Variable.woff2
@@ -54,6 +56,26 @@ redesign-dyson/
 | 새 `@font-face`     | **무조건** `style.css` 상단에 추가 (페이지 CSS에 분산 금지) |
 | 새 미디어쿼리       | `responsive*.css`로만 — 베이스 CSS에 섞지 않음 (`@container` 도입 시 재논의) |
 | 공용 컴포넌트 스타일 | `style.css` + [COMPONENTS.md](COMPONENTS.md) 등재 |
+
+---
+
+## 데이터 주도 컴포넌트
+
+재사용 캐러셀처럼 슬라이드를 자주 추가·제거·재배치하는 구조는 **"데이터 + 렌더" 두 파일**로 나눈다:
+
+- `{comp}.data.js` — 슬라이드/항목을 **이름표(key)로 정의** (전역 상수, data.js 와 같은 클래식 스크립트 방식)
+- `{comp}.js` — IIFE. `.{comp}[data-slides]` 요소를 찾아 데이터를 읽어 **렌더 + 라이브러리 초기화**
+- HTML 은 `<section class="{comp}" data-slides="a,b,c">` 로 **무엇을 어떤 순서로** 쓸지만 선언
+
+```html
+<!-- index: 3장 -->     <section class="carousel" data-slides="supersonic,amino,omega"></section>
+<!-- 서브: 다른 구성 --> <section class="carousel" data-slides="chitosan,supersonic"></section>
+```
+
+- 같은 페이지에 여러 인스턴스를 둬도 각자 독립 동작 (nav/pagination 은 인스턴스 스코프)
+- 배경·subject 이미지 등 에셋은 CSS modifier(`.carousel_slide--{key}`)에 두고, 데이터는 텍스트·로고·버튼 등 콘텐츠를 담당 — 에셋과 콘텐츠의 역할 분리
+- **트레이드오프**: 슬라이드 콘텐츠가 JS 렌더라 초기 HTML 소스엔 없다(SEO·no-JS 약화). 포트폴리오·소규모엔 수용 가능하며, showcase 가 이미 같은 성격. `file://` 가 아닌 HTTP 에서 동작(클래식 스크립트라 file:// 도 가능하나 로컬 서버 권장).
+- 현재 적용: **carousel**. showcase 는 data.js 기반 유사 패턴 — 추후 `showcase.data.js`/`showcase.js` 로 동일 구조 통일 가능.
 
 ---
 

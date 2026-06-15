@@ -474,21 +474,3 @@
 
     init();
 })();
-
-
-/* ==========================================================================
-   CAROUSEL — Swiper 슬라이드 배너
-   ========================================================================== */
-new Swiper('.carousel_swiper', {
-    slidesPerView: 1,
-    loop: true,
-    speed: 400,
-    navigation: {
-        prevEl: '.carousel .swiper-button-prev',
-        nextEl: '.carousel .swiper-button-next'
-    },
-    pagination: {
-        el: '.carousel .swiper-pagination',
-        clickable: true
-    }
-});
