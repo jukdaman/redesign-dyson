@@ -204,7 +204,7 @@
    --------------------------------------------------------------------------
    화면 구성:
      ┌──────────────┬───┬───┐ ┌───┬───┐
-     │     [0]      │[1]│[2]│ │[3]│[4]│  ← .banner_01_segment_track 내부 5개 버튼
+     │     [0]      │[1]│[2]│ │[3]│[4]│  ← .showcase_segment_track 내부 5개 버튼
      │ 활성(큰 썸네일) │   │   │ │유령│유령│
      └──────────────┴───┴───┘ └───┴───┘
                 보이는 영역          화면 밖(opacity: 0)
@@ -229,8 +229,8 @@
 
    HTML 의존성:
      - #eventControl                    : 5개 버튼이 동적으로 주입될 컨테이너
-     - .banner_01_video × ITEMS.length   : DOM 순서 = EVENT_ITEMS 인덱스
-     - .banner_vid.banner_01             : 배너 섹션 (scrim modifier 적용)
+     - .showcase_video × ITEMS.length   : DOM 순서 = EVENT_ITEMS 인덱스
+     - .showcase             : 배너 섹션 (scrim modifier 적용)
      - .banner_contents                 : 배너 텍스트 박스 (color / shadow modifier 적용)
      - .logo_product / .banner_title / .banner_desc / .banner_date : 텍스트 슬롯
    ========================================================================== */
@@ -249,10 +249,10 @@
     const control = document.getElementById('eventControl');
     if (!control) return; // 이 섹션이 없는 페이지에서는 즉시 종료
 
-    const videoEls   = document.querySelectorAll('.banner_01_video');
-    const sectionEl  = document.querySelector('.banner_vid.banner_01');
-    const contentsEl = document.querySelector('.banner_vid.banner_01 .banner_contents');
-    const logoEl     = document.querySelector('.banner_vid.banner_01 .logo_product');
+    const videoEls   = document.querySelectorAll('.showcase_video');
+    const sectionEl  = document.querySelector('.showcase');
+    const contentsEl = document.querySelector('.showcase .banner_contents');
+    const logoEl     = document.querySelector('.showcase .logo_product');
     const titleEl    = document.querySelector('.banner_title');
     const descEl     = document.querySelector('.banner_desc');
     const dateEl     = document.querySelector('.banner_date');
@@ -304,9 +304,9 @@
         contentsEl.classList.remove('banner_contents--shadow-dark', 'banner_contents--shadow-light');
         if (item.shadow) contentsEl.classList.add('banner_contents--shadow-' + item.shadow);
 
-        // scrim: 영상 위 그래디언트 오버레이 (banner_vid--scrim-dark / --scrim-light)
-        sectionEl.classList.remove('banner_vid--scrim-light', 'banner_vid--scrim-dark');
-        if (item.scrim) sectionEl.classList.add('banner_vid--scrim-' + item.scrim);
+        // scrim: 영상 위 그래디언트 오버레이 (showcase--scrim-dark / --scrim-light)
+        sectionEl.classList.remove('showcase--scrim-light', 'showcase--scrim-dark');
+        if (item.scrim) sectionEl.classList.add('showcase--scrim-' + item.scrim);
 
         if (item.logo && logoEl) logoEl.src = item.logo;
     }
@@ -338,9 +338,9 @@
     function makeBtn() {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'banner_01_segment_btn';
+        btn.className = 'showcase_segment_btn';
         const img = document.createElement('img');
-        img.className = 'banner_01_segment_thumb';
+        img.className = 'showcase_segment_thumb';
         img.alt = '';
         btn.appendChild(img);
         return btn;
@@ -349,7 +349,7 @@
     // 5개 슬롯의 썸네일 src 를 현재 order 에 맞춰 한꺼번에 갱신.
     function updateThumbs() {
         for (let i = 0; i < 5; i++) {
-            const img = btns[i].querySelector('.banner_01_segment_thumb');
+            const img = btns[i].querySelector('.showcase_segment_thumb');
             img.src = THUMBS[order[i]];
         }
     }
@@ -362,7 +362,7 @@
 
         // 트랙: translateX 로 슬라이드되는 컨테이너 (버튼 5개를 가로로 담음)
         track = document.createElement('div');
-        track.className = 'banner_01_segment_track';
+        track.className = 'showcase_segment_track';
 
         for (let i = 0; i < 5; i++) {
             const btn = makeBtn();
@@ -376,7 +376,7 @@
         }
 
         control.appendChild(track);
-        btns = track.querySelectorAll('.banner_01_segment_btn');
+        btns = track.querySelectorAll('.showcase_segment_btn');
 
         // 첫 로드 시 슬롯 0 이 비활성 → 활성으로 커지는 width 트랜지션이 보이지 않도록
         // 트랜지션을 한 번 차단한 뒤 두 프레임 후에 복구.
@@ -477,18 +477,18 @@
 
 
 /* ==========================================================================
-   BANNER_02 — Swiper 슬라이드 배너
+   CAROUSEL — Swiper 슬라이드 배너
    ========================================================================== */
-new Swiper('.banner_02_carousel', {
+new Swiper('.carousel_swiper', {
     slidesPerView: 1,
     loop: true,
     speed: 400,
     navigation: {
-        prevEl: '.banner_02 .swiper-button-prev',
-        nextEl: '.banner_02 .swiper-button-next'
+        prevEl: '.carousel .swiper-button-prev',
+        nextEl: '.carousel .swiper-button-next'
     },
     pagination: {
-        el: '.banner_02 .swiper-pagination',
+        el: '.carousel .swiper-pagination',
         clickable: true
     }
 });

@@ -81,8 +81,8 @@
 .banner_contents :is(.contents_title_xlarge, .contents_article_medium, .contents_article_small, .btn_text) { transition: color 0.5s ease, text-shadow 0.5s ease; }
 .banner_contents .logo_product { transition: filter 0.5s ease; }
 
-/* banner_vid — 영상/배경 위 그래디언트 오버레이 */
-.banner_vid::after {
+/* showcase — 영상/배경 위 그래디언트 오버레이 */
+.showcase::after {
   content: '';
   position: absolute; inset: 0; z-index: 1;
   pointer-events: none;
@@ -107,8 +107,8 @@
 .banner_contents--shadow-light :is(.logo_product, .btn) { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)); }
 
 /* scrim — 영상/배경 위 그래디언트 오버라이드 */
-.banner_vid--scrim-dark::after { background: linear-gradient(to right, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0) 70%); }
-.banner_vid--scrim-light::after { background: linear-gradient(to right, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.15) 40%, rgba(255, 255, 255, 0) 70%); }
+.showcase--scrim-dark::after { background: linear-gradient(to right, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0) 70%); }
+.showcase--scrim-light::after { background: linear-gradient(to right, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.15) 40%, rgba(255, 255, 255, 0) 70%); }
 
 
 /* btn */

@@ -206,8 +206,8 @@
 
 
 
-/* ========== BANNER_01 ========== */
-.banner_vid.banner_01 {
+/* ========== SHOWCASE ========== */
+.showcase {
     position: relative;
     width: 100%; height: 100vh; max-height: 1050px; margin-bottom: var(--section-gap);
     background: var(--ink);
@@ -215,36 +215,36 @@
 }
 
 /* video */
-.banner_01_video {
+.showcase_video {
     position: absolute; inset: 0;
     width: 100%; height: 100%; object-fit: cover;
     opacity: 0;
     transition: opacity 0.5s ease; transform: translateZ(0);
     pointer-events: none;
 }
-.banner_01_video.is-active { opacity: 1; }
+.showcase_video.is-active { opacity: 1; }
 
 /* contents */
-.banner_vid.banner_01 .banner_contents {
+.showcase .banner_contents {
     position: absolute; top: 50%; left: 141px; z-index: 2;
     transform: translateY(-130px);
 }
 
 
-/* banner_01_segment */
-.banner_01_segment {
+/* showcase_segment */
+.showcase_segment {
     position: absolute; bottom: 24px; right: 141px; z-index: 2;
     width: calc(210px + 91px * 2 + 8px * 2); height: 140px;
     overflow: visible;
 }
 
-.banner_01_segment_track {
+.showcase_segment_track {
     display: flex; align-items: flex-end; gap: 8px;
     height: 140px;
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.banner_01_segment_btn {
+.showcase_segment_btn {
     flex-shrink: 0;
     position: relative;
     width: 91px; height: 140px; padding: 0;
@@ -257,13 +257,13 @@
     transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.banner_01_segment_btn.is-active {
+.showcase_segment_btn.is-active {
     width: 210px;
     background: rgba(255, 255, 255, 0.1);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0);
 }
 
-.banner_01_segment_thumb {
+.showcase_segment_thumb {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
     object-fit: cover;
@@ -272,17 +272,17 @@
     pointer-events: none;
 }
 
-.banner_01_segment_btn:hover .banner_01_segment_thumb {
+.showcase_segment_btn:hover .showcase_segment_thumb {
     opacity: 0.8;
 }
 
-.banner_01_segment_btn.is-active .banner_01_segment_thumb {
+.showcase_segment_btn.is-active .showcase_segment_thumb {
     opacity: 0.8;
 }
 
 /* play/pause icon (활성 버튼 중앙) */
-.banner_01_segment_btn::before,
-.banner_01_segment_btn::after {
+.showcase_segment_btn::before,
+.showcase_segment_btn::after {
     content: '';
     position: absolute; top: 50%; left: 50%;
     width: 40px; height: 40px;
@@ -290,22 +290,22 @@
     transition: opacity 0.3s ease; transform: translate(-50%, -50%);
     pointer-events: none;
 }
-.banner_01_segment_btn::before {
+.showcase_segment_btn::before {
     border-radius: 50%;
     background: rgba(0, 0, 0, 0.4);
 }
-.banner_01_segment_btn::after {
+.showcase_segment_btn::after {
     background: url('../images/icon_pause_white.svg') no-repeat center / 20px 20px;
 }
-.banner_01_segment_btn.is-active::before,
-.banner_01_segment_btn.is-active::after { opacity: 1; }
-.banner_01_segment_btn.is-active::before {
+.showcase_segment_btn.is-active::before,
+.showcase_segment_btn.is-active::after { opacity: 1; }
+.showcase_segment_btn.is-active::before {
     transition: opacity 0.3s ease, background 0.2s ease;
 }
-.banner_01_segment_btn.is-active:hover::before {
+.showcase_segment_btn.is-active:hover::before {
     background: rgba(0, 0, 0, 0.8);
 }
-.banner_01_segment_btn.is-active.is-paused::after {
+.showcase_segment_btn.is-active.is-paused::after {
     background-image: url('../images/icon_play_white.svg');
 }
 
@@ -317,15 +317,15 @@
     is-animating hover 차단의 opacity는 기본 thumb opacity(현재 0.3)와 반드시 같아야 한다 —
     다르면 reset 종료 시 중간값이 끼어 두 번 깜빡인다.
 */
-.banner_01_segment_btn.no-icon-trans::before,
-.banner_01_segment_btn.no-icon-trans::after { transition: none !important; }
-.banner_01_segment_btn.no-icon-trans .banner_01_segment_thumb { transition: none !important; }
+.showcase_segment_btn.no-icon-trans::before,
+.showcase_segment_btn.no-icon-trans::after { transition: none !important; }
+.showcase_segment_btn.no-icon-trans .showcase_segment_thumb { transition: none !important; }
 
-.banner_01_segment.is-animating .banner_01_segment_btn:hover .banner_01_segment_thumb {
+.showcase_segment.is-animating .showcase_segment_btn:hover .showcase_segment_thumb {
     opacity: 0.3; /* 기본 thumb opacity와 동일하게 유지 */
 }
-.banner_01_segment.is-animating .banner_01_segment_btn.is-active .banner_01_segment_thumb,
-.banner_01_segment.is-animating .banner_01_segment_btn.is-active:hover .banner_01_segment_thumb {
+.showcase_segment.is-animating .showcase_segment_btn.is-active .showcase_segment_thumb,
+.showcase_segment.is-animating .showcase_segment_btn.is-active:hover .showcase_segment_thumb {
     opacity: 0.8;
 }
 
@@ -364,15 +364,15 @@
 
 
 
-/* ========== BANNER_02 ========== */
-.banner_02 {
+/* ========== CAROUSEL ========== */
+.carousel {
     position: relative;
     width: 100%; margin-bottom: var(--section-gap);
     overflow: hidden;
 }
 
 /* slide — bg/fade/배경색은 슬라이드별 inline style */
-.banner_02_slide {
+.carousel_slide {
     display: flex; align-items: center;
     position: relative;
     width: 100%; height: 532px;
@@ -381,22 +381,22 @@
 }
 
 /* subject — 좌 절반, png 를 중앙 seam 쪽에 고정 (이미지/위치는 inline) */
-.banner_02_subject {
+.carousel_subject {
     position: relative; z-index: 1;
     width: 50%; height: 100%;
     background-repeat: no-repeat;
 }
 
 /* contents — 우 절반, 텍스트를 seam 오른쪽에 anchor */
-.banner_02 .banner_contents {
+.carousel .banner_contents {
     position: relative; z-index: 1;
     width: 50%; box-sizing: border-box;
     padding-left: 40px;
 }
 
 /* nav */
-.banner_02 .swiper-button-prev,
-.banner_02 .swiper-button-next {
+.carousel .swiper-button-prev,
+.carousel .swiper-button-next {
     display: flex; justify-content: center; align-items: center;
     position: absolute; top: calc(50% - 24px);
     width: 48px; height: 48px;
@@ -405,31 +405,31 @@
     color: #fff;
     transition: background .2s;
 }
-.banner_02 .swiper-button-prev { left: 24px; right: auto; }
-.banner_02 .swiper-button-next { right: 24px; left: auto; }
-.banner_02 .swiper-button-prev:hover,
-.banner_02 .swiper-button-next:hover { background: #000; }
-.banner_02 .swiper-button-prev::after,
-.banner_02 .swiper-button-next::after { content: none; }
-.banner_02 .swiper-button-disabled { opacity: 0; pointer-events: none; }
-.banner_02 .swiper-button-prev .chevron,
-.banner_02 .swiper-button-next .chevron { width: 11px; height: 11px; }
+.carousel .swiper-button-prev { left: 24px; right: auto; }
+.carousel .swiper-button-next { right: 24px; left: auto; }
+.carousel .swiper-button-prev:hover,
+.carousel .swiper-button-next:hover { background: #000; }
+.carousel .swiper-button-prev::after,
+.carousel .swiper-button-next::after { content: none; }
+.carousel .swiper-button-disabled { opacity: 0; pointer-events: none; }
+.carousel .swiper-button-prev .chevron,
+.carousel .swiper-button-next .chevron { width: 11px; height: 11px; }
 
 /* pagination */
-.banner_02 .swiper-pagination {
+.carousel .swiper-pagination {
     display: flex; justify-content: center; align-items: center; gap: 10px;
     position: absolute; bottom: 20px; left: 0; right: 0;
 }
-.banner_02 .swiper-pagination-bullet {
+.carousel .swiper-pagination-bullet {
     width: 9px; height: 9px; margin: 0; border-radius: 50%; box-sizing: border-box;
     border: 1px solid var(--black);
     background: transparent; opacity: 1;
     transition: background .2s;
 }
-.banner_02 .swiper-pagination-bullet-active { background: var(--black); }
+.carousel .swiper-pagination-bullet-active { background: var(--black); }
 
 /* logo text (amino / omega) */
-.banner_02_logo_text {
+.carousel_logo_text {
     font-size: 1.25rem; font-weight: 700; letter-spacing: -0.5px;
     color: var(--ink);
 }
@@ -442,38 +442,38 @@
 
 
 /* slide 배경 변형 (제품별) — 이전엔 슬라이드마다 inline style */
-.banner_02_slide--supersonic {
+.carousel_slide--supersonic {
     background-color: var(--ink);
     background-image: linear-gradient(to right, rgba(255,255,255,0) 40%, #fff 80%), url(../images/banner_landscape_supersonic_bg.jpg);
     background-position: center, center; background-size: cover, cover;
 }
-.banner_02_slide--supersonic .banner_02_subject {
+.carousel_slide--supersonic .carousel_subject {
     background-image: url(../images/banner_landscape_supersonic_subject.png);
     background-position: right 40px bottom; background-size: auto 532px;
 }
 
-.banner_02_slide--amino { background-color: #fff; }
-.banner_02_slide--amino .banner_02_subject {
+.carousel_slide--amino { background-color: #fff; }
+.carousel_slide--amino .carousel_subject {
     background-image: url(../images/banner_landscape_subject_amino.png);
     background-position: right 120px center; background-size: auto 380px;
 }
 
-.banner_02_slide--chitosan {
+.carousel_slide--chitosan {
     background-color: var(--ink);
     background-image: url(../images/banner_landscape_bg_chitosan.png);
     background-position: right center; background-size: auto 532px;
 }
-.banner_02_slide--chitosan .banner_02_subject {
+.carousel_slide--chitosan .carousel_subject {
     background-image: url(../images/banner_landscape_subject_chitosan.png);
     background-position: right 80px bottom; background-size: auto 460px;
 }
 
-.banner_02_slide--omega {
+.carousel_slide--omega {
     background-color: #fff;
     background-image: url(../images/banner_landscape_bg_omega.png), url(../images/banner_landscape_bg_omega.png);
     background-position: left top, right bottom; background-size: 480px auto, 480px auto;
 }
-.banner_02_slide--omega .banner_02_subject {
+.carousel_slide--omega .carousel_subject {
     background-image: url(../images/banner_landscape_subject_omega.png);
     background-position: right 150px bottom; background-size: auto 400px;
 }
