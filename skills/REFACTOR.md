@@ -3,6 +3,7 @@
 학원 규격 하에 작성된 기존 6개 섹션(GNB, MAIN_IMG, CATEGORY, BANNER_01, BENEFIT, BANNER_02)을 새 기준([CLAUDE.md](../CLAUDE.md))으로 일괄 전환한다. **전 단계 완료 시 이 문서는 폐기하고 교훈만 [CONTEXT.md](CONTEXT.md)로 이관한다.**
 
 각 결정의 근거 해설(사용자 학습용): [REFACTOR_RATIONALE.md](REFACTOR_RATIONALE.md)
+등장 개념 입문서(사용자 학습용): [REFACTOR_CONCEPTS.md](REFACTOR_CONCEPTS.md)
 
 진행 방식: **관심사별** — 한 단계 = 한 종류의 변환 = 검증 1회 = 커밋 1개 = 학습 단원 1개.
 각 단계는 `제안(패키지 일괄) → 승인 → 적용 → 스크린샷 대조 → 해설 → 커밋` 순서.
