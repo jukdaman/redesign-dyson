@@ -14,16 +14,16 @@
 
 ## 단계
 
-### R0. 기준선 확보 — [ ]
-- [ ] git 태그 `pre-modern-refactor`
-- [ ] 기준 스크린샷: 1440×900 / 1920×1080 / 1280×700 (max-height 767 분기 검증) 풀페이지 → `captures/`
-- [ ] 콘솔 에러 0 확인
+### R0. 기준선 확보 — [x]
+- [x] git 태그 `pre-modern-refactor`
+- [x] 기준 스크린샷: 1440×900 / 1920×1080 / 1280×700 (max-height 767 분기 검증) 풀페이지 → `captures/`
+- [x] 콘솔 에러 0 확인
 
-### R1. 토큰화 (CSS 변수) — [ ]
-- [ ] `style.css` 상단 `:root` 도입
-- [ ] 색 팔레트 (`#231F20` 약 20회 → `--ink` 등), GNB 높이 140/108, 카드 gap 28px, radius 16/8px, 섹션 하단 여백 150px
-- [ ] `main.js`의 `COMPACT_VIEWPORT_HEIGHT = 768`과 CSS 토큰의 짝 관계를 주석으로 상호 연결
-- [ ] STYLE.md 색상·토큰 절에 토큰 표 등재
+### R1. 토큰화 (CSS 변수) — [x]
+- [x] `style.css` 상단 `:root` 도입
+- [x] 색 팔레트 (`#231F20` 약 20회 → `--ink` 등), GNB 높이 140/108, 카드 gap 28px, radius 16/8px, 섹션 하단 여백 150px
+- [x] `main.js`의 `COMPACT_VIEWPORT_HEIGHT = 768`과 CSS 토큰의 짝 관계를 주석으로 상호 연결
+- [x] STYLE.md 색상·토큰 절에 토큰 표 등재
 
 ### R2. rem 전환 — [ ]
 - [ ] 타이포 유틸 9종 font-size를 px÷16 등가 환산 (48px → 3rem …)
@@ -54,8 +54,11 @@
 
 ## 리그레션 검증
 
-### 스크린샷 대조
-각 단계 후 R0과 동일한 3개 뷰포트에서 캡처, 육안 토글 대조. (자동 픽셀 diff가 필요하면 ImageMagick `compare` 설치를 사용자에게 제안.)
+### 스크린샷 대조 (자동화)
+헤드리스 Chrome(puppeteer-core) + pixelmatch 하니스를 `/tmp/dyson-shot/`에 구성. 로컬 서버(`python3 -m http.server 8123`) 띄운 뒤:
+- 캡처: `node /tmp/dyson-shot/shot.js <단계명>` → 3개 뷰포트 풀페이지 PNG를 `captures/`에 저장 + 콘솔/페이지 에러 출력 (비디오는 0초 프레임 정지로 노이즈 제거)
+- 픽셀 비교: `node /tmp/dyson-shot/diff.js <before>.png <after>.png` → 다른 픽셀 수·위치 출력. 시각 불변 단계는 **0 px** 이어야 통과
+- 주의: PNG 바이트 해시는 인코딩 차이로 다를 수 있으니 픽셀 diff로 판정한다 (해시 동일 ≠ 유일 기준).
 
 ### 인터랙션 체크리스트 (스크린샷이 못 잡는 동작)
 

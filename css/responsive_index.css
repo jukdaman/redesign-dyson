@@ -7,6 +7,6 @@
    영상 위로 빈 공간이 보이므로 compact 높이에 맞춰 보정한다.
    (108 = logo 38 + padding 20 + nav 48 + hr 2) */
 @media (max-height: 767px) {
-    .main_img { padding-top: 108px; }
-    .main_img video { max-height: calc(100vh - 108px - 80px); }
+    .main_img { padding-top: var(--gnb-h-compact); }
+    .main_img video { max-height: calc(100vh - var(--gnb-h-compact) - 80px); }
 }

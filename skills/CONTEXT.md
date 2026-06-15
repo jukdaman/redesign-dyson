@@ -54,6 +54,7 @@ Swiper 등 플러그인이 인라인 `transform`을 제어하는 노드(`swiper-
 ## 비문제 판정 (재지적 금지)
 
 - `--swiper-navigation-color` 등 Swiper 테마 변수 — 라이브러리 자체 API
+- `favicon.ico` 404 (콘솔) — 브라우저 자동 요청, 페이지가 참조하는 리소스 아님. 무해 (favicon 추가는 Footer/마무리 때 선택)
 - (이후 사용자 확정 판정을 여기에 누적)
 
 ---
