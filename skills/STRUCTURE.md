@@ -19,8 +19,7 @@ redesign-dyson/
 │   ├── DEPENDENCIES.md          # 외부 의존성
 │   ├── LEARNED.md               # 학습 루프 대장
 │   ├── CONTEXT.md               # 주요 시행착오
-│   ├── REFACTOR.md              # 모던 전환 로드맵 (한시 — 완료 시 폐기)
-│   └── HANDOFF.md               # 세션 인계 (한시 — showcase 컴포넌트화 진행 중)
+│   └── REFACTOR.md              # 모던 전환 로드맵 (한시 — 완료 시 폐기)
 ├── css/
 │   ├── reset.css                # 최소 리셋 (수정은 R5 등 승인된 변경만)
 │   ├── style.css                # 공통 (@font-face, 타이포 유틸, 공용 컴포넌트, GNB)
@@ -30,11 +29,12 @@ redesign-dyson/
 │   └── swiper-bundle.min.css
 ├── js/
 │   ├── swiper-bundle.min.js
-│   ├── data.js                  # 카테고리·showcase 콘텐츠 데이터
+│   ├── data.js                  # 카테고리 콘텐츠 데이터
 │   ├── carousel.data.js         # carousel 컴포넌트 슬라이드 정의
 │   ├── carousel.js              # carousel 컴포넌트 렌더 (data-slides → Swiper)
-│   ├── showcase.data.js         # showcase 이벤트 정의 (작성됨 — showcase.js 미작성, 아직 미연결)
-│   ├── main.js                  # 페이지 로직 (GNB·카테고리·showcase, IIFE)
+│   ├── showcase.data.js         # showcase 이벤트 정의 (영상·썸네일·텍스트)
+│   ├── showcase.js              # showcase 컴포넌트 렌더 + 5슬롯 무한 슬라이드
+│   ├── main.js                  # 페이지 로직 (GNB·카테고리, IIFE)
 │   └── responsive.js            # 반응형 동작 (미구현)
 ├── fonts/
 │   └── SUIT-Variable.woff2
@@ -77,7 +77,7 @@ redesign-dyson/
 - 같은 페이지에 여러 인스턴스를 둬도 각자 독립 동작 (nav/pagination 은 인스턴스 스코프)
 - 배경·subject 이미지 등 에셋은 CSS modifier(`.carousel_slide--{key}`)에 두고, 데이터는 텍스트·로고·버튼 등 콘텐츠를 담당 — 에셋과 콘텐츠의 역할 분리
 - **트레이드오프**: 슬라이드 콘텐츠가 JS 렌더라 초기 HTML 소스엔 없다(SEO·no-JS 약화). 포트폴리오·소규모엔 수용 가능하며, showcase 가 이미 같은 성격. `file://` 가 아닌 HTTP 에서 동작(클래식 스크립트라 file:// 도 가능하나 로컬 서버 권장).
-- 현재 적용: **carousel**. showcase 는 data.js 기반 유사 패턴 — 추후 `showcase.data.js`/`showcase.js` 로 동일 구조 통일 가능.
+- 현재 적용: **carousel**, **showcase**. 단 showcase 는 `data-slides` 가변 개수가 아니라 항목 3개 고정(썸네일 5슬롯 무한 슬라이드 알고리즘 제약) — 데이터/렌더 분리만 동일하고 개수 가변화는 미적용. 자세한 건 [showcase.js](../js/showcase.js) 헤더 주석 참조.
 
 ---
 

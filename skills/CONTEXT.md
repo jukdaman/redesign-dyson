@@ -72,5 +72,6 @@ Swiper 등 플러그인이 인라인 `transform`을 제어하는 노드(`swiper-
 - 반응형 미착수 (`responsive.css` 비어 있음, `responsive_index.css`는 max-height 보정만)
 - GNB 드롭다운 메뉴·검색 미구현
 - 추가 페이지 없음 (index만)
-- 링크 내 빈 alt로 접근명 없는 링크: 제품 로고 링크(`.cate_box_logo`, JS 주입), banner_01 로고 링크(`.logo_product`) — 모두 `href="#"` placeholder. 실제 제품명/링크를 data 레이어에서 alt로 공급할 때 함께 해결 (R5에서 백로그 처리)
+- 링크 destination: 위 로고/제품 링크들은 모두 `href="#"` placeholder. img alt 는 data 레이어(`CATEGORY_DATA.products[].logoAlt`, `SHOWCASE_EVENTS[].logoAlt`)에서 공급돼 접근명은 있으나, 실제 제품 상세 URL 연결은 미착수.
 - favicon 미추가 (R5 콘솔의 favicon 404 무해, [위] 비문제 참고)
+- `cate_sub` 서브카테고리 카드(`createSubCategoryBox`, main.js)는 아직 인라인 `style="background-image:url(...)"` 사용. R6 에서 carousel 인라인 배경은 제거했으나 여기는 남음 — 커스텀 프로퍼티(`--sub-bg`) 주입 방식으로 통일 가능(미적용).
