@@ -99,7 +99,7 @@ HTML 또는 CSS 코드를 쓸 때마다 적용. 공용 컴포넌트는 [COMPONEN
 |-----------|-----------------------|------|
 | 블록/요소 | `snake_case`          | `gnb`, `gnb_menu`, `cate_box_product`, `sticky_title_wrap` |
 | 상태      | `is-` 접두 + 하이픈   | `is-active`, `is-fading`, `is-fading-in`, `is-paused`, `is-animating` |
-| 변형      | BEM `--` 접미         | `gnb--compact`, `cate_box_main--vacuum`, `banner_contents--light`, `banner_vid--scrim-dark` |
+| 변형      | BEM `--` 접미         | `gnb--compact`, `cate_box_main--vacuum`, `banner_contents--light`, `showcase--scrim-dark` |
 
 - ID 셀렉터 지양 — 스타일은 클래스로.
 - 기존 네이밍의 직관성 or 일관성이 부족할 경우, 사용자에게 더 좋은 이름을 제안 가능.

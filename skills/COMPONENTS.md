@@ -74,7 +74,7 @@ chevron뿐 아니라 mask로 색을 입히는 모든 아이콘 SVG에 적용:
 
 ## banner_contents — 배너 텍스트 블록 변형 체계
 
-영상/이미지 배너 위 텍스트 블록(`banner_01`, `banner_02` 공용). base는 좌측 정렬 세로 스택 (logo_product → title → article → lower_wrap → btn_wrap).
+영상/이미지 배너 위 텍스트 블록(`showcase`, `carousel` 공용). base는 좌측 정렬 세로 스택 (logo_product → title → article → lower_wrap → btn_wrap).
 
 ### 변형 (조합 가능)
 
@@ -87,17 +87,17 @@ chevron뿐 아니라 mask로 색을 입히는 모든 아이콘 SVG에 적용:
 | `.banner_contents--shadow-light`    | 그림자    | 밝은 글로우 (어두운 배경 위) |
 
 - 색 축 1개 + 그림자 축 1개를 조합해 쓴다. 예: `banner_contents banner_contents--light banner_contents--shadow-dark`
-- 색·그림자 전환은 0.5s transition이 base에 걸려 있어 슬라이드 전환 시 부드럽게 변한다 (banner_01에서 JS가 변형 클래스를 교체하는 패턴).
+- 색·그림자 전환은 0.5s transition이 base에 걸려 있어 슬라이드 전환 시 부드럽게 변한다 (showcase에서 `js/showcase.js`가 슬라이드마다 변형 클래스를 교체하는 패턴).
 - 새 제품 전용 팔레트가 필요하면 `--{제품명}` 변형을 추가하고 이 표에 등재.
 
-### banner_vid scrim (배경 가독성 오버레이)
+### showcase scrim (배경 가독성 오버레이)
 
-`.banner_vid::after`가 그래디언트 오버레이 슬롯. 변형으로 방향·명암 지정:
+`.showcase::after`가 그래디언트 오버레이 슬롯(`style.css`). 변형으로 방향·명암 지정 (showcase 전용 — carousel은 미사용):
 
-| 클래스                    | 효과 |
-|---------------------------|------|
-| `.banner_vid--scrim-dark`  | 좌→우 어두운 그래디언트 (좌측 텍스트 가독) |
-| `.banner_vid--scrim-light` | 좌→우 밝은 그래디언트 |
+| 클래스                       | 효과 |
+|------------------------------|------|
+| `.showcase--scrim-dark`  | 좌→우 어두운 그래디언트 (좌측 텍스트 가독) |
+| `.showcase--scrim-light` | 좌→우 밝은 그래디언트 |
 
 ---
 

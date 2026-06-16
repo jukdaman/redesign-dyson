@@ -24,7 +24,7 @@ print(c.count(b'\xe2\x80\x9c')+c.count(b'\xe2\x80\x9d'))
 
 ---
 
-## 2. banner_01 segment 리셋 깜빡임 방지 메커니즘 (dyson)
+## 2. showcase segment 리셋 깜빡임 방지 메커니즘 (dyson)
 
 **맥락**: showcase(구 banner_01) 무한 슬롯 전환 시 트랙을 순간 리셋하는데, 이때 play/pause 아이콘·썸네일이 깜빡임.
 
@@ -85,7 +85,8 @@ Swiper 등 플러그인이 인라인 `transform`을 제어하는 노드(`swiper-
 
 - `--swiper-navigation-color` 등 Swiper 테마 변수 — 라이브러리 자체 API
 - `favicon.ico` 404 (콘솔) — 브라우저 자동 요청, 페이지가 참조하는 리소스 아님. 무해 (favicon 추가는 Footer/마무리 때 선택)
-- **레이아웃 모드 변경 시 멀리 있는 텍스트의 서브픽셀 AA 차이** — R3에서 benefit을 flex→grid로 바꾸자 banner_02 텍스트 글자에 ~2200px diff 발생. 그러나 geometry(getBoundingClientRect)는 6자리까지 동일, 육안 동일. Chrome이 grid 포매팅 컨텍스트 도입에 따라 다른 요소 텍스트의 안티앨리어싱(LCD↔grayscale)을 다르게 결정하는 렌더링 특성. 시각 회귀 아님 — 픽셀 diff가 텍스트 AA에만 국한되고 geometry 동일이면 재지적 불필요
+- **레이아웃 모드 변경 시 멀리 있는 텍스트의 서브픽셀 AA 차이** — R3에서 benefit을 flex→grid로 바꾸자 carousel(구 banner_02) 텍스트 글자에 ~2200px diff 발생. 그러나 geometry(getBoundingClientRect)는 6자리까지 동일, 육안 동일. Chrome이 grid 포매팅 컨텍스트 도입에 따라 다른 요소 텍스트의 안티앨리어싱(LCD↔grayscale)을 다르게 결정하는 렌더링 특성. 시각 회귀 아님 — 픽셀 diff가 텍스트 AA에만 국한되고 geometry 동일이면 재지적 불필요
+- **헤드리스 검증 시 MP4 영상 `net::ERR_ABORTED` / `video.error.code === 4`(SRC_NOT_SUPPORTED)** — `chrome-headless-shell`은 독점 코덱(H.264)을 미탑재해 MP4 디코드를 못 한다. 파일은 정상 서빙(404 아님)이며, **실제 Chrome 또는 풀 Chrome 바이너리(`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`)에선 `readyState=4`로 정상 재생**. 영상이 걸린 검증은 풀 Chrome 바이너리로 실행할 것. 코드 회귀 아님.
 - (이후 사용자 확정 판정을 여기에 누적)
 
 ---
