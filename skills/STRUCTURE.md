@@ -19,7 +19,8 @@ redesign-dyson/
 │   ├── DEPENDENCIES.md          # 외부 의존성
 │   ├── LEARNED.md               # 학습 루프 대장
 │   ├── CONTEXT.md               # 주요 시행착오
-│   └── REFACTOR.md              # 모던 전환 로드맵 (한시 — 완료 시 폐기)
+│   ├── REFACTOR.md              # 모던 전환 로드맵 (한시 — 완료 시 폐기)
+│   └── HANDOFF.md               # 세션 인계 (한시 — showcase 컴포넌트화 진행 중)
 ├── css/
 │   ├── reset.css                # 최소 리셋 (수정은 R5 등 승인된 변경만)
 │   ├── style.css                # 공통 (@font-face, 타이포 유틸, 공용 컴포넌트, GNB)
@@ -32,6 +33,7 @@ redesign-dyson/
 │   ├── data.js                  # 카테고리·showcase 콘텐츠 데이터
 │   ├── carousel.data.js         # carousel 컴포넌트 슬라이드 정의
 │   ├── carousel.js              # carousel 컴포넌트 렌더 (data-slides → Swiper)
+│   ├── showcase.data.js         # showcase 이벤트 정의 (작성됨 — showcase.js 미작성, 아직 미연결)
 │   ├── main.js                  # 페이지 로직 (GNB·카테고리·showcase, IIFE)
 │   └── responsive.js            # 반응형 동작 (미구현)
 ├── fonts/
