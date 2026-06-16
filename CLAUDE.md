@@ -4,7 +4,7 @@
 
 이 문서가 모든 작업의 우선 기준이다. 다른 지침이나 일반 베스트프랙티스와 충돌하면 이 문서를 따른다.
 
-> 2026-06-11 학원 로우엔드 규격(라이브러리 금지·모던 CSS 금지)을 폐기하고 아래 새 방침으로 전환했다. 기존 코드의 구식 패턴은 [skills/REFACTOR.md](skills/REFACTOR.md) 로드맵으로 일괄 전환 중이다.
+> 2026-06-11 학원 로우엔드 규격(라이브러리 금지·모던 CSS 금지)을 폐기하고 아래 새 방침으로 전환했다. 기존 6개 섹션의 구식 패턴은 모던 기준으로 일괄 전환을 마쳤다(토큰화·rem·grid·:is()·시맨틱/접근성·인라인 정리). 그 과정의 교훈은 [skills/CONTEXT.md](skills/CONTEXT.md) 참고.
 
 ---
 
@@ -108,7 +108,7 @@ md에 규칙을 기록할 때는 특정 속성명·값·예시에만 국한되�
 | 새 라이브러리·CDN·웹폰트 도입 검토        | [skills/DEPENDENCIES.md](skills/DEPENDENCIES.md) |
 | 처음 쓰는 기술인지 확인 / 학습 이력       | [skills/LEARNED.md](skills/LEARNED.md) |
 | 프로젝트 주요 시행착오 모음               | [skills/CONTEXT.md](skills/CONTEXT.md) |
-| 모던 전환 리팩토링 진행 (한시)            | [skills/REFACTOR.md](skills/REFACTOR.md) |
+| 모던 CSS/JS 개념 입문 (학습용)            | [skills/REFACTOR_CONCEPTS.md](skills/REFACTOR_CONCEPTS.md) |
 
 ---
 

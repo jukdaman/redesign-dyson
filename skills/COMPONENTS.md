@@ -120,4 +120,4 @@ chevron뿐 아니라 mask로 색을 입히는 모든 아이콘 SVG에 적용:
 ## GNB (공통 영역)
 
 - `.gnb` 고정 헤더. 스크롤 또는 낮은 뷰포트(높이 768px 미만)에서 `.gnb--compact` 토글 (`js/main.js`)
-- 일반 높이 140px / compact 108px — 이 값은 `index.css`·`responsive_index.css`·`main.js`가 공유하는 연동 값 (R1에서 토큰화 예정, [REFACTOR.md](REFACTOR.md))
+- 일반 높이 140px / compact 108px — `index.css`·`responsive_index.css`·`main.js`가 공유하는 연동 값. CSS 쪽은 토큰 `--gnb-h`·`--gnb-h-compact`(style.css `:root`), `main.js`의 `COMPACT_VIEWPORT_HEIGHT=768`과 주석으로 상호 연결됨

@@ -19,7 +19,7 @@ redesign-dyson/
 │   ├── DEPENDENCIES.md          # 외부 의존성
 │   ├── LEARNED.md               # 학습 루프 대장
 │   ├── CONTEXT.md               # 주요 시행착오
-│   └── REFACTOR.md              # 모던 전환 로드맵 (한시 — 완료 시 폐기)
+│   └── REFACTOR_CONCEPTS.md     # 모던 CSS/JS 개념 입문서 (사용자 학습용)
 ├── css/
 │   ├── reset.css                # 최소 리셋 (수정은 R5 등 승인된 변경만)
 │   ├── style.css                # 공통 (@font-face, 타이포 유틸, 공용 컴포넌트, GNB)
