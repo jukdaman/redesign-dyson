@@ -490,7 +490,9 @@
     display: flex; flex-direction: column; gap: 14px;
     position: relative;
     padding-bottom: 8px;
+    border-radius: 8px;
     background: #fff;
+    overflow: hidden;
 }
 
 
