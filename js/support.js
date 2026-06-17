@@ -17,7 +17,7 @@
         return `
                 <li class="support_box">
                     <a href="${item.href}">
-                        <span class="support_icon" style="--icon: url('${item.icon}')" aria-hidden="true"></span>
+                        <span class="support_icon" style="-webkit-mask-image: url('${item.icon}'); mask-image: url('${item.icon}')" aria-hidden="true"></span>
                         <span class="contents_title_xsmall">${item.label}</span>
                     </a>
                 </li>`;

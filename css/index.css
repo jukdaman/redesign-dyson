@@ -557,10 +557,17 @@
 }
 .support_box a:hover { opacity: .55; }
 
+/* mask-image(아이콘 경로)는 support.js 가 인라인으로 주입한다.
+   ※ 경로를 커스텀 프로퍼티(var)에 담아 이 파일에서 쓰면, url() 이 인라인 선언이 아니라
+     이 스타일시트(css/) 기준으로 해석돼 깨진다 → mask-image 는 반드시 인라인 주입. */
 .support_icon {
     display: block;
     width: 44px; height: 44px;
     background-color: currentColor;
-    -webkit-mask: var(--icon) no-repeat center / contain;
-    mask: var(--icon) no-repeat center / contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
 }
