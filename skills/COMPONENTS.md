@@ -111,6 +111,20 @@ chevron뿐 아니라 mask로 색을 입히는 모든 아이콘 SVG에 적용:
 
 ---
 
+## ph — 임시 에셋 placeholder
+
+미입고 에셋의 **자리·크기를 표시**하는 색상 박스. 박스 안 숫자 = 교체할 에셋 식별자(섹션별 01~). 실제 에셋 입고 시 `<img>`/mask 아이콘으로 교체한다. 자세한 정책은 [ASSETS.md](ASSETS.md).
+
+```html
+<span class="ph" aria-hidden="true" style="--ph: #c0392b">01</span>
+```
+
+- `style.css`에 base(`.ph`) — 색은 `--ph`(인라인 주입, 기본 회색), 크기는 사용처에서 지정
+- 항상 `aria-hidden="true"` (placeholder 숫자가 스크린리더에 읽히지 않도록)
+- 사용처별 크기 클래스: `bestseller_ph`/`support_ph`(index.css), `footer_flag`/`footer_ext`/`footer_badge`(style.css)
+
+---
+
 ## section_title_wrap
 
 섹션 제목 + 부제 중앙 정렬 묶음. 제목은 헤딩 태그(h2) + 타이포 유틸, 부제는 `.contents_article_large` (자동으로 연한 색 적용).
@@ -121,3 +135,12 @@ chevron뿐 아니라 mask로 색을 입히는 모든 아이콘 SVG에 적용:
 
 - `.gnb` 고정 헤더. 스크롤 또는 낮은 뷰포트(높이 768px 미만)에서 `.gnb--compact` 토글 (`js/main.js`)
 - 일반 높이 140px / compact 108px — `index.css`·`responsive_index.css`·`main.js`가 공유하는 연동 값. CSS 쪽은 토큰 `--gnb-h`·`--gnb-h-compact`(style.css `:root`), `main.js`의 `COMPACT_VIEWPORT_HEIGHT=768`과 주석으로 상호 연결됨
+
+---
+
+## footer (공통 영역)
+
+- `.footer` 다크 배경 전역 푸터(`style.css`). 정적 HTML — 정책 링크 + 국가선택 / 외부링크 nav / 인증 배지 / 기업 정보 블록.
+- 다크 색은 `:root` 토큰 `--footer-bg`·`--footer-text`·`--footer-muted`·`--footer-line`.
+- 콘텐츠 폭은 `.container`. 국가선택 드롭다운은 미구현(GNB 드롭다운과 동일 보류) → placeholder 링크.
+- 인증 배지·국기·외부링크 아이콘은 에셋 미입고 → `.ph` placeholder.

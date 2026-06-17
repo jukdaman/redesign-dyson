@@ -22,7 +22,7 @@ redesign-dyson/
 │   └── REFACTOR_CONCEPTS.md     # 모던 CSS/JS 개념 입문서 (사용자 학습용)
 ├── css/
 │   ├── reset.css                # 최소 리셋 (수정은 R5 등 승인된 변경만)
-│   ├── style.css                # 공통 (@font-face, 타이포 유틸, 공용 컴포넌트, GNB)
+│   ├── style.css                # 공통 (@font-face, 타이포 유틸, 공용 컴포넌트, .ph, GNB, footer)
 │   ├── index.css                # index 전용
 │   ├── responsive.css           # 공통 반응형 (미착수)
 │   ├── responsive_index.css     # index 반응형 (max-height 보정만 존재)
@@ -34,6 +34,10 @@ redesign-dyson/
 │   ├── carousel.js              # carousel 컴포넌트 렌더 (data-slides → Swiper)
 │   ├── showcase.data.js         # showcase 이벤트 정의 (영상·썸네일·텍스트)
 │   ├── showcase.js              # showcase 컴포넌트 렌더 + 5슬롯 무한 슬라이드
+│   ├── bestseller.data.js       # bestseller 제품 카드 정의 (번호 key)
+│   ├── bestseller.js            # bestseller 컴포넌트 렌더 (data-slides → 4열 그리드)
+│   ├── support.data.js          # support 바로가기 항목 정의 (고정 7개 배열)
+│   ├── support.js               # support 컴포넌트 렌더 (배열 전체 렌더)
 │   ├── main.js                  # 페이지 로직 (GNB·카테고리, IIFE)
 │   └── responsive.js            # 반응형 동작 (미구현)
 ├── fonts/
@@ -77,7 +81,7 @@ redesign-dyson/
 - 같은 페이지에 여러 인스턴스를 둬도 각자 독립 동작 (nav/pagination 은 인스턴스 스코프)
 - 배경·subject 이미지 등 에셋은 CSS modifier(`.carousel_slide--{key}`)에 두고, 데이터는 텍스트·로고·버튼 등 콘텐츠를 담당 — 에셋과 콘텐츠의 역할 분리
 - **트레이드오프**: 슬라이드 콘텐츠가 JS 렌더라 초기 HTML 소스엔 없다(SEO·no-JS 약화). 포트폴리오·소규모엔 수용 가능하며, showcase 가 이미 같은 성격. `file://` 가 아닌 HTTP 에서 동작(클래식 스크립트라 file:// 도 가능하나 로컬 서버 권장).
-- 현재 적용: **carousel**, **showcase**. 단 showcase 는 `data-slides` 가변 개수가 아니라 항목 3개 고정(썸네일 5슬롯 무한 슬라이드 알고리즘 제약) — 데이터/렌더 분리만 동일하고 개수 가변화는 미적용. 자세한 건 [showcase.js](../js/showcase.js) 헤더 주석 참조.
+- 현재 적용: **carousel**, **showcase**, **bestseller**(carousel형 — `data-slides` 가변, 슬라이더 아닌 4열 그리드), **support**(showcase형 — 고정 배열 전체 렌더). 단 showcase 는 `data-slides` 가변 개수가 아니라 항목 3개 고정(썸네일 5슬롯 무한 슬라이드 알고리즘 제약) — 데이터/렌더 분리만 동일하고 개수 가변화는 미적용. 자세한 건 [showcase.js](../js/showcase.js) 헤더 주석 참조.
 
 ---
 

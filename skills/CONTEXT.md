@@ -93,7 +93,7 @@ Swiper 등 플러그인이 인라인 `transform`을 제어하는 노드(`swiper-
 
 ## 미결 백로그 (착수 전 사용자 확인)
 
-- Footer 미구현
+- bestseller·support·footer 에셋 미입고 — 현재 `.ph` 색상박스+숫자로 자리표시(제품 이미지 4·support 아이콘 7·footer 국기/외부링크/인증배지). 입고 시 교체. 특히 support 아이콘은 입고 시 mask+`currentColor`로 전환(주입 url은 `--icon` 커스텀 프로퍼티 — `cate_sub` 인라인배경 통일 방향과 동일)
 - 반응형 미착수 (`responsive.css` 비어 있음, `responsive_index.css`는 max-height 보정만)
 - GNB 드롭다운 메뉴·검색 미구현
 - 추가 페이지 없음 (index만)
