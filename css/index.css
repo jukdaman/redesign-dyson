@@ -557,5 +557,10 @@
 }
 .support_box a:hover { opacity: .55; }
 
-/* icon area (에셋 미입고 → .ph 색상 박스로 대체. 단색 아이콘 입고 시 mask + currentColor 로 교체) */
-.support_ph { width: 44px; height: 44px; border-radius: 8px; }
+.support_icon {
+    display: block;
+    width: 44px; height: 44px;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) no-repeat center / contain;
+    mask: var(--icon) no-repeat center / contain;
+}

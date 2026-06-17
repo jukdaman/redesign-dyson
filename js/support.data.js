@@ -13,11 +13,11 @@
      - href  : 링크 (미정 → '#')
    ========================================================================== */
 const SUPPORT_ITEMS = [
-    { label: '서비스 센터 찾기', href: '#' },
-    { label: '서비스 방문예약', href: '#' },
-    { label: '서비스 조회', href: '#' },
-    { label: '액세서리 및 부품', href: '#' },
-    { label: '매뉴얼 가이드', href: '#' },
-    { label: '제품 지원', href: '#' },
-    { label: '제품 등록', href: '#' }
+    { icon: 'images/icon_support_location.svg',    label: '서비스 센터 찾기', href: '#' },
+    { icon: 'images/icon_support_schedule.svg',    label: '서비스 방문예약', href: '#' },
+    { icon: 'images/icon_support_tracking.svg',    label: '서비스 조회',     href: '#' },
+    { icon: 'images/icon_support_accesories.svg',  label: '액세서리 및 부품', href: '#' },
+    { icon: 'images/icon_support_manual.svg',      label: '매뉴얼 가이드',   href: '#' },
+    { icon: 'images/icon_support_repair.svg',      label: '제품 지원',       href: '#' },
+    { icon: 'images/icon_support_register.svg',    label: '제품 등록',       href: '#' }
 ];

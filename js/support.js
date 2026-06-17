@@ -13,12 +13,11 @@
     if (!ITEMS) return;
 
 
-    function itemMarkup(item, i) {
-        const num = String(i + 1).padStart(2, '0');
+    function itemMarkup(item) {
         return `
                 <li class="support_box">
                     <a href="${item.href}">
-                        <span class="ph support_ph" aria-hidden="true">${num}</span>
+                        <span class="support_icon" style="--icon: url('${item.icon}')" aria-hidden="true"></span>
                         <span class="contents_title_xsmall">${item.label}</span>
                     </a>
                 </li>`;

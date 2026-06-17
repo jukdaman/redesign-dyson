@@ -214,7 +214,7 @@
 
 .footer_country { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .footer_country .chevron { width: 9px; height: 9px; }
-.footer_flag { width: 24px; height: 16px; border-radius: 2px; }
+.footer_flag { width: 24px; height: 16px; border-radius: 2px; object-fit: cover; }
 
 
 /* links — 외부 링크 (구분선 위) */
@@ -224,13 +224,19 @@
     border-bottom: 1px solid var(--footer-line);
 }
 .footer_links a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
-.footer_ext { width: 16px; height: 16px; border-radius: 3px; }
+.footer_ext {
+    display: inline-block;
+    width: 16px; height: 16px; flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: url('../images/icon_link_white.svg') no-repeat center / contain;
+    mask: url('../images/icon_link_white.svg') no-repeat center / contain;
+}
 
 
 /* cert — 인증 배지 + 텍스트 */
 .footer_cert { display: flex; align-items: flex-start; gap: 20px; padding-top: 36px; }
 .footer_badges { display: flex; gap: 12px; }
-.footer_badge { width: 56px; height: 56px; border-radius: 8px; }
+.footer_badge { width: 56px; height: 56px; border-radius: 8px; object-fit: contain; }
 .footer_cert_text { color: var(--footer-muted); line-height: 160%; }
 
 
