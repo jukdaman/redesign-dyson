@@ -26,7 +26,7 @@
 ## 공통 규칙
 
 - 모든 파일명 `snake_case`
-- 색상 변형 접미: `_white`, `_black`, `_blue` 등. 단 CSS에서 mask + `currentColor`로 색을 입히는 아이콘은 색상 접미사 없이 단일 파일 (`icon_chevron_right.svg` 등)
+- 색상 변형 접미: `_white`, `_black`, `_blue` 등 — **고정색(브랜드색·다색) 아이콘에만**. CSS에서 mask + `currentColor`로 칠하는 아이콘은 접미사 없는 단일 파일(`icon_chevron_right.svg`, `icon_link.svg`)이며, **소스 색값은 `#000`으로 통일**([COMPONENTS.md](COMPONENTS.md) mask 규칙)
 - 다중 이미지 넘버링은 **두 자리** (`_01`, `_02`, …)
 
 ---
@@ -37,7 +37,7 @@
 
 - `<img src="...">`로 가짜 경로를 참조하지 않는다 (404 방지)
 - 입고 시 교체: 사진형(제품·배지) → `<img>` + 위 네이밍 규칙, 단색 아이콘 → mask + `currentColor`(`icon_{name}.svg`, 무접미)
-- 적용 예: bestseller 제품(01~04), support 아이콘(01~07), footer 국기·외부링크·인증배지
+- 현재 미입고: bestseller 제품 이미지(01~04). support 아이콘·footer 국기·외부링크·인증배지는 입고 완료 → 교체됨
 
 ---
 

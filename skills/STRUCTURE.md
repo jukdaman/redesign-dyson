@@ -82,6 +82,7 @@ redesign-dyson/
 - 배경·subject 이미지 등 에셋은 CSS modifier(`.carousel_slide--{key}`)에 두고, 데이터는 텍스트·로고·버튼 등 콘텐츠를 담당 — 에셋과 콘텐츠의 역할 분리
 - **트레이드오프**: 슬라이드 콘텐츠가 JS 렌더라 초기 HTML 소스엔 없다(SEO·no-JS 약화). 포트폴리오·소규모엔 수용 가능하며, showcase 가 이미 같은 성격. `file://` 가 아닌 HTTP 에서 동작(클래식 스크립트라 file:// 도 가능하나 로컬 서버 권장).
 - 현재 적용: **carousel**, **showcase**, **bestseller**(carousel형 — `data-slides` 가변, 슬라이더 아닌 4열 그리드), **support**(showcase형 — 고정 배열 전체 렌더). 단 showcase 는 `data-slides` 가변 개수가 아니라 항목 3개 고정(썸네일 5슬롯 무한 슬라이드 알고리즘 제약) — 데이터/렌더 분리만 동일하고 개수 가변화는 미적용. 자세한 건 [showcase.js](../js/showcase.js) 헤더 주석 참조.
+- **네이밍 메모**: `support`의 "아이콘 + 라벨 세로 링크 그리드" 레이아웃은 고객지원 외 섹션에서도 재사용 가능성이 있다. **두 번째 사용처가 생기면**(rule of three) `icon_nav`/`shortcut_grid` 등 범용 이름으로 승격 — 지금은 미리 추상화하지 않는다.
 
 ---
 

@@ -67,8 +67,14 @@ chevron뿐 아니라 mask로 색을 입히는 모든 아이콘 SVG에 적용:
 
 - viewBox는 **정사각형** (회전·반전 modifier 추가 가능성 + 사용처 자유도)
 - 선 모양은 `<path>` + `stroke` + `stroke-linecap="round"` + `stroke-linejoin="round"` — fill 다각형으로 외곽을 그리지 않는다 (좌표 폭증)
-- `fill="none"`, `stroke="black"` 고정. 실제 색은 CSS `currentColor`가 입힘
+- 소스 색값은 `#000`으로 통일 (`fill="none"` + `stroke="#000"`, fill형이면 `fill="#000"`). mask는 alpha만 쓰므로 색값 자체는 렌더에 무관하나, **변형 전제 아이콘들이 동일한 표준값**을 갖게 한다. 실제 색은 CSS `currentColor`가 입힘 → 색상 접미사 파일 분기 불필요
 - 회전된 방향 만들 때 `<g transform="rotate(...)">` 래퍼보다 path 좌표를 직접 회전한 값으로 쓰는 게 깔끔 (꼭짓점 3개뿐)
+
+### mask url 주입 — 정적 vs 동적
+
+- **정적**(아이콘 고정): CSS에 직접 `mask: url('../images/icon_x.svg') ...` (chevron, footer_ext)
+- **동적**(아이콘이 데이터에서 옴): `mask-image`를 **JS가 인라인 주입**, repeat/size/position만 CSS에 둔다 (support_icon)
+  - ⚠️ 경로를 커스텀 프로퍼티(`--icon`)에 담아 하위 폴더 CSS(`css/index.css`)에서 쓰면, `url()`이 인라인 선언이 아니라 **그 CSS 파일 기준**으로 해석돼 깨진다 (`css/images/...` → 404). 동적 mask url은 반드시 인라인 `mask-image`로.
 
 ---
 
@@ -121,7 +127,7 @@ chevron뿐 아니라 mask로 색을 입히는 모든 아이콘 SVG에 적용:
 
 - `style.css`에 base(`.ph`) — 색은 `--ph`(인라인 주입, 기본 회색), 크기는 사용처에서 지정
 - 항상 `aria-hidden="true"` (placeholder 숫자가 스크린리더에 읽히지 않도록)
-- 사용처별 크기 클래스: `bestseller_ph`/`support_ph`(index.css), `footer_flag`/`footer_ext`/`footer_badge`(style.css)
+- 현재 사용처: `bestseller_ph`(index.css) — bestseller 제품 이미지만 미입고. support·footer 아이콘/배지는 입고 완료되어 `.ph` 해제됨(support=mask, footer 국기·배지=`<img>`, 외부링크=mask)
 
 ---
 
@@ -143,4 +149,4 @@ chevron뿐 아니라 mask로 색을 입히는 모든 아이콘 SVG에 적용:
 - `.footer` 다크 배경 전역 푸터(`style.css`). 정적 HTML — 정책 링크 + 국가선택 / 외부링크 nav / 인증 배지 / 기업 정보 블록.
 - 다크 색은 `:root` 토큰 `--footer-bg`·`--footer-text`·`--footer-muted`·`--footer-line`.
 - 콘텐츠 폭은 `.container`. 국가선택 드롭다운은 미구현(GNB 드롭다운과 동일 보류) → placeholder 링크.
-- 인증 배지·국기·외부링크 아이콘은 에셋 미입고 → `.ph` placeholder.
+- 인증 배지(`footer_badge`)·국기(`footer_flag`)는 `<img>`, 외부링크 아이콘(`footer_ext`)은 mask(`icon_link.svg`). 국기는 다색이라 currentColor 불가 → `<img>` 유지.
