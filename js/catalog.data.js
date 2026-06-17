@@ -271,6 +271,7 @@ const CATALOG_PRODUCTS = {
         accessories:   6,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/products/floorcare/sticks/dyson-digital-slim/variants/nickel/hero.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "1.9kg의 가벼운 청소기<br>100W(Air Watt)의 강력한 흡입력",
         rating:        4.8,
         reviewCount:   13048
     },
@@ -636,6 +637,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/308f/primary/WEB-308F_H-AW-PDP-Primary-SW.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다양한 컬로 매일 다른 무드 표현<br>퍼스널 i.d. curl™ 모드",
         rating:        4.9,
         reviewCount:   16780
     },
@@ -807,6 +809,7 @@ const CATALOG_PRODUCTS = {
         accessories:   6,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/markets/singapore/products/hair-care/supersonic/605G-CeramicPink_Attachments-withCase.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다이슨의 가장 스마트한 헤어드라이어<br>자동 온도 조절로 수분 손실 없이",
         rating:        4.9,
         reviewCount:   11013
     },
@@ -1077,6 +1080,7 @@ const CATALOG_PRODUCTS = {
         accessories:   1,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/hero/ec/AM07_WHTNK_Primary_withIcon.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "최대 15배까지 증폭된 공기 흐름<br>강력한 바람, 시원한 여름",
         rating:        4.8,
         reviewCount:   2485
     },

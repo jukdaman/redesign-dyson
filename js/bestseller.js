@@ -1,17 +1,47 @@
 /* ==========================================================================
-   bestseller.js — 베스트셀러 제품 카드 컴포넌트 (틀)
+   bestseller.js — 베스트셀러 제품 카드 컴포넌트
 
    페이지에서 사용:
      <ul class="bestseller_grid" data-slides="01,02,03,04"></ul>
-   data-slides 에 적은 이름표(쉼표 구분, 순서대로)를 bestseller.data.js 의
-   BESTSELLER_PRODUCTS 에서 찾아 카드를 만든다. 슬라이더 아님 — 4열 고정 그리드.
+   data-slides 에 적은 슬롯 키(쉼표 구분)를 BESTSELLER_PRODUCTS 에서 찾아
+   CATALOG_PRODUCTS 데이터와 병합해 카드를 만든다. 슬라이더 아님 — 4열 고정 그리드.
 
-   의존성: BESTSELLER_PRODUCTS(bestseller.data.js) — 먼저 로드.
+   의존성: catalog.data.js → bestseller.data.js 순으로 먼저 로드.
    ========================================================================== */
 (function () {
 
-    const PRODUCTS = (typeof BESTSELLER_PRODUCTS !== 'undefined') ? BESTSELLER_PRODUCTS : null;
-    if (!PRODUCTS) return;
+    const SLOTS   = (typeof BESTSELLER_PRODUCTS !== 'undefined') ? BESTSELLER_PRODUCTS : null;
+    const CATALOG = (typeof CATALOG_PRODUCTS   !== 'undefined') ? CATALOG_PRODUCTS   : null;
+    if (!SLOTS || !CATALOG) return;
+
+
+    /* ---------- catalog 슬롯 병합 ---------- */
+    function resolve(slot) {
+        const c = CATALOG[slot.catalogKey];
+        if (!c) return null;
+
+        // benefitPrice: benefit(카드 최종가) > salePrice < price 순으로 선택
+        const benefitPrice = c.benefit
+            || (c.salePrice && c.salePrice < c.price ? c.salePrice : null);
+
+        // dysonImageUrl의 wid=200 → wid=400
+        const image = c.dysonImageUrl
+            ? c.dysonImageUrl.replace('wid=200', 'wid=400')
+            : null;
+
+        return {
+            category:    slot.category,
+            coupon:      slot.coupon,
+            url:         c.url,
+            name:        c.name,
+            rating:      c.rating,
+            reviewCount: c.reviewCount,
+            desc:        c.desc  || null,
+            price:       c.price,
+            benefitPrice,
+            image,
+        };
+    }
 
 
     /* ---------- 부분 템플릿 ---------- */
@@ -23,10 +53,10 @@
     }
 
     function ratingMarkup(rating, count) {
-        const score = rating.toFixed(1);
+        if (!rating) return '';
         return `
                         <p class="bestseller_rating">
-                            <span class="bestseller_score">${score}</span>
+                            <span class="bestseller_score">${rating.toFixed(1)}</span>
                             <span class="bestseller_stars" aria-hidden="true">★★★★★</span>
                             <span class="bestseller_review">리뷰 ${count}개</span>
                         </p>`;
@@ -38,27 +68,28 @@
         return main + `\n                        <p class="bestseller_benefit">최대혜택가 ${won(benefit)}</p>`;
     }
 
-    function productVisual(num, p) {
+    function productVisual(p) {
         if (p.image) {
             return `<img src="${p.image}" alt="${p.name}" class="bestseller_img" loading="lazy" decoding="async">`;
         }
-        return `<span class="ph bestseller_ph" aria-hidden="true" style="--ph: ${p.color}">${num}</span>`;
+        return `<span class="ph bestseller_ph" aria-hidden="true"></span>`;
     }
 
+
     /* ---------- 카드 한 장 템플릿 ---------- */
-    function cardMarkup(num, p) {
+    function cardMarkup(p) {
         return `
                 <li class="bestseller_box">
                     ${couponMarkup(p.coupon)}<div class="bestseller_product">
-                        <a href="#" class="overlay_click"></a>
-                        ${productVisual(num, p)}
+                        <a href="${p.url}" class="overlay_click"></a>
+                        ${productVisual(p)}
                     </div>
 
                     <div class="bestseller_contents">
                         <p class="contents_article_small bestseller_category">${p.category}</p>
-                        <a href="#" class="contents_title_medium bestseller_name">${p.name}</a>
+                        <a href="${p.url}" class="contents_title_medium bestseller_name">${p.name}</a>
                         ${ratingMarkup(p.rating, p.reviewCount)}
-                        <p class="contents_article_small bestseller_desc">${p.desc}</p>
+                        ${p.desc ? `<p class="contents_article_small bestseller_desc">${p.desc}</p>` : ''}
                         ${priceMarkup(p.price, p.benefitPrice)}
                     </div>
 
@@ -69,9 +100,14 @@
 
     /* ---------- 렌더 ---------- */
     document.querySelectorAll('.bestseller_grid[data-slides]').forEach(root => {
-        const names = root.dataset.slides.split(',').map(s => s.trim()).filter(Boolean);
-        root.innerHTML = names
-            .map(name => PRODUCTS[name] ? cardMarkup(name, PRODUCTS[name]) : '')
+        const keys = root.dataset.slides.split(',').map(s => s.trim()).filter(Boolean);
+        root.innerHTML = keys
+            .map(key => {
+                const slot = SLOTS[key];
+                if (!slot) return '';
+                const p = resolve(slot);
+                return p ? cardMarkup(p) : '';
+            })
             .join('');
     });
 
