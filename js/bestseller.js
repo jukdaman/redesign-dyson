@@ -33,9 +33,16 @@
     }
 
     function priceMarkup(price, benefit) {
-        return `
-                        <p class="bestseller_price">${won(price)}</p>
-                        <p class="bestseller_benefit">최대혜택가 <del>${won(benefit)}</del></p>`;
+        const main = `<p class="bestseller_price">${won(price)}</p>`;
+        if (!benefit) return main;
+        return main + `\n                        <p class="bestseller_benefit">최대혜택가 ${won(benefit)}</p>`;
+    }
+
+    function productVisual(num, p) {
+        if (p.image) {
+            return `<img src="${p.image}" alt="${p.name}" class="bestseller_img" loading="lazy" decoding="async">`;
+        }
+        return `<span class="ph bestseller_ph" aria-hidden="true" style="--ph: ${p.color}">${num}</span>`;
     }
 
     /* ---------- 카드 한 장 템플릿 ---------- */
@@ -44,7 +51,7 @@
                 <li class="bestseller_box">
                     <a href="#" class="overlay_click"></a>
                     ${couponMarkup(p.coupon)}<div class="bestseller_product">
-                        <span class="ph bestseller_ph" aria-hidden="true" style="--ph: ${p.color}">${num}</span>
+                        ${productVisual(num, p)}
                     </div>
 
                     <div class="bestseller_contents">

@@ -127,7 +127,7 @@ chevron뿐 아니라 mask로 색을 입히는 모든 아이콘 SVG에 적용:
 
 - `style.css`에 base(`.ph`) — 색은 `--ph`(인라인 주입, 기본 회색), 크기는 사용처에서 지정
 - 항상 `aria-hidden="true"` (placeholder 숫자가 스크린리더에 읽히지 않도록)
-- 현재 사용처: `bestseller_ph`(index.css) — bestseller 제품 이미지만 미입고. support·footer 아이콘/배지는 입고 완료되어 `.ph` 해제됨(support=mask, footer 국기·배지=`<img>`, 외부링크=mask)
+- 현재 사용처: 없음 (2026-06-17 bestseller 실이미지 입고로 `.ph` 전량 해제). support·footer 아이콘/배지는 이미 입고 완료(support=mask, footer 국기·배지=`<img>`, 외부링크=mask)
 
 ---
 
