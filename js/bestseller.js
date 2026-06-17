@@ -49,14 +49,14 @@
     function cardMarkup(num, p) {
         return `
                 <li class="bestseller_box">
-                    <a href="#" class="overlay_click"></a>
                     ${couponMarkup(p.coupon)}<div class="bestseller_product">
+                        <a href="#" class="overlay_click"></a>
                         ${productVisual(num, p)}
                     </div>
 
                     <div class="bestseller_contents">
                         <p class="contents_article_small bestseller_category">${p.category}</p>
-                        <p class="contents_title_medium bestseller_name">${p.name}</p>
+                        <a href="#" class="contents_title_medium bestseller_name">${p.name}</a>
                         ${ratingMarkup(p.rating, p.reviewCount)}
                         <p class="contents_article_small bestseller_desc">${p.desc}</p>
                         ${priceMarkup(p.price, p.benefitPrice)}
