@@ -6,7 +6,10 @@
 
    필드 설명:
      category      : 카테고리 key (vacuum | haircare | airpurifier | headphone | lighting)
-     categoryLabel : 화면 표시용 카테고리명
+     categoryLabel : "모두보기" 페이지 표시용 라벨 (API 원본값)
+     productType   : 다이슨 공식 제품 분류 (로봇 청소기 | 물청소기 | 진공청소기 | 진공 + 물청소기 |
+                     스타일러 | 드라이어 | 스트레이트너 | 헤어 에센셜 케어 |
+                     공기청정기 | 가습 공기청정기 | 선풍기 | 헤드폰 | 조명)
      name          : 제품명
      isNew         : New 뱃지 여부
      badge         : 공식몰 단독 등 뱃지 문구 (없으면 null)
@@ -31,6 +34,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-fluffycones-black": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공청소기",
         name:          "다이슨 펜슬백 플러피 콘",
         isNew:         false,
         badge:         null,
@@ -50,6 +54,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-v10-optic-cordless-vacuum-with-dok": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공청소기",
         name:          "다이슨 V10 옵틱 + 오토 엠티 독",
         isNew:         true,
         badge:         null,
@@ -69,6 +74,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-pencilwash-wet-floor-cleaner": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "물청소기",
         name:          "다이슨 펜슬워시 물청소기",
         isNew:         true,
         badge:         "공식몰 단독",
@@ -88,6 +94,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-spot-scrub-ai-black": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "로봇 청소기",
         name:          "다이슨 스팟앤스크럽 Ai 로봇 청소기",
         isNew:         true,
         badge:         "공식몰 단독",
@@ -107,6 +114,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-clean-wash-hygiene-wet-cleaner-copper-prussian-blue": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "물청소기",
         name:          "다이슨 클린앤워시 하이진 물청소기",
         isNew:         true,
         badge:         "공식몰 단독",
@@ -126,6 +134,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-piston-animal-ds60-cordless-vacuum-matte-black-copper": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공청소기",
         name:          "다이슨 V16 피스톤 애니멀",
         isNew:         true,
         badge:         null,
@@ -145,6 +154,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-dyson-v12s-detect-slim-submarine-yellow-nickel": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공 + 물청소기",
         name:          "다이슨 V12s 디텍트 슬림 서브마린",
         isNew:         false,
         badge:         "공식몰 단독",
@@ -164,6 +174,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-dyson-v12s-detect-slim-submarine-complete-gold-gold": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공 + 물청소기",
         name:          "다이슨 V12s 디텍트 슬림 서브마린 컴플리트",
         isNew:         false,
         badge:         "공식몰 단독",
@@ -183,6 +194,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-v8-cyclone-cordless-vacuum": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공청소기",
         name:          "다이슨 V8 싸이클론",
         isNew:         false,
         badge:         null,
@@ -202,6 +214,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-dyson-digital-slim-submarine": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공 + 물청소기",
         name:          "다이슨 디지털 슬림 서브마린",
         isNew:         false,
         badge:         null,
@@ -221,6 +234,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-v12-detect-slim-gold-gold": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공청소기",
         name:          "다이슨 V12 디텍트 슬림",
         isNew:         false,
         badge:         null,
@@ -240,6 +254,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-dyson-digital-slim-optic": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공청소기",
         name:          "다이슨 디지털 슬림 옵틱",
         isNew:         false,
         badge:         null,
@@ -259,6 +274,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-dyson-digital-slim-nickel": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공청소기",
         name:          "다이슨 디지털 슬림",
         isNew:         false,
         badge:         null,
@@ -279,6 +295,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-v15-origin-fluffy": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공청소기",
         name:          "다이슨 V15 오리진 플러피",
         isNew:         false,
         badge:         null,
@@ -298,6 +315,7 @@ const CATALOG_PRODUCTS = {
     "vacuum-piston-animal-submarine-ds60-wet-dry-vacuum-matte-black-copper": {
         category:      "vacuum",
         categoryLabel: "무선 청소기 모두보기",
+        productType:   "진공 + 물청소기",
         name:          "다이슨 V16 피스톤 애니멀 서브마린",
         isNew:         true,
         badge:         null,
@@ -321,6 +339,7 @@ const CATALOG_PRODUCTS = {
     "haircare-airwrap-co-anda2x-straight-wavy-jasper-plum-2026": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "스타일러",
         name:          "NEW 다이슨 에어랩 코안다2x 멀티 스타일러 앤 드라이어(재스퍼 플럼)",
         isNew:         true,
         badge:         "환승캠페인",
@@ -340,6 +359,7 @@ const CATALOG_PRODUCTS = {
     "haircare-airwrap-co-anda2x-straight-wavy-ceramic-pink-rose-gold-2026": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "스타일러",
         name:          "NEW 다이슨 에어랩 코안다2x 멀티 스타일러 앤 드라이어(세라믹 핑크/로즈 골드)",
         isNew:         true,
         badge:         "환승캠페인",
@@ -359,6 +379,7 @@ const CATALOG_PRODUCTS = {
     "haircare-supersonic-travel-hair-dryer-ceramic-pink": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "드라이어",
         name:          "다이슨 슈퍼소닉 트래블 헤어드라이어(세라믹 핑크/로즈 골드)",
         isNew:         true,
         badge:         null,
@@ -378,6 +399,7 @@ const CATALOG_PRODUCTS = {
     "haircare-supersonic-r-hair-dryer-straight-wavy-ceramic-apricot": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "드라이어",
         name:          "다이슨 슈퍼소닉 r 헤어드라이어 (세라믹 아프리콧/토파즈)",
         isNew:         false,
         badge:         null,
@@ -397,6 +419,7 @@ const CATALOG_PRODUCTS = {
     "haircare-airwrap-co-anda2x-multi-styler-straight-wavy-ceramic-apricot": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "스타일러",
         name:          "NEW 다이슨 에어랩 코안다2x 멀티 스타일러 앤 드라이어(세라믹 아프리콧/토파즈)",
         isNew:         false,
         badge:         null,
@@ -416,6 +439,7 @@ const CATALOG_PRODUCTS = {
     "haircare-amino-leave-in-scalp-bubble-treatment-75ml": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 아미노 리브-인 스칼프 버블 트리트먼트",
         isNew:         true,
         badge:         null,
@@ -435,6 +459,7 @@ const CATALOG_PRODUCTS = {
     "haircare-amino-leave-in-scalp-bubble-treatment-refill": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 아미노 리브-인 스칼프 버블 트리트먼트 리필",
         isNew:         true,
         badge:         null,
@@ -454,6 +479,7 @@ const CATALOG_PRODUCTS = {
     "haircare-chitosan-multi-use-styling-spray-refill": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 키토산  멀티 유즈 스타일링 스프레이 리필 165ml",
         isNew:         false,
         badge:         null,
@@ -473,6 +499,7 @@ const CATALOG_PRODUCTS = {
     "haircare-airwrap-id-multi-styler-dryer-straight-wavy-prussian-blue-rich-copper": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "스타일러",
         name:          "다이슨 에어랩 i.d. 멀티 스타일러 앤 드라이어(블루/코퍼)",
         isNew:         false,
         badge:         null,
@@ -492,6 +519,7 @@ const CATALOG_PRODUCTS = {
     "haircare-chitosan-pre-style-hair-cream-30ml-straight-wavy-light": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 키토산 프리 스타일 크림 스트레이트 투 웨이비 라이트 컨디셔닝 트래블 미니 30ml",
         isNew:         false,
         badge:         null,
@@ -511,6 +539,7 @@ const CATALOG_PRODUCTS = {
     "haircare-omega-leave-in-conditioning-spray-165ml": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 오메가 리브-인 컨디셔닝 스프레이",
         isNew:         false,
         badge:         null,
@@ -530,6 +559,7 @@ const CATALOG_PRODUCTS = {
     "haircare-chitosan-post-style-serum-100ml": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 키토산 포스트 스타일 세럼 100ml",
         isNew:         false,
         badge:         null,
@@ -549,6 +579,7 @@ const CATALOG_PRODUCTS = {
     "haircare-chitosan-post-style-serum-30ml": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 키토산 포스트 스타일 세럼  트래블 미니",
         isNew:         false,
         badge:         null,
@@ -568,6 +599,7 @@ const CATALOG_PRODUCTS = {
     "haircare-supersonic-r-hair-dryer-jasper-plum": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "드라이어",
         name:          "다이슨 슈퍼소닉 r 헤어드라이어 (재스퍼 플럼)과 보관 케이스",
         isNew:         false,
         badge:         null,
@@ -587,6 +619,7 @@ const CATALOG_PRODUCTS = {
     "haircare-chitosan-post-style-serum-refill": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 키토산 포스트 스타일 세럼 리필 100ml",
         isNew:         false,
         badge:         null,
@@ -606,6 +639,7 @@ const CATALOG_PRODUCTS = {
     "haircare-omega-leave-in-conditioning-spray-refill": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 오메가 리브-인 컨디셔닝 스프레이 리필",
         isNew:         false,
         badge:         null,
@@ -625,6 +659,7 @@ const CATALOG_PRODUCTS = {
     "haircare-airwrap-id-multi-styler-dryer-straight-wavy-ceramic-pink": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "스타일러",
         name:          "다이슨 에어랩 i.d. 멀티 스타일러 앤 드라이어(세라믹 핑크/로즈 골드)",
         isNew:         false,
         badge:         null,
@@ -645,6 +680,7 @@ const CATALOG_PRODUCTS = {
     "haircare-chitosan-pre-style-hair-cream-100ml-straight-wavy-light": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 키토산 프리 스타일 크림 스트레이트 투 웨이비 라이트 컨디셔닝 100ml",
         isNew:         false,
         badge:         null,
@@ -664,6 +700,7 @@ const CATALOG_PRODUCTS = {
     "haircare-omega-hydrating-hair-oil": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 오메가 하이드레이팅 헤어 오일",
         isNew:         false,
         badge:         null,
@@ -683,6 +720,7 @@ const CATALOG_PRODUCTS = {
     "haircare-chitosan-multi-use-styling-spray-50ml": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 키토산 멀티 유즈 스타일링  스프레이 트래블 미니",
         isNew:         false,
         badge:         null,
@@ -702,6 +740,7 @@ const CATALOG_PRODUCTS = {
     "haircare-chitosan-pre-style-hair-cream-30ml-straight-wavy-rich": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 키토산 프리 스타일 크림 스트레이트 투 웨이비 리치 컨디셔닝 트래블 미니 30ml",
         isNew:         false,
         badge:         null,
@@ -721,6 +760,7 @@ const CATALOG_PRODUCTS = {
     "haircare-chitosan-multi-use-styling-spray-165ml": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 키토산 멀티 유즈 스타일링 스프레이 165ml",
         isNew:         false,
         badge:         null,
@@ -740,6 +780,7 @@ const CATALOG_PRODUCTS = {
     "haircare-supersonic-nural-straight-wavy-prussian-blue-rich-copper": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "드라이어",
         name:          "다이슨 슈퍼소닉 뉴럴 헤어드라이어(블루/코퍼)와 보관 케이스",
         isNew:         false,
         badge:         null,
@@ -759,6 +800,7 @@ const CATALOG_PRODUCTS = {
     "haircare-chitosan-pre-style-hair-cream-100ml-straight-wavy-rich": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 키토산 프리 스타일 크림 스트레이트 투 웨이비 리치 컨디셔닝 100ml",
         isNew:         false,
         badge:         null,
@@ -778,6 +820,7 @@ const CATALOG_PRODUCTS = {
     "haircare-supersonic-r-hair-dryer-ceramic-pink": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "드라이어",
         name:          "다이슨 슈퍼소닉 r 헤어드라이어 (세라믹 핑크/로즈 골드)와 보관 케이스",
         isNew:         false,
         badge:         null,
@@ -797,6 +840,7 @@ const CATALOG_PRODUCTS = {
     "haircare-supersonic-nural-ceramic-pink-with-case": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "드라이어",
         name:          "다이슨 슈퍼소닉 뉴럴 헤어드라이어(세라믹 핑크/로즈 골드)와 보관 케이스",
         isNew:         false,
         badge:         null,
@@ -817,6 +861,7 @@ const CATALOG_PRODUCTS = {
     "haircare-omega-leave-in-conditioning-spray-50ml": {
         category:      "haircare",
         categoryLabel: "헤어케어",
+        productType:   "헤어 에센셜 케어",
         name:          "다이슨 오메가 리브-인 컨디셔닝 스프레이  트래블 미니",
         isNew:         true,
         badge:         null,
@@ -836,6 +881,7 @@ const CATALOG_PRODUCTS = {
     "haircare-airstrait-hair-straightener-pink-gold": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "스트레이트너",
         name:          "다이슨 에어스트레이트 스트레이트너(세라믹 핑크/로즈 골드)",
         isNew:         false,
         badge:         null,
@@ -855,6 +901,7 @@ const CATALOG_PRODUCTS = {
     "haircare-airstrait-hair-straightener-blue-copper": {
         category:      "haircare",
         categoryLabel: "헤어케어 제품 모두보기",
+        productType:   "스트레이트너",
         name:          "다이슨 에어스트레이트 스트레이트너(블루/코퍼)",
         isNew:         false,
         badge:         null,
@@ -878,6 +925,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-hushjet-mini-cool-ink-cobalt": {
         category:      "airpurifier",
         categoryLabel: "공기청정기",
+        productType:   "선풍기",
         name:          "다이슨 허쉬젯 미니 쿨 휴대용 선풍기(잉크/코발트)",
         isNew:         true,
         badge:         null,
@@ -897,6 +945,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-find-follow-purifier-cool-white-gold": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "공기청정기",
         name:          "다이슨 파인드+팔로우 쿨 공기청정기 PC3",
         isNew:         true,
         badge:         null,
@@ -916,6 +965,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-hushjet-mini-cool-stone-blush": {
         category:      "airpurifier",
         categoryLabel: "공기청정기",
+        productType:   "선풍기",
         name:          "다이슨 허쉬젯 미니 쿨 휴대용 선풍기(스톤/블러시)",
         isNew:         true,
         badge:         null,
@@ -935,6 +985,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-cf1-cool-fan-white-silver": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "선풍기",
         name:          "다이슨 쿨 CF1 선풍기 (화이트/실버)",
         isNew:         true,
         badge:         null,
@@ -954,6 +1005,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-hushjet-purifier-compact-black-teal": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "공기청정기",
         name:          "다이슨 허쉬젯 컴팩트 공기청정기 (블랙/틸)",
         isNew:         false,
         badge:         null,
@@ -973,6 +1025,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-hushjet-purifier-compact-white-silver": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "공기청정기",
         name:          "다이슨 허쉬젯 컴팩트 공기청정기 (화이트/실버)",
         isNew:         false,
         badge:         null,
@@ -992,6 +1045,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-purifier-hot-cool-hp2-de-nox-white-gold": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "공기청정기",
         name:          "다이슨 핫앤쿨 공기청정기 HP2(화이트/골드)",
         isNew:         false,
         badge:         null,
@@ -1011,6 +1065,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-purifier-hot-cool-hp2-de-nox-nickel-gold": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "공기청정기",
         name:          "다이슨 핫앤쿨 공기청정기 HP2(니켈/골드)",
         isNew:         false,
         badge:         null,
@@ -1030,6 +1085,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-purifier-humidify-cool-ph2-de-nox-white-gold": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "가습 공기청정기",
         name:          "다이슨 가습 공기청정기 PH2(화이트/골드)",
         isNew:         false,
         badge:         null,
@@ -1049,6 +1105,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-purifier-humidify-cool-ph2-de-nox-nickel-gold": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "가습 공기청정기",
         name:          "다이슨 가습 공기청정기 PH2(니켈/골드)",
         isNew:         false,
         badge:         null,
@@ -1068,6 +1125,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-am07-tower-fan-white": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "선풍기",
         name:          "다이슨 쿨 선풍기 타워형 (화이트/ 실버)",
         isNew:         false,
         badge:         null,
@@ -1088,6 +1146,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-purifier-big-quiet-formaldehyde-blue-gold": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "공기청정기",
         name:          "다이슨 빅+콰이엇 포름알데히드 공기청정기(블루/골드)",
         isNew:         false,
         badge:         null,
@@ -1107,6 +1166,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-purifier-big-quiet-formaldehyde-nickel-blue": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "공기청정기",
         name:          "다이슨 빅+콰이엇 포름알데히드 공기청정기(니켈/블루)",
         isNew:         false,
         badge:         null,
@@ -1126,6 +1186,7 @@ const CATALOG_PRODUCTS = {
     "airpurifier-purifier-big-quiet-formaldehyde-white-silver": {
         category:      "airpurifier",
         categoryLabel: "공기청정기 및 선풍기 모두보기",
+        productType:   "공기청정기",
         name:          "다이슨 빅+콰이엇 공기청정기(화이트/실버)",
         isNew:         false,
         badge:         null,
@@ -1149,6 +1210,7 @@ const CATALOG_PRODUCTS = {
     "headphone-ontrac-headphones-ceramic-cinnabar": {
         category:      "headphone",
         categoryLabel: "헤드폰",
+        productType:   "헤드폰",
         name:          "다이슨 온트랙 노이즈 캔슬링 헤드폰(세라믹 시나바)",
         isNew:         false,
         badge:         null,
@@ -1168,6 +1230,7 @@ const CATALOG_PRODUCTS = {
     "headphone-ontrac-headphones-cnc-copper": {
         category:      "headphone",
         categoryLabel: "헤드폰",
+        productType:   "헤드폰",
         name:          "다이슨 온트랙 노이즈 캔슬링 헤드폰(CNC 코퍼)",
         isNew:         false,
         badge:         null,
@@ -1187,6 +1250,7 @@ const CATALOG_PRODUCTS = {
     "headphone-ontrac-headphones-cnc-aluminium": {
         category:      "headphone",
         categoryLabel: "헤드폰",
+        productType:   "헤드폰",
         name:          "다이슨 온트랙 노이즈 캔슬링 헤드폰(CNC 알루미늄)",
         isNew:         false,
         badge:         null,
@@ -1206,6 +1270,7 @@ const CATALOG_PRODUCTS = {
     "headphone-ontrac-headphones-cnc-black-nickel": {
         category:      "headphone",
         categoryLabel: "헤드폰",
+        productType:   "헤드폰",
         name:          "다이슨 온트랙 노이즈 캔슬링 헤드폰(CNC 블랙니켈)",
         isNew:         false,
         badge:         null,
@@ -1229,6 +1294,7 @@ const CATALOG_PRODUCTS = {
     "lighting-dyson-solarcycle-morph-floor-light-black-black": {
         category:      "lighting",
         categoryLabel: "조명",
+        productType:   "조명",
         name:          "다이슨 솔라사이클 모프 조명 플로어스탠드형(블랙)",
         isNew:         false,
         badge:         null,
@@ -1248,6 +1314,7 @@ const CATALOG_PRODUCTS = {
     "lighting-dyson-solarcycle-morph-floor-light-white-silver": {
         category:      "lighting",
         categoryLabel: "조명",
+        productType:   "조명",
         name:          "다이슨 솔라사이클 모프 조명 플로어스탠드형(화이트/실버)",
         isNew:         false,
         badge:         null,
@@ -1267,6 +1334,7 @@ const CATALOG_PRODUCTS = {
     "lighting-dyson-solarcycle-morph-desk-light-black-black": {
         category:      "lighting",
         categoryLabel: "조명",
+        productType:   "조명",
         name:          "다이슨 솔라사이클 모프 조명 데스크형(블랙)",
         isNew:         false,
         badge:         null,
@@ -1286,6 +1354,7 @@ const CATALOG_PRODUCTS = {
     "lighting-dyson-solarcycle-morph-desk-light-white-silver": {
         category:      "lighting",
         categoryLabel: "조명",
+        productType:   "조명",
         name:          "다이슨 솔라사이클 모프 조명 데스크형(화이트/실버)",
         isNew:         false,
         badge:         null,

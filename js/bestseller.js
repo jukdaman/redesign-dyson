@@ -7,6 +7,7 @@
    CATALOG_PRODUCTS 데이터와 병합해 카드를 만든다. 슬라이더 아님 — 4열 고정 그리드.
 
    의존성: catalog.data.js → bestseller.data.js 순으로 먼저 로드.
+           카드 상단 카테고리 라벨은 catalog의 productType을 그대로 사용.
    ========================================================================== */
 (function () {
 
@@ -30,7 +31,7 @@
             : null;
 
         return {
-            category:    slot.category,
+            category:    c.productType,
             coupon:      slot.coupon,
             url:         c.url,
             name:        c.name,
