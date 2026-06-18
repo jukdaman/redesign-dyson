@@ -6,32 +6,27 @@
    data-slides 에 적은 슬롯 키(쉼표 구분)를 BESTSELLER_PRODUCTS 에서 찾아
    CATALOG_PRODUCTS 데이터와 병합해 카드를 만든다. 슬라이더 아님 — 4열 고정 그리드.
 
-   의존성: catalog.data.js → bestseller.data.js 순으로 먼저 로드.
+   의존성: catalog.data.js → catalog.js → bestseller.data.js 순으로 먼저 로드.
+           제품 데이터는 Catalog(catalog.js) 로 조회한다.
            카드 상단 카테고리 라벨은 catalog의 cateSub를 그대로 사용.
    ========================================================================== */
 (function () {
 
-    const SLOTS   = (typeof BESTSELLER_PRODUCTS !== 'undefined') ? BESTSELLER_PRODUCTS : null;
-    const CATALOG = (typeof CATALOG_PRODUCTS   !== 'undefined') ? CATALOG_PRODUCTS   : null;
-    if (!SLOTS || !CATALOG) return;
+    const SLOTS = (typeof BESTSELLER_PRODUCTS !== 'undefined') ? BESTSELLER_PRODUCTS : null;
+    if (!SLOTS || typeof Catalog === 'undefined') return;
 
 
     /* ---------- catalog 슬롯 병합 ---------- */
     function resolve(slot) {
-        const c = CATALOG[slot.catalogKey];
+        const c = Catalog.get(slot.catalogKey);
         if (!c) return null;
 
         // benefitPrice: benefit(카드 최종가) > salePrice < price 순으로 선택
         const benefitPrice = c.benefit
             || (c.salePrice && c.salePrice < c.price ? c.salePrice : null);
 
-        // imageUrl의 wid=200 → wid=400
-        const image = c.imageUrl
-            ? c.imageUrl.replace('wid=200', 'wid=400')
-            : null;
-
         return {
-            category:    c.cateSub,
+            cateSub:     c.cateSub,
             coupon:      slot.coupon,
             url:         c.url,
             name:        c.name,
@@ -40,7 +35,7 @@
             desc:        c.desc  || null,
             price:       c.price,
             benefitPrice,
-            image,
+            image:       Catalog.image(c, 400),
         };
     }
 
@@ -87,7 +82,7 @@
                     </div>
 
                     <div class="bestseller_contents">
-                        <p class="contents_article_small bestseller_category">${p.category}</p>
+                        <p class="contents_article_small bestseller_category">${p.cateSub}</p>
                         <a href="${p.url}" class="contents_title_medium bestseller_name">${p.name}</a>
                         ${ratingMarkup(p.rating, p.reviewCount)}
                         ${p.desc ? `<p class="contents_article_small bestseller_desc">${p.desc}</p>` : ''}

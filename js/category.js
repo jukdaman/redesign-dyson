@@ -1,61 +1,27 @@
 /* ==========================================================================
-   main.js — 인덱스 페이지 인터랙션 로직
+   category.js — 카테고리 세그먼트 컴포넌트 (청소기/헤어케어/공기청정기/헤드폰/조명)
 
-   콘텐츠 데이터(문구·이미지)는 js/data.js 에 분리되어 있습니다.
-   이 파일은 "데이터를 어떻게 화면에 그리고 움직일 것인가" 를 담당합니다.
+   콘텐츠 데이터는 js/category.data.js 의 CATEGORY_DATA 에 분리돼 있다.
+   이 파일은 "데이터를 어떻게 화면에 그리고 움직일 것인가" 만 담당한다.
 
-   구성:
-     1. GNB                — 스크롤 시 헤더 줄어들기
-     2. CATEGORY_SEGMENT   — 카테고리 탭 전환 (인디케이터 + 페이드 렌더링)
-
-   ※ 영상 쇼케이스(showcase)는 컴포넌트로 분리됨 → js/showcase.data.js + js/showcase.js
-   ========================================================================== */
-
-
-/* ==========================================================================
-   GNB — 스크롤 위치에 따라 헤더 압축
-   --------------------------------------------------------------------------
-   다음 중 하나라도 해당하면 .gnb 에 gnb--compact 를 토글합니다.
-     - 메인 비디오 영역(.main_img video)을 스크롤로 지나쳤을 때
-     - 뷰포트 높이가 768px 미만이라 헤더에 쓸 세로 공간이 부족할 때
-   compact 상태일 때의 스타일은 css/style.css 에 정의되어 있습니다.
-   ========================================================================== */
-(function () {
-    const gnb = document.querySelector('.gnb');
-    const mainImg = document.querySelector('.main_img video');
-    if (!gnb || !mainImg) return; // 이 섹션이 없는 페이지에서는 즉시 종료
-
-    const COMPACT_VIEWPORT_HEIGHT = 768;
-
-    function updateGnbCompact() {
-        const scrolledPast = window.scrollY > mainImg.offsetHeight;
-        const shortViewport = window.innerHeight < COMPACT_VIEWPORT_HEIGHT;
-        gnb.classList.toggle('gnb--compact', scrolledPast || shortViewport);
-    }
-
-    window.addEventListener('scroll', updateGnbCompact);
-    window.addEventListener('resize', updateGnbCompact);
-    updateGnbCompact();
-})();
-
-
-/* ==========================================================================
-   CATEGORY_SEGMENT — 카테고리 탭 인터랙션
-   --------------------------------------------------------------------------
    동작 요약:
      1) 탭 버튼(.cate_segment_btn) 클릭 → 인디케이터 바를 해당 버튼 위치/너비로 이동
      2) 페이드 아웃 → CATEGORY_DATA 로 메인/제품/서브카테고리 슬롯 갱신 → 페이드 인
      3) 메인 카드는 카테고리별 modifier 클래스(cate_box_main--vacuum 등)로
-        배경 이미지 같은 카테고리별 스타일을 적용합니다.
+        배경 이미지 같은 카테고리별 스타일을 적용한다.
 
    HTML 의존성:
      - 버튼:        <button class="cate_segment_btn" data-category="vacuum">
      - 메인 카드:   <div class="cate_box_main">
                       <... data-cate-title>, <... data-cate-desc>
-     - 제품 카드:   <li class="cate_box"> × 3 (data-product-img / -logo / -desc / -tag / -bluetooth)
+     - 제품 카드:   <li class="cate_box"> × 3 (data-product-img / -logo / -name / -desc / -tag / -bluetooth)
      - 서브 리스트: <ul class="cate_sub"> (innerHTML 으로 통째로 갈아끼움)
+
+   의존성: CATEGORY_DATA(category.data.js), Catalog(catalog.js) — 둘 다 먼저 로드.
    ========================================================================== */
 (function () {
+
+    if (typeof CATEGORY_DATA === 'undefined' || typeof Catalog === 'undefined') return;
 
     /* ---------- DOM 캐싱 ---------- */
     const indicator   = document.querySelector('.cate_segment_indicator'); // 탭 하단 슬라이딩 바
@@ -64,12 +30,11 @@
     const cateBoxWrap = document.querySelector('.cate_box_wrap');          // 메인+제품카드 묶음
     const cateSub     = document.querySelector('.cate_sub');               // 서브 카테고리 리스트(ul)
 
-    // 카테고리 컨텐츠 데이터는 js/data.js 의 CATEGORY_DATA 참고
     const categoryData = CATEGORY_DATA;
 
-    // 메인 카드의 카테고리별 modifier 후보 — CATEGORY_DATA 의 key 와 일치해야 함
-    // 카테고리 추가 시 이 배열도 같이 늘려주세요.
-    const CATE_MAIN_MODIFIERS = ['vacuum', 'haircare', 'airpurifier', 'headphone', 'lighting'];
+    // 메인 카드의 카테고리별 modifier 후보 — CATEGORY_DATA 의 key 에서 그대로 파생.
+    // (카테고리를 추가/삭제해도 별도 동기화가 필요 없다.)
+    const CATE_MAIN_MODIFIERS = Object.keys(categoryData);
 
 
     /* ---------- 인디케이터 ---------- */
@@ -83,9 +48,9 @@
 
 
     /* ---------- 제품 슬롯 정규화 ----------
-       catalogKey 방식이면 catalog.data.js에서 image·name·desc를 resolve하고,
-       리터럴 방식이면 그대로 반환한다. */
-    const CATALOG = (typeof CATALOG_PRODUCTS !== 'undefined') ? CATALOG_PRODUCTS : null;
+       catalogKey 가 있으면 catalog 데이터를 base 로 깔고, 슬롯에 적힌 필드가 그 위를 덮어쓴다.
+       → catalogKey 만 적은 슬롯, override 를 곁들인 슬롯, catalogKey 없는 순수 리터럴 슬롯이
+         전부 같은 경로로 처리된다. */
 
     // 카드 로고 자리에 넣을 짧은 표시명: "다이슨/NEW" 접두어와 끝의 색상 괄호 제거
     function shortName(name) {
@@ -97,20 +62,17 @@
 
     function resolveProduct(slot) {
         if (!slot) return null;
-        if (!slot.catalogKey) return slot;            // 리터럴 방식
-        const c = CATALOG && CATALOG[slot.catalogKey];
-        if (!c) return null;
-        const image = c.imageUrl
-            ? c.imageUrl.replace('wid=200', 'wid=400')
-            : null;
+        const c = slot.catalogKey ? Catalog.get(slot.catalogKey) : null;
+        if (slot.catalogKey && !c) return null;          // 잘못된 키 방어
+
         return {
-            image,
-            logo: c.motifUrl || null,                 // motif 로고가 있으면 사용, 없으면 제품명 텍스트
-            name: shortName(c.name),                  // 로고 없을 때 폴백 (1줄)
-            logoAlt: c.name,                          // 로고/이미지 alt는 전체 제품명
-            description: c.desc || '',
-            tag: slot.tag || '',
-            bluetooth: slot.bluetooth,
+            image:       slot.image       || (c ? Catalog.image(c, 400) : null),
+            logo:        slot.logo        || (c && c.motifUrl) || null, // 로고 없으면 name 텍스트로 폴백
+            name:        slot.name        || (c ? shortName(c.name) : ''),
+            logoAlt:     slot.logoAlt     || (c ? c.name : ''),
+            description: slot.description  || (c ? c.desc : '') || '',
+            tag:         slot.tag || '',
+            bluetooth:   slot.bluetooth,
         };
     }
 
@@ -147,7 +109,7 @@
             const btEl     = card.querySelector('[data-product-bluetooth]');
 
             if (imgEl)  { imgEl.src  = product.image; imgEl.alt  = product.logoAlt; }
-            // 로고 SVG가 있으면 로고를, 없으면(실제 catalog 제품) 제품명 텍스트를 노출
+            // 로고(SVG/motif)가 있으면 로고를, 없으면 제품명 텍스트를 노출
             if (product.logo) {
                 if (logoLink) logoLink.hidden = false;
                 if (logoEl)   { logoEl.src = product.logo; logoEl.alt = product.logoAlt; }
