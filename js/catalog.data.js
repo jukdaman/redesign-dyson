@@ -22,6 +22,7 @@
      accessories   : 구성품 수
      colors        : 색상 수
      dysonImageUrl : 다이슨 CDN 이미지 URL (wid=200 썸네일)
+     desc          : 제품 카드용 2줄 핵심 문구 (PDP 히어로 클레임에서 추출, 2026-06-18; <br>로 줄 구분)
      rating        : 별점 (BazaarVoice Statistics API 수집, 2026-06-17; 리뷰 없는 신제품은 null)
      reviewCount   : 리뷰 수 (동일 출처; 리뷰 없는 신제품은 null)
    ========================================================================== */
@@ -47,6 +48,7 @@ const CATALOG_PRODUCTS = {
         accessories:   4,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/vacuums/power-broom/n683/primary/N683-DM-Primary-Fluffycones-JP_lrg_1.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다이슨에서 가장 슬림한 무선 청소기<br>Fluffycones™ 헤드로 긴 머리카락 엉킴 없이",
         rating:        4.9,
         reviewCount:   1687
     },
@@ -67,6 +69,7 @@ const CATALOG_PRODUCTS = {
         accessories:   4,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/vacuums/sticks/optic-konical/Web_Dynamic_Media_Primary_285-O_East-Dock.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "강력한 청소. 보이지 않던 먼지를 보여주는 일루미네이션 기술까지",
         rating:        null,
         reviewCount:   null
     },
@@ -87,6 +90,7 @@ const CATALOG_PRODUCTS = {
         accessories:   3,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/floorcare/wet-cleaners/970a/primary/Web_Dynamic_Media_Primary_970A.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다이슨에서 가장 슬림하고 가벼운 물청소기 - 위생적인 청소, 얼룩 제거, 깔끔한 마무리까지<br>손에 잡았을때 느껴지는 380g의 무게. 먼지와 물청소를 하나의 청소기로. 가볍게",
         rating:        4.8,
         reviewCount:   36
     },
@@ -107,6 +111,7 @@ const CATALOG_PRODUCTS = {
         accessories:   2,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/vacuums/robots/primary/Web_804A_Dynamic_Media_Primary-Image-Main.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "실시간 세척하는 물청소 롤러로 강력하게 청소",
         rating:        4.8,
         reviewCount:   412
     },
@@ -127,6 +132,7 @@ const CATALOG_PRODUCTS = {
         accessories:   2,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/floorcare/wet-cleaners/911/primary/Web_911_Dynamic_Media_Primary-Image.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "먼지와 물청소를 한번에<br>필터 프리 시스템으로 위생적인 청소",
         rating:        4.8,
         reviewCount:   183
     },
@@ -147,6 +153,7 @@ const CATALOG_PRODUCTS = {
         accessories:   6,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/vacuums/sticks/692b/primary/Dyson-Piston-Animal_Primary-Image.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "새로운 다이슨 Hyperdymium™(하이퍼디미엄) 900w 모터<br>새로운 클리너 헤드",
         rating:        4.8,
         reviewCount:   188
     },
@@ -167,6 +174,7 @@ const CATALOG_PRODUCTS = {
         accessories:   9,
         colors:        3,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/vacuums/sticks/v12s-detect-slim/primary/620_Primary_ 800x1200_core_M2.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "강력한 청소 성능, 물청소 기능까지 하나의 청소기<br>150W(Air Watt) 흡입력",
         rating:        4.8,
         reviewCount:   7688
     },
@@ -187,6 +195,7 @@ const CATALOG_PRODUCTS = {
         accessories:   10,
         colors:        3,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/vacuums/sticks/v12s-detect-slim/primary/620_Machine_Primary_Gold_800x1200.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "강력한 청소 성능, 물청소 기능까지 하나의 청소기<br>140W(Air Watt) 흡입력",
         rating:        4.8,
         reviewCount:   7688
     },
@@ -207,6 +216,7 @@ const CATALOG_PRODUCTS = {
         accessories:   5,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/vacuums/sticks/285m/primary/Web-285M-PDP-Dynamic-Media-PRIMARY-IMAGE-FLUFFY.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다이슨의 강력한 V8<br>업그레이드 된 성능",
         rating:        4.8,
         reviewCount:   708
     },
@@ -227,6 +237,7 @@ const CATALOG_PRODUCTS = {
         accessories:   8,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/korea/nf42/NF42-PDP-Hero.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "부담없이 더 가볍게 진공청소에서 물청소까지<br>1.9kg 가벼운 무게로 편리한 진공청소",
         rating:        4.8,
         reviewCount:   13048
     },
@@ -247,6 +258,7 @@ const CATALOG_PRODUCTS = {
         accessories:   8,
         colors:        3,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/vacuums/sticks/248p-and-620d/primary/V12-HEPA-Gold-Primary-800x1200.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다이슨의 가장 강력한 경량 무선 청소기<br>다이슨 모터, 140W(Air Watt)의 높은 흡입력",
         rating:        4.8,
         reviewCount:   7688
     },
@@ -267,6 +279,7 @@ const CATALOG_PRODUCTS = {
         accessories:   6,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/markets/korea/products/floorcare/nf41-hepa/NF41-PDP-Hero-Image-HEPA.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "초록 불빛으로 미세한 크기를 보여주는 일루미네이션 기술<br>1.9kg 가벼운 무게",
         rating:        4.8,
         reviewCount:   13048
     },
@@ -308,6 +321,7 @@ const CATALOG_PRODUCTS = {
         accessories:   5,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/markets/korea/products/floorcare/v15-origin/KR-v15-hero.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다이슨의 강력한 무선 청소기<br>오랜 청소에도 변치 않는 흡입력",
         rating:        4.8,
         reviewCount:   1356
     },
@@ -328,6 +342,7 @@ const CATALOG_PRODUCTS = {
         accessories:   7,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/vacuums/sticks/692b/primary/Dyson-Piston-Animal-Submarine_Primary-Image.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "새로운 다이슨 Hyperdymium™(하이퍼디미엄) 900w 모터<br>새로운 클리너 헤드",
         rating:        4.8,
         reviewCount:   188
     },
@@ -352,6 +367,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/590/primary/Web_Dynamic_Media_primary_590H_Airwrap_Coanda2x_DPLSSVLBPI_T1T2.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "새로운 툴로 업그레이드된 올인원 에어랩 2x<br>2배 더 강한 바람으로 더 빠른 드라이 & 스타일링",
         rating:        5,
         reviewCount:   31
     },
@@ -372,6 +388,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/590/primary/Web_Dynamic_Media_primary_590H_Airwrap_Coanda2x_PPIDRODPL_T1T2.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "새로운 툴로 업그레이드된 올인원 에어랩 2x<br>2배 더 강한 바람으로 더 빠른 드라이 & 스타일링",
         rating:        5,
         reviewCount:   31
     },
@@ -392,6 +409,7 @@ const CATALOG_PRODUCTS = {
         accessories:   1,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/921/primary/Web_921_T1T2_primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "작아지고 가벼워져도 강력함은 그대로<br>콤팩트한 사이즈와 프리볼트 드라이어로 전세계 어디서나 간편하게 사용 가능",
         rating:        4.9,
         reviewCount:   748
     },
@@ -412,6 +430,7 @@ const CATALOG_PRODUCTS = {
         accessories:   6,
         colors:        3,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/505d/primary/Web-505D_T1T2_Dynamic_primary_machine.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "2026 리미티드 살구 에디션<br>다이슨의 가장 가볍고, 가장 강력한 헤어드라이어",
         rating:        4.9,
         reviewCount:   350
     },
@@ -432,6 +451,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/590/primary/Web_590_T1T2_Dynamic_primary_machine_Bundle.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "새로운 툴로 업그레이드된 올인원 에어랩 2x<br>2배 더 강한 바람으로 더 빠른 드라이 & 스타일링",
         rating:        4.9,
         reviewCount:   7180
     },
@@ -452,6 +472,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/amino/primary/Web_809c_Dynamic_Media_Primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "두피 수분 65% 즉시 증가<br>두피 유분 62% 즉시 감소",
         rating:        null,
         reviewCount:   null
     },
@@ -472,6 +493,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/amino/primary/Web_809c_Refill_Dynamic_Media_Primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "두피 수분 65% 즉시 증가<br>두피 유분 62% 즉시 감소",
         rating:        null,
         reviewCount:   null
     },
@@ -492,6 +514,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/chitosan/primary/Web_723_refill_Dynamic_primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "미세 안개분사<br>소프트 픽싱",
         rating:        5,
         reviewCount:   1
     },
@@ -512,6 +535,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/308f/primary/Web-308FH-PDP-Primary_T1-T2.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다양한 컬로 매일 다른 무드 표현<br>뿌리 끝까지 선명한 컬과 볼륨을 위한 새로운 콘 배럴",
         rating:        4.9,
         reviewCount:   16780
     },
@@ -532,6 +556,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        3,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/chitosan/primary/Web-709D-Primary_image-HF01.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "뭉침 없이 자연스러운 찰랑거림 선사<br>높은 습도에서도 스타일링을 더 오래 유지",
         rating:        4.9,
         reviewCount:   10
     },
@@ -552,6 +577,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/omega/primary/Web_805_165ml_Dynamic_Media_Primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "엉킴 방지 및 수분감 선사<br>최대 90% 부스스함 개선",
         rating:        5,
         reviewCount:   1
     },
@@ -572,6 +598,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/chitosan/primary/723-Primary-100ml-Serum-800X1200.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "부스스함 최대 50%감소<br>높은 스타일링 완성도와 탄력있고 부드러운 머릿결",
         rating:        5,
         reviewCount:   8
     },
@@ -592,6 +619,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/chitosan/primary/Web_723G_Dynamic_Media_Primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "부스스함 최대 50%감소<br>높은 스타일링 완성도와 탄력있고 부드러운 머릿결",
         rating:        5,
         reviewCount:   8
     },
@@ -612,6 +640,7 @@ const CATALOG_PRODUCTS = {
         accessories:   6,
         colors:        3,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/505d/primary/WEB_505_PDP_DYNAMIC_T1_T2_Jasper_Primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다이슨의 가장 가볍고, 강력한 헤어드라이어<br>과도한 열 손상 없이, 정교하고 빠르게",
         rating:        4.9,
         reviewCount:   350
     },
@@ -632,6 +661,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/chitosan/primary/723-Primary-Refill-Serum-800X1200.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "부스스함 최대 50%감소<br>높은 스타일링 완성도와 탄력있고 부드러운 머릿결",
         rating:        5,
         reviewCount:   8
     },
@@ -652,6 +682,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/omega/primary/Web_805E_165ml_Dynamic_Media_Primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "엉킴 방지 및 수분감 선사<br>최대 90% 부스스함 개선",
         rating:        5,
         reviewCount:   1
     },
@@ -693,6 +724,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        3,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/chitosan/primary/708-Primary-100ml-HF01-800X1200.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "뭉침 없이 자연스러운 찰랑거림 선사<br>높은 습도에서도 스타일링을 더 오래 유지",
         rating:        4.9,
         reviewCount:   10
     },
@@ -713,6 +745,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/omega/primary/Web_933_30ml_Dynamic_Media_Primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "끈적임 없이 산뜻한 헤어 오일<br>영양 & 손상 케어",
         rating:        null,
         reviewCount:   null
     },
@@ -733,6 +766,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/chitosan/primary/Web_723D_Dynamic_Media_Primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "미세 안개 분사<br>소프트 픽싱",
         rating:        5,
         reviewCount:   1
     },
@@ -753,6 +787,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        3,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/chitosan/primary/Web-709D-Primary_image-HF02.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "뭉침 없이 자연스러운 찰랑거림 선사<br>높은 습도에서도 스타일링을 더 오래 유지",
         rating:        4.9,
         reviewCount:   10
     },
@@ -773,6 +808,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/chitosan/primary/Web_723_165_Dynamic_primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "미세 안개분사<br>소프트 픽싱",
         rating:        5,
         reviewCount:   1
     },
@@ -793,6 +829,7 @@ const CATALOG_PRODUCTS = {
         accessories:   6,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/605m/primary/Web-605-Primary-EAST_TAMPO.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다이슨의 가장 스마트한 헤어드라이어<br>건강한 두피 유지를 돕는 자동 온도 조절 기술",
         rating:        4.9,
         reviewCount:   11013
     },
@@ -813,6 +850,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        3,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/chitosan/primary/708-Primary-100ml-HF02-800X1200.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "뭉침 없이 자연스러운 찰랑거림 선사<br>높은 습도에서도 스타일링을 더 오래 유지",
         rating:        4.9,
         reviewCount:   10
     },
@@ -833,6 +871,7 @@ const CATALOG_PRODUCTS = {
         accessories:   6,
         colors:        3,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/505d/primary/WEB_505_PDP_DYNAMIC_T1_T2_Primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다이슨의 가장 가볍고, 강력한 헤어드라이어<br>과도한 열 손상 없이, 정교하고 빠르게",
         rating:        4.9,
         reviewCount:   350
     },
@@ -874,6 +913,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/formulations/omega/primary/Web_805_Dynamic_Media_Primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "엉킴 방지 및 수분감 선사<br>최대 90% 부스스함 개선",
         rating:        5,
         reviewCount:   1
     },
@@ -894,6 +934,7 @@ const CATALOG_PRODUCTS = {
         accessories:   1,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/q1-gifting/2024/as/primary/H1_Mothers_Day_AS_Primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "젖은 모발에 바람으로 드라이와 스트레이트를 동시에<br>열 손상 없이 2배 더 윤기나는 스트레이트",
         rating:        4.9,
         reviewCount:   9678
     },
@@ -914,6 +955,7 @@ const CATALOG_PRODUCTS = {
         accessories:   1,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/553/primary/553-Primary-DKBLBCO_800x1200.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "뜨거운 열판 없이, 젖은 모발에 드라이와 스트레이트를 동시에",
         rating:        4.9,
         reviewCount:   9678
     },
@@ -938,6 +980,7 @@ const CATALOG_PRODUCTS = {
         accessories:   4,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/ec/940/primary/Web_Dynamic_Media_Primary_940_PF01_INKMUBLTR.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "212g 초경량, 38mm 슬림 디자인<br>손 안의 강력한 허쉬젯",
         rating:        4.7,
         reviewCount:   95
     },
@@ -958,6 +1001,7 @@ const CATALOG_PRODUCTS = {
         accessories:   2,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/ec/438ns/primary/Web_N438_Dynamic-Media_Primary-Image_ICONS.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "강력한 공기 정화, 시원한 바람<br>새로운 Find+Follow™ 기술로 나를 찾아오는 청정 공기",
         rating:        5,
         reviewCount:   10
     },
@@ -978,6 +1022,7 @@ const CATALOG_PRODUCTS = {
         accessories:   4,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/ec/940/primary/Web_Dynamic_Media_Primary_940_PF01_PPIBPITRCOR.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "212g 초경량, 38mm 슬림 디자인<br>손 안의 강력한 허쉬젯",
         rating:        4.7,
         reviewCount:   95
     },
@@ -998,6 +1043,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/ec/cf1/primary/Web_739_Dynamic_Primary_Machine.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "특허 받은 에어 멀티플라이어 기술로 조용하면서도 시원한 바람<br>더 조용한 수면 모드와 MyDyson™ 앱 연동으로 간편한 컨트롤까지",
         rating:        4.8,
         reviewCount:   136
     },
@@ -1018,6 +1064,7 @@ const CATALOG_PRODUCTS = {
         accessories:   2,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/ec/897/Web_897_Dynamic-Media_Primary-Image.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다이슨의 강력하고 조용한 컴팩트 공기청정기",
         rating:        5.0,
         reviewCount:   408
     },
@@ -1038,6 +1085,7 @@ const CATALOG_PRODUCTS = {
         accessories:   2,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/ec/897/Web_897_Dynamic-Media_Primary-Image_White.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "다이슨의 강력하고 조용한 컴팩트 공기청정기",
         rating:        5.0,
         reviewCount:   408
     },
@@ -1058,6 +1106,7 @@ const CATALOG_PRODUCTS = {
         accessories:   3,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/hero/ec/KR-HP09_WHSGLD_Primary_withIcon.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "정화된 바람을 계절에 따라 온풍, 선풍 기능으로 쾌적하게<br>알레르기 유발 물질과 같이 작은 0.1마이크론 크기의 오염 물질을 99.95% 제거",
         rating:        4.8,
         reviewCount:   150
     },
@@ -1078,6 +1127,7 @@ const CATALOG_PRODUCTS = {
         accessories:   3,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/hero/ec/KR-HP09_NKSGLD_Primary_withIcon.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "정화된 바람을 계절에 따라 온풍, 선풍 기능으로 쾌적하게<br>알레르기 유발 물질과 같이 작은 0.1마이크론 크기의 오염 물질을 99.95% 제거",
         rating:        4.8,
         reviewCount:   150
     },
@@ -1098,6 +1148,7 @@ const CATALOG_PRODUCTS = {
         accessories:   3,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/hero/ec/KR-PH04-WHSGLD_Primary_2_withIcon.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "물 속 박테리아, 공기 중 바이러스와 초미세 오염물질까지 강력 정화+위생 가습<br>물 속 박테리아 99.9% 제거",
         rating:        4.8,
         reviewCount:   1063
     },
@@ -1118,6 +1169,7 @@ const CATALOG_PRODUCTS = {
         accessories:   3,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/hero/ec/KR-PH04-WHSGLD_Primary_1_withIcon.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "물 속 박테리아, 공기 중 바이러스와 초미세 오염물질까지 강력 정화+위생 가습<br>물 속 박테리아 99.9% 제거",
         rating:        4.8,
         reviewCount:   1063
     },
@@ -1159,6 +1211,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/hero/ec/KR-BP04_DKBLGLD_primary_withIcons.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "인플루엔자 A 바이러스 99.9% 제거, 쌀쌀한 환절기 실내 공기 케어 솔루션<br>넓은 공간을 정화합니다. 조용하게",
         rating:        4.8,
         reviewCount:   1630
     },
@@ -1179,6 +1232,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/hero/ec/KR-BP03_BNKGLDDKBL_primary_withIcon.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "인플루엔자 A 바이러스 99.9% 제거, 쌀쌀한 환절기 실내 공기 케어 솔루션<br>넓은 공간을 정화합니다. 조용하게",
         rating:        4.8,
         reviewCount:   1630
     },
@@ -1199,6 +1253,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/hero/ec/KR-BP02_WHISIL_primary_withIcon.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "인플루엔자 A 바이러스 99.9% 제거, 쌀쌀한 환절기 실내 공기 케어 솔루션<br>넓은 공간을 정화합니다. 조용하게",
         rating:        4.9,
         reviewCount:   81
     },
@@ -1223,6 +1278,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        4,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/headphones/571h/primary/571H-Primary-Ceramic-Cinnabar.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "확장된 오디오 스펙트럼<br>최대 55시간¹ 지속되는 배터리",
         rating:        4.9,
         reviewCount:   282
     },
@@ -1243,6 +1299,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        4,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/headphones/571h/primary/571H-Primary-CNC-Copper.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "확장된 오디오 스펙트럼<br>최대 55시간¹ 지속되는 배터리",
         rating:        4.9,
         reviewCount:   282
     },
@@ -1263,6 +1320,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        4,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/headphones/571h/primary/571H-Primary-CNC-Aluminium.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "확장된 오디오 스펙트럼<br>최대 55시간¹ 지속되는 배터리",
         rating:        4.9,
         reviewCount:   282
     },
@@ -1283,6 +1341,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        4,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/headphones/571h/primary/571H-Primary-Black-Nickel.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "확장된 오디오 스펙트럼<br>최대 55시간¹ 지속되는 배터리",
         rating:        4.9,
         reviewCount:   282
     },
@@ -1307,6 +1366,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/lighting/lightcycle-morph/primary/black-black-floor-primary.jpg?$responsive$&fit=stretch,1&wid=200",
+        desc:          "지능적으로 사용자 위치의 자연광 추적<br>사용자와 주변 환경에 따라 맞춤 변환, 조절",
         rating:        4.7,
         reviewCount:   272
     },
@@ -1327,6 +1387,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/lighting/lightcycle-morph/primary/white-silver-floor-primary.jpg?$responsive$&fit=stretch,1&wid=200",
+        desc:          "지능적으로 사용자 위치의 자연광 추적<br>사용자와 주변 환경에 따라 맞춤 변환, 조절",
         rating:        4.7,
         reviewCount:   272
     },
@@ -1347,6 +1408,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/lighting/lightcycle-morph/primary/black-black-primary.png?$responsive$&fit=stretch,1&wid=200",
+        desc:          "지능적으로 사용자 위치의 자연광 추적<br>사용자의 나이, 업무, 원하는 무드에 맞춘 빛",
         rating:        4.7,
         reviewCount:   335
     },
@@ -1367,6 +1429,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/lighting/lightcycle-morph/primary/white-silver-desk-primary.jpg?$responsive$&fit=stretch,1&wid=200",
+        desc:          "지능적으로 사용자 위치의 자연광 추적<br>사용자와 주변 환경에 따라 맞춤 변환, 조절",
         rating:        4.7,
         reviewCount:   335
     },
