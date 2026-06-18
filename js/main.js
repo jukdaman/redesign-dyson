@@ -105,9 +105,9 @@
             : null;
         return {
             image,
-            logo: null,                               // 실제 제품은 로고 SVG 없음 → 제품명 텍스트
-            name: shortName(c.name),                  // 카드 표시용 (1줄)
-            logoAlt: c.name,                          // 이미지 alt는 전체 제품명
+            logo: c.motifUrl || null,                 // motif 로고가 있으면 사용, 없으면 제품명 텍스트
+            name: shortName(c.name),                  // 로고 없을 때 폴백 (1줄)
+            logoAlt: c.name,                          // 로고/이미지 alt는 전체 제품명
             description: c.desc || '',
             tag: slot.tag || '',
             bluetooth: slot.bluetooth,
