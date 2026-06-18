@@ -29,16 +29,19 @@ redesign-dyson/
 │   └── swiper-bundle.min.css
 ├── js/
 │   ├── swiper-bundle.min.js
-│   ├── data.js                  # 카테고리 콘텐츠 데이터
+│   ├── category.data.js         # 카테고리 세그먼트 콘텐츠 데이터
+│   ├── category.js              # 카테고리 세그먼트 렌더 (탭 전환 + 제품/서브 슬롯)
 │   ├── carousel.data.js         # carousel 컴포넌트 슬라이드 정의
 │   ├── carousel.js              # carousel 컴포넌트 렌더 (data-slides → Swiper)
 │   ├── showcase.data.js         # showcase 이벤트 정의 (영상·썸네일·텍스트)
 │   ├── showcase.js              # showcase 컴포넌트 렌더 + 5슬롯 무한 슬라이드
-│   ├── bestseller.data.js       # bestseller 제품 카드 정의 (번호 key)
+│   ├── catalog.data.js          # 전체 제품 카탈로그 (단일 출처, 66개)
+│   ├── catalog.js               # 카탈로그 접근 레이어 (Catalog.get / image)
+│   ├── bestseller.data.js       # bestseller 제품 슬롯 정의 (번호 key)
 │   ├── bestseller.js            # bestseller 컴포넌트 렌더 (data-slides → 4열 그리드)
 │   ├── support.data.js          # support 바로가기 항목 정의 (고정 7개 배열)
 │   ├── support.js               # support 컴포넌트 렌더 (배열 전체 렌더)
-│   ├── main.js                  # 페이지 로직 (GNB·카테고리, IIFE)
+│   ├── index.js                 # 인덱스 페이지 자체 동작 (GNB, IIFE)
 │   └── responsive.js            # 반응형 동작 (미구현)
 ├── fonts/
 │   └── SUIT-Variable.woff2

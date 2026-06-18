@@ -2,7 +2,7 @@
 
 
 /* ========== MAIN_IMG : 짧은 뷰포트 보정 ==========
-   뷰포트 높이 768px 미만이면 js/main.js 가 .gnb 를 compact(약 108px)로 고정한다.
+   뷰포트 높이 768px 미만이면 js/index.js 가 .gnb 를 compact(약 108px)로 고정한다.
    이때 .main_img 의 기본 padding-top(140px, 일반 GNB 높이)이 그대로 남아
    영상 위로 빈 공간이 보이므로 compact 높이에 맞춰 보정한다.
    (108 = logo 38 + padding 20 + nav 48 + hr 2) */

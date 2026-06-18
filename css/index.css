@@ -315,7 +315,7 @@
 
 /*
     reset 단계에서 아이콘/썸네일 깜빡임 방지.
-    main.js slide()의 setTimeout 안에서 transition을 끊고 상태를 순간 리셋한 뒤
+    showcase.js slide()의 setTimeout 안에서 transition을 끊고 상태를 순간 리셋한 뒤
     double rAF(requestAnimationFrame 2중 중첩)로 복구한다.
     no-icon-trans / is-animating 클래스는 그 사이를 잇는 연결고리이므로 건드리지 말 것.
     is-animating hover 차단의 opacity는 기본 thumb opacity(현재 0.3)와 반드시 같아야 한다 —

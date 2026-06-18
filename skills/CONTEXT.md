@@ -99,4 +99,4 @@ Swiper 등 플러그인이 인라인 `transform`을 제어하는 노드(`swiper-
 - 추가 페이지 없음 (index만)
 - 링크 destination: 위 로고/제품 링크들은 모두 `href="#"` placeholder. img alt 는 data 레이어(`CATEGORY_DATA.products[].logoAlt`, `SHOWCASE_EVENTS[].logoAlt`)에서 공급돼 접근명은 있으나, 실제 제품 상세 URL 연결은 미착수.
 - favicon 미추가 (R5 콘솔의 favicon 404 무해, [위] 비문제 참고)
-- `cate_sub` 서브카테고리 카드(`createSubCategoryBox`, main.js)는 아직 인라인 `style="background-image:url(...)"` 사용. R6 에서 carousel 인라인 배경은 제거했으나 여기는 남음 — 커스텀 프로퍼티(`--sub-bg`) 주입 방식으로 통일 가능(미적용).
+- `cate_sub` 서브카테고리 카드(`createSubCategoryBox`, category.js)는 아직 인라인 `style="background-image:url(...)"` 사용. R6 에서 carousel 인라인 배경은 제거했으나 여기는 남음 — 커스텀 프로퍼티(`--sub-bg`) 주입 방식으로 통일 가능(미적용).
