@@ -100,8 +100,8 @@
         if (!slot.catalogKey) return slot;            // 리터럴 방식
         const c = CATALOG && CATALOG[slot.catalogKey];
         if (!c) return null;
-        const image = c.dysonImageUrl
-            ? c.dysonImageUrl.replace('wid=200', 'wid=400')
+        const image = c.imageUrl
+            ? c.imageUrl.replace('wid=200', 'wid=400')
             : null;
         return {
             image,
