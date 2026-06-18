@@ -367,7 +367,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/590/primary/Web_Dynamic_Media_primary_590H_Airwrap_Coanda2x_DPLSSVLBPI_T1T2.png?$responsive$&fit=stretch,1&wid=200",
-        desc:          "업그레이드된 올인원 에어랩 2x<br>2배 강한 바람으로 빠른 스타일링",
+        desc:          "완벽한 컬, 더 빠른 드라이, 이제는 스트레이트까지.<br>과도한 열 손상 없이.",
         rating:        5,
         reviewCount:   31
     },
@@ -388,7 +388,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        2,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/590/primary/Web_Dynamic_Media_primary_590H_Airwrap_Coanda2x_PPIDRODPL_T1T2.png?$responsive$&fit=stretch,1&wid=200",
-        desc:          "업그레이드된 올인원 에어랩 2x<br>2배 강한 바람으로 빠른 스타일링",
+        desc:          "완벽한 컬, 더 빠른 드라이, 이제는 스트레이트까지.<br>과도한 열 손상 없이.",
         rating:        5,
         reviewCount:   31
     },
@@ -451,7 +451,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/590/primary/Web_590_T1T2_Dynamic_primary_machine_Bundle.png?$responsive$&fit=stretch,1&wid=200",
-        desc:          "업그레이드된 올인원 에어랩 2x<br>2배 강한 바람으로 빠른 스타일링",
+        desc:          "완벽한 컬, 더 빠른 드라이, 이제는 스트레이트까지.<br>과도한 열 손상 없이.",
         rating:        4.9,
         reviewCount:   7180
     },
@@ -535,7 +535,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/308f/primary/Web-308FH-PDP-Primary_T1-T2.png?$responsive$&fit=stretch,1&wid=200",
-        desc:          "다양한 컬로 매일 다른 무드 표현<br>선명한 컬과 볼륨의 콘 배럴",
+        desc:          "나만의 모발 프로필에 맞춰 자동으로 완성하는 맞춤 스타일링.",
         rating:        4.9,
         reviewCount:   16780
     },
@@ -703,7 +703,7 @@ const CATALOG_PRODUCTS = {
         accessories:   null,
         colors:        1,
         dysonImageUrl: "https://dyson-h.assetsadobe2.com/is/image/content/dam/dyson/leap-petite-global/dynamic-media/personal-care/308f/primary/WEB-308F_H-AW-PDP-Primary-SW.png?$responsive$&fit=stretch,1&wid=200",
-        desc:          "다양한 컬로 매일 다른 무드 표현<br>퍼스널 i.d. curl™ 모드",
+        desc:          "나만의 모발 프로필에 맞춰 자동으로 완성하는 맞춤 스타일링.",
         rating:        4.9,
         reviewCount:   16780
     },

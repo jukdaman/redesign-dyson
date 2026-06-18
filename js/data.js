@@ -25,13 +25,19 @@
      - products      : 우측 3개 제품 카드 (배열 길이는 반드시 3 — 레이아웃 고정)
      - subCategories : 하단 서브 카테고리 리스트 (길이 가변)
 
-   products[] 항목 필드:
-     - image       : 제품 이미지 경로 (PNG 권장, 누끼컷)
-     - logo        : 제품 로고 SVG 경로
-     - logoAlt     : 이미지/로고 alt 텍스트 (스크린리더용)
-     - description : 카드 설명 — 줄바꿈은 <br> 사용 가능 (innerHTML 로 주입됨)
-     - tag         : 혜택 태그 — 줄바꿈 <br> 사용 가능
-     - bluetooth   : true 면 카드 우상단에 블루투스 아이콘 노출, false 면 숨김
+   products[] 항목 필드 — 두 가지 방식 중 택1:
+     (A) catalogKey 방식 (실제 제품, 단일 출처): catalog.data.js의 제품을 참조.
+         main.js가 image·name·desc를 catalog에서 resolve하고, 로고 SVG 대신 제품명을 노출.
+       - catalogKey : CATALOG_PRODUCTS 키 (필수)
+       - tag        : 카드 혜택 태그 (slot에서 직접 작성, <br> 가능)
+       - bluetooth  : 블루투스 아이콘 노출 여부
+     (B) 리터럴 방식 (로고 SVG가 있는 제품, 예: 헤어케어): 아래 필드를 직접 작성.
+       - image       : 제품 이미지 경로 (PNG 권장, 누끼컷)
+       - logo        : 제품 로고 SVG 경로 (없으면 name 텍스트로 대체)
+       - logoAlt     : 이미지/로고 alt 텍스트 (스크린리더용)
+       - description : 카드 설명 — 줄바꿈은 <br> 사용 가능 (innerHTML 로 주입됨)
+       - tag         : 혜택 태그 — 줄바꿈 <br> 사용 가능
+       - bluetooth   : true 면 카드 우상단에 블루투스 아이콘 노출, false 면 숨김
 
    subCategories[] 항목 필드:
      - title : 텍스트 라벨
@@ -44,30 +50,12 @@ const CATEGORY_DATA = {
         title: '청소기',
         description: '강력한 흡입력과 지능형 먼지 감지 기술로 집 안 곳곳을 더 위생적으로 청소하세요.',
         products: [
-            {
-                image: 'images/product_vacuum_gen5detect_01.png',
-                logo: 'images/logo_gen5detect.svg',
-                logoAlt: 'Gen5detect',
-                description: '다이슨의 가장 강력한 무선 청소기. 보이지 않는 먼지까지 감지합니다.',
-                tag: '*레이저 먼지 감지 기술<br>*카드사 최대 12개월 무이자 할부 혜택',
-                bluetooth: false
-            },
-            {
-                image: 'images/product_vacuum_v15_detect_01.png',
-                logo: 'images/logo_v15_detect.svg',
-                logoAlt: 'V15 Detect',
-                description: '먼지의 양과 크기를 실시간으로 측정해 청소 결과를 보여줍니다.',
-                tag: '*헤파 필터레이션<br>*무료 배송 및 반품 혜택',
-                bluetooth: false
-            },
-            {
-                image: 'images/product_vacuum_v12_detect_slim_01.png',
-                logo: 'images/logo_v12_detect_slim.svg',
-                logoAlt: 'V12 Detect Slim',
-                description: '가벼운 무게와 강력한 성능으로 매일의 청소를 더 편하게.',
-                tag: '*간편한 버튼식 작동<br>*카드사 최대 12개월 무이자 할부 혜택',
-                bluetooth: false
-            }
+            { catalogKey: 'vacuum-piston-animal-ds60-cordless-vacuum-matte-black-copper',
+              tag: '*315W 흡입력, 최대 70분 사용<br>*카드사 최대 12개월 무이자 할부 혜택', bluetooth: false },
+            { catalogKey: 'vacuum-dyson-v12s-detect-slim-submarine-yellow-nickel',
+              tag: '*진공+물청소 올인원<br>*공식몰 단독 구성', bluetooth: false },
+            { catalogKey: 'vacuum-fluffycones-black',
+              tag: '*가장 슬림한 무선 청소기<br>*카드사 최대 12개월 무이자 할부 혜택', bluetooth: false }
         ],
         subCategories: [
             { title: '모든 제품 보기', image: 'images/cate_sub_vacuum_all.jpg' },
@@ -125,30 +113,12 @@ const CATEGORY_DATA = {
         title: '공기청정기',
         description: '실내 공기질을 자동으로 감지하고 정화해 사계절 내내 쾌적한 환경을 유지하세요.',
         products: [
-            {
-                image: 'images/product_airpurifier_big_quiet_01.png',
-                logo: 'images/logo_big_quiet.svg',
-                logoAlt: 'Big+Quiet',
-                description: '넓은 공간을 조용하고 강력하게 정화하는 대형 공기청정기.',
-                tag: '*포름알데히드 감지 및 분해<br>*카드사 최대 12개월 무이자 할부 혜택',
-                bluetooth: true
-            },
-            {
-                image: 'images/product_airpurifier_hot_cool_01.png',
-                logo: 'images/logo_purifier_hot_cool.svg',
-                logoAlt: 'Purifier Hot+Cool',
-                description: '공기청정, 온풍, 선풍 기능을 하나로 갖춘 사계절 솔루션.',
-                tag: '*헤파 H13 등급 필터<br>*무료 배송 및 반품 혜택',
-                bluetooth: true
-            },
-            {
-                image: 'images/product_airpurifier_cool_01.png',
-                logo: 'images/logo_purifier_cool.svg',
-                logoAlt: 'Purifier Cool',
-                description: '깨끗하게 정화된 공기를 방 안 전체로 순환시킵니다.',
-                tag: '*실시간 공기질 LCD 표시<br>*카드사 최대 12개월 무이자 할부 혜택',
-                bluetooth: true
-            }
+            { catalogKey: 'airpurifier-purifier-big-quiet-formaldehyde-blue-gold',
+              tag: '*포름알데히드 감지 및 분해<br>*카드사 최대 12개월 무이자 할부 혜택', bluetooth: true },
+            { catalogKey: 'airpurifier-purifier-hot-cool-hp2-de-nox-white-gold',
+              tag: '*공기청정·온풍·선풍 올인원<br>*카드사 최대 12개월 무이자 할부 혜택', bluetooth: true },
+            { catalogKey: 'airpurifier-find-follow-purifier-cool-white-gold',
+              tag: '*Find+Follow™ 추적 기술<br>*카드사 최대 12개월 무이자 할부 혜택', bluetooth: true }
         ],
         subCategories: [
             { title: '모든 제품 보기',   image: 'images/cate_sub_airpurifier_all.jpg' },
@@ -164,30 +134,12 @@ const CATEGORY_DATA = {
         title: '헤드폰',
         description: '몰입감 있는 사운드와 액티브 노이즈 캔슬링으로 음악을 더 깊게 경험하세요.',
         products: [
-            {
-                image: 'images/product_headphone_ontrac_01.png',
-                logo: 'images/logo_ontrac.svg',
-                logoAlt: 'OnTrac',
-                description: '고음질 오디오와 강력한 노이즈 캔슬링을 갖춘 무선 헤드폰.',
-                tag: '*최대 55시간 재생<br>*카드사 최대 12개월 무이자 할부 혜택',
-                bluetooth: true
-            },
-            {
-                image: 'images/product_headphone_zone_01.png',
-                logo: 'images/logo_zone.svg',
-                logoAlt: 'Zone',
-                description: '다이슨 오디오 기술로 선명하고 균형 잡힌 사운드를 제공합니다.',
-                tag: '*액티브 노이즈 캔슬링<br>*무료 배송 및 반품 혜택',
-                bluetooth: true
-            },
-            {
-                image: 'images/product_headphone_accessory_01.png',
-                logo: 'images/logo_headphone_accessory.svg',
-                logoAlt: 'Headphone Accessories',
-                description: '이어 쿠션과 캡으로 나만의 헤드폰 스타일을 완성하세요.',
-                tag: '*커스터마이징 액세서리<br>*공식몰 단독 구성',
-                bluetooth: false
-            }
+            { catalogKey: 'headphone-ontrac-headphones-ceramic-cinnabar',
+              tag: '*최대 55시간 재생<br>*카드사 최대 12개월 무이자 할부 혜택', bluetooth: true },
+            { catalogKey: 'headphone-ontrac-headphones-cnc-copper',
+              tag: '*업계 최고 수준 노이즈 캔슬링<br>*CNC 가공 알루미늄 이어컵', bluetooth: true },
+            { catalogKey: 'headphone-ontrac-headphones-cnc-aluminium',
+              tag: '*맞춤형 컬러 조합<br>*공식몰 단독 구성', bluetooth: true }
         ],
         subCategories: [
             { title: '모든 제품 보기', image: 'images/cate_sub_headphone_all.jpg' },
@@ -203,30 +155,12 @@ const CATEGORY_DATA = {
         title: '조명',
         description: '작업, 휴식, 집중에 맞춰 자연광에 가까운 빛을 제공하는 다이슨 조명을 만나보세요.',
         products: [
-            {
-                image: 'images/product_lighting_solarcycle_morph_01.png',
-                logo: 'images/logo_solarcycle_morph.svg',
-                logoAlt: 'Solarcycle Morph',
-                description: '시간대에 따라 색온도와 밝기를 지능적으로 조절하는 조명.',
-                tag: '*자연광 추적 알고리즘<br>*카드사 최대 12개월 무이자 할부 혜택',
-                bluetooth: true
-            },
-            {
-                image: 'images/product_lighting_lightcycle_desk_01.png',
-                logo: 'images/logo_lightcycle_desk.svg',
-                logoAlt: 'Lightcycle Desk',
-                description: '눈의 피로를 줄이고 집중을 돕는 데스크 조명.',
-                tag: '*정밀한 밝기 조절<br>*무료 배송 및 반품 혜택',
-                bluetooth: true
-            },
-            {
-                image: 'images/product_lighting_lightcycle_floor_01.png',
-                logo: 'images/logo_lightcycle_floor.svg',
-                logoAlt: 'Lightcycle Floor',
-                description: '공간 전체에 맞춘 편안한 빛으로 생활 패턴을 지원합니다.',
-                tag: '*간접 조명 모드<br>*카드사 최대 12개월 무이자 할부 혜택',
-                bluetooth: true
-            }
+            { catalogKey: 'lighting-dyson-solarcycle-morph-floor-light-black-black',
+              tag: '*자연광 추적 알고리즘<br>*카드사 최대 12개월 무이자 할부 혜택', bluetooth: true },
+            { catalogKey: 'lighting-dyson-solarcycle-morph-desk-light-black-black',
+              tag: '*눈부심 없는 정밀 조명<br>*카드사 최대 12개월 무이자 할부 혜택', bluetooth: true },
+            { catalogKey: 'lighting-dyson-solarcycle-morph-floor-light-white-silver',
+              tag: '*4가지 조명을 하나로<br>*무료 배송 및 반품 혜택', bluetooth: true }
         ],
         subCategories: [
             { title: '모든 제품 보기', image: 'images/cate_sub_lighting_all.jpg' },

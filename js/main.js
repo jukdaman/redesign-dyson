@@ -82,6 +82,39 @@
     }
 
 
+    /* ---------- 제품 슬롯 정규화 ----------
+       catalogKey 방식이면 catalog.data.js에서 image·name·desc를 resolve하고,
+       리터럴 방식이면 그대로 반환한다. */
+    const CATALOG = (typeof CATALOG_PRODUCTS !== 'undefined') ? CATALOG_PRODUCTS : null;
+
+    // 카드 로고 자리에 넣을 짧은 표시명: "다이슨/NEW" 접두어와 끝의 색상 괄호 제거
+    function shortName(name) {
+        return name
+            .replace(/^(NEW\s+)?다이슨\s*/, '')
+            .replace(/\s*\([^)]*\)\s*$/, '')
+            .trim();
+    }
+
+    function resolveProduct(slot) {
+        if (!slot) return null;
+        if (!slot.catalogKey) return slot;            // 리터럴 방식
+        const c = CATALOG && CATALOG[slot.catalogKey];
+        if (!c) return null;
+        const image = c.dysonImageUrl
+            ? c.dysonImageUrl.replace('wid=200', 'wid=400')
+            : null;
+        return {
+            image,
+            logo: null,                               // 실제 제품은 로고 SVG 없음 → 제품명 텍스트
+            name: shortName(c.name),                  // 카드 표시용 (1줄)
+            logoAlt: c.name,                          // 이미지 alt는 전체 제품명
+            description: c.desc || '',
+            tag: slot.tag || '',
+            bluetooth: slot.bluetooth,
+        };
+    }
+
+
     /* ---------- 렌더링 ---------- */
     // 메인 카드 + 제품 카드 3개 + 서브 카테고리 리스트를 한 번에 갱신
     function renderCategory(categoryKey) {
@@ -102,17 +135,27 @@
         //    카드 개수와 products 배열 길이는 3개 고정으로 가정합니다.
         const cards = cateBoxWrap.querySelectorAll('.cate_box');
         cards.forEach((card, idx) => {
-            const product = category.products[idx];
+            const product = resolveProduct(category.products[idx]);
             if (!product) return;
 
-            const imgEl  = card.querySelector('[data-product-img]');
-            const logoEl = card.querySelector('[data-product-logo]');
-            const descEl = card.querySelector('[data-product-desc]');
-            const tagEl  = card.querySelector('[data-product-tag]');
-            const btEl   = card.querySelector('[data-product-bluetooth]');
+            const imgEl    = card.querySelector('[data-product-img]');
+            const logoEl   = card.querySelector('[data-product-logo]');
+            const logoLink = logoEl ? logoEl.closest('a') : null;
+            const nameEl   = card.querySelector('[data-product-name]');
+            const descEl   = card.querySelector('[data-product-desc]');
+            const tagEl    = card.querySelector('[data-product-tag]');
+            const btEl     = card.querySelector('[data-product-bluetooth]');
 
             if (imgEl)  { imgEl.src  = product.image; imgEl.alt  = product.logoAlt; }
-            if (logoEl) { logoEl.src = product.logo;  logoEl.alt = product.logoAlt; }
+            // 로고 SVG가 있으면 로고를, 없으면(실제 catalog 제품) 제품명 텍스트를 노출
+            if (product.logo) {
+                if (logoLink) logoLink.hidden = false;
+                if (logoEl)   { logoEl.src = product.logo; logoEl.alt = product.logoAlt; }
+                if (nameEl)   nameEl.hidden = true;
+            } else {
+                if (logoLink) logoLink.hidden = true;
+                if (nameEl)   { nameEl.hidden = false; nameEl.textContent = product.name || ''; }
+            }
             if (descEl) descEl.innerHTML = product.description; // <br> 포함 가능
             if (tagEl)  tagEl.innerHTML  = product.tag;         // <br> 포함 가능
             if (btEl)   btEl.style.display = product.bluetooth ? '' : 'none';

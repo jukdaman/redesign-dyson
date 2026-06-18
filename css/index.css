@@ -164,7 +164,7 @@
     border-radius: 8px;
     background: #F5F4F7;
 }
-.cate_box_img { transition: .3s; }
+.cate_box_img { max-width: 100%; max-height: 100%; object-fit: contain; transition: .3s; }
 .cate_box:hover .cate_box_img { transform: translateY(-3px); }
 
 
@@ -178,6 +178,10 @@
 
 .cate_box_contents { display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
 .cate_box_contents .cate_box_logo{ height: 25px; }
+/* 로고 SVG가 없는 실제 catalog 제품: 제품명을 로고 자리에 노출 */
+.cate_box_name { height: 25px; font-size: 1.0625rem; font-weight: 600; line-height: 25px; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cate_box [hidden] { display: none; }
 .cate_box .contents_article_small { color: #aaa; }
 
 
