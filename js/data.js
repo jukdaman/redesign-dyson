@@ -40,8 +40,9 @@
        - bluetooth   : true 면 카드 우상단에 블루투스 아이콘 노출, false 면 숨김
 
    subCategories[] 항목 필드:
-     - title : 텍스트 라벨
-     - image : 썸네일 배경 이미지 경로 (JPG)
+     - title : 텍스트 라벨 — catalog.data.js의 cateSub(공식 productType 13종) 중
+               해당 카테고리에 속한 분류와 일치해야 함 (그 외 라벨 금지)
+     - image : 썸네일 배경 이미지 경로 (JPG; 없는 에셋은 추후 채움)
    ========================================================================== */
 const CATEGORY_DATA = {
 
@@ -58,12 +59,10 @@ const CATEGORY_DATA = {
               tag: '*가장 슬림한 무선 청소기<br>*카드사 최대 12개월 무이자 할부 혜택', bluetooth: false }
         ],
         subCategories: [
-            { title: '모든 제품 보기', image: 'images/cate_sub_vacuum_all.jpg' },
-            { title: '무선 청소기',     image: 'images/cate_sub_vacuum_cordless.jpg' },
-            { title: '물 청소기',       image: 'images/cate_sub_vacuum_wet.jpg' },
-            { title: '로봇 청소기',     image: 'images/cate_sub_vacuum_robot.jpg' },
-            { title: '펫 케어',         image: 'images/cate_sub_vacuum_pet.jpg' },
-            { title: '액세서리',        image: 'images/cate_sub_vacuum_accessories.jpg' }
+            { title: '진공청소기',      image: 'images/cate_sub_vacuum_vacuum.jpg' },
+            { title: '물청소기',        image: 'images/cate_sub_vacuum_wet.jpg' },
+            { title: '진공 + 물청소기', image: 'images/cate_sub_vacuum_wetvacuum.jpg' },
+            { title: '로봇 청소기',     image: 'images/cate_sub_vacuum_robot.jpg' }
         ]
     },
 
@@ -98,13 +97,10 @@ const CATEGORY_DATA = {
             }
         ],
         subCategories: [
-            { title: '모든 제품 보기', image: 'images/cate_sub_haircare_all.jpg' },
-            { title: '드라이어',       image: 'images/cate_sub_haircare_dryer.jpg' },
-            { title: '스트레이트너',   image: 'images/cate_sub_haircare_straightener.jpg' },
-            { title: '스타일러',       image: 'images/cate_sub_haircare_styler.jpg' },
-            { title: '에센셜 케어',    image: 'images/cate_sub_haircare_essential.jpg' },
-            { title: '액세서리',       image: 'images/cate_sub_haircare_accesories.jpg' },
-            { title: '프로페셔널',     image: 'images/cate_sub_haircare_pro.jpg' }
+            { title: '드라이어',         image: 'images/cate_sub_haircare_dryer.jpg' },
+            { title: '스타일러',         image: 'images/cate_sub_haircare_styler.jpg' },
+            { title: '스트레이트너',     image: 'images/cate_sub_haircare_straightener.jpg' },
+            { title: '헤어 에센셜 케어', image: 'images/cate_sub_haircare_essential.jpg' }
         ]
     },
 
@@ -121,11 +117,9 @@ const CATEGORY_DATA = {
               tag: '*Find+Follow™ 추적 기술<br>*카드사 최대 12개월 무이자 할부 혜택', bluetooth: true }
         ],
         subCategories: [
-            { title: '모든 제품 보기',   image: 'images/cate_sub_airpurifier_all.jpg' },
             { title: '공기청정기',       image: 'images/cate_sub_airpurifier_purifier.jpg' },
-            { title: '온풍 공기청정기',  image: 'images/cate_sub_airpurifier_hot_cool.jpg' },
             { title: '가습 공기청정기',  image: 'images/cate_sub_airpurifier_humidify.jpg' },
-            { title: '필터',             image: 'images/cate_sub_airpurifier_filter.jpg' }
+            { title: '선풍기',           image: 'images/cate_sub_airpurifier_fan.jpg' }
         ]
     },
 
@@ -142,11 +136,7 @@ const CATEGORY_DATA = {
               tag: '*맞춤형 컬러 조합<br>*공식몰 단독 구성', bluetooth: true }
         ],
         subCategories: [
-            { title: '모든 제품 보기', image: 'images/cate_sub_headphone_all.jpg' },
-            { title: '무선 헤드폰',    image: 'images/cate_sub_headphone_wireless.jpg' },
-            { title: '노이즈 캔슬링',  image: 'images/cate_sub_headphone_noise_canceling.jpg' },
-            { title: '이어 쿠션',      image: 'images/cate_sub_headphone_ear_cushion.jpg' },
-            { title: '케이스',         image: 'images/cate_sub_headphone_case.jpg' }
+            { title: '헤드폰', image: 'images/cate_sub_headphone_headphone.jpg' }
         ]
     },
 
@@ -163,10 +153,7 @@ const CATEGORY_DATA = {
               tag: '*4가지 조명을 하나로<br>*무료 배송 및 반품 혜택', bluetooth: true }
         ],
         subCategories: [
-            { title: '모든 제품 보기', image: 'images/cate_sub_lighting_all.jpg' },
-            { title: '데스크 조명',    image: 'images/cate_sub_lighting_desk.jpg' },
-            { title: '플로어 조명',    image: 'images/cate_sub_lighting_floor.jpg' },
-            { title: '액세서리',       image: 'images/cate_sub_lighting_accessories.jpg' }
+            { title: '조명', image: 'images/cate_sub_lighting_lighting.jpg' }
         ]
     }
 };
